@@ -5,16 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2048 Realms - Privacy Policy / Gizlilik Politikası</title>
 <link rel="icon" href="img/icon.png">
+<meta name="theme-color" content="#0B1026">
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#1c1c28;background:#fafafa}
-  h1{font-size:1.6em} h2{font-size:1.2em;margin-top:1.6em} hr{margin:40px 0}
-  a{color:#7a2be2} small{color:#666}
+  :root { color-scheme: dark; --bg1:#241A5C; --bg2:#0B1026; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.1);
+          --text:#F4F2FF; --muted:#C9CCF2; --teal:#3BD6C6; --gold:#FFC94D; --pink:#FF4FD8; --sage:#A8D5A2; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; color:var(--text); background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%) fixed; background-color:var(--bg2);
+         font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-wrap:anywhere; }
+  a { color:var(--pink); }
+  nav .wrap { max-width:860px; margin:0 auto; padding:0 16px; display:flex; align-items:center; gap:12px; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:800; }
+  .brand img { width:34px; height:34px; border-radius:9px; }
+  .spacer { flex:1; }
+  .pill { color:var(--text); text-decoration:none; font-size:13px; font-weight:700; padding:6px 14px; border-radius:999px;
+          background:var(--card); border:1px solid var(--line); }
+  .pill:hover { border-color:var(--teal); }
+  main.doc { max-width:860px; margin:8px auto 40px; padding:28px clamp(18px,4vw,40px); background:rgba(11,16,38,.55);
+             border:1px solid var(--line); border-radius:22px; }
+  h1 { font-size:clamp(1.5rem,4.5vw,2rem); line-height:1.2; margin:8px 0 6px; font-weight:900;
+       background:linear-gradient(100deg,var(--teal),var(--gold),var(--pink),var(--sage)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h2 { font-size:1.15rem; margin:1.8em 0 .5em; padding-left:12px; border-left:4px solid var(--teal); }
+  p, li { color:var(--muted); }
+  b, strong { color:var(--text); }
+  small { color:var(--muted); opacity:.85; }
+  ul { padding-left:1.2em; } li { margin:.35em 0; } li::marker { color:var(--pink); }
+  code { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--gold); font-size:.92em; }
+  i { color:var(--text); }
+  hr { border:0; height:1px; background:linear-gradient(90deg,transparent,var(--line),transparent); margin:48px 0; }
+  footer { max-width:860px; margin:0 auto 32px; padding:0 16px; color:var(--muted); font-size:.9rem; text-align:center; }
+  footer a { color:var(--teal); }
 </style>
 </head>
 <body>
-<p><a href="./">← 2048 Realms</a> · <a href="#tr">Türkçe ↓</a></p>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt="">2048 Realms</a>
+    <div class="spacer"></div>
+    <a class="pill" href="#en">EN</a><a class="pill" href="#tr">TR</a>
+  </div>
+</nav>
+<main class="doc">
 
-<h1>2048 Realms – Privacy Policy</h1>
+<h1 id="en">2048 Realms – Privacy Policy</h1>
 <p><small>Last updated: 3 December 2026 · Developer: Azas Labs · Contact: <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a></small></p>
 
 <p>This policy explains what information the Android game <b>2048 Realms: Merge Worlds</b> (package <code>com.asahin.my2048</code>, "the App") collects and how it is used.</p>
@@ -115,5 +148,7 @@
 
 <h2>İletişim</h2>
 <p><a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a></p>
+</main>
+<footer><a href="./">2048 Realms</a> · <a href="https://azasdestek.github.io/">Azas Lab.</a> · © 2026 Azas Labs</footer>
 </body>
 </html>
