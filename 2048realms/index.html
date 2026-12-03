@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2048 Realms: Merge Worlds</title>
+<meta name="description" content="2048 Realms: klasik 2048 bulmacası dört dünyada. Evrim, Gurme Fırın, Neon Siber ve Zen Akış. Küresel liderlik tablosu, 40 dil. / The classic 2048 puzzle across four worlds.">
+<meta name="theme-color" content="#0B1026">
+<meta property="og:title" content="2048 Realms: Merge Worlds">
+<meta property="og:description" content="Sayıları 4 dünyada birleştir: evrimleş, pişir, parla, rahatla. / Merge numbers across 4 worlds: evolve, bake, glow and relax.">
+<meta property="og:image" content="https://azasdestek.github.io/2048realms/img/feature.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+  :root { color-scheme: dark; --bg1:#241A5C; --bg2:#0B1026; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.1);
+          --text:#F4F2FF; --muted:#C9CCF2; --teal:#3BD6C6; --gold:#FFC94D; --pink:#FF4FD8; --sage:#A8D5A2; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; color:var(--text); background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%) fixed; background-color:var(--bg2);
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; overflow-x:hidden; }
+  a { color:var(--pink); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 16px; }
+  nav .wrap { display:flex; align-items:center; gap:12px; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:800; }
+  .brand img { width:34px; height:34px; border-radius:9px; }
+  .spacer { flex:1; }
+  .home { color:var(--muted); text-decoration:none; font-size:14px; }
+  .lang { display:flex; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:3px; }
+  .lang button { all:unset; cursor:pointer; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px; color:var(--muted); }
+  .lang button.on { background:linear-gradient(100deg,var(--teal),var(--pink)); color:#120c2c; }
+  .hero { padding:40px 0 24px; display:grid; grid-template-columns:1.1fr 1fr; gap:32px; align-items:center; }
+  .hero h1 { font-size:clamp(2rem,6vw,3.2rem); line-height:1.1; margin:0 0 6px; font-weight:900; }
+  .hero h1 span { background:linear-gradient(100deg,var(--teal),var(--gold),var(--pink),var(--sage)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tag { color:var(--muted); font-size:1.15rem; margin:0 0 22px; }
+  .btn { display:inline-block; background:linear-gradient(100deg,var(--teal),var(--pink)); color:#120c2c; padding:13px 24px; border-radius:999px; text-decoration:none; font-weight:800; }
+  .note { color:var(--muted); font-size:.85rem; margin-top:10px; }
+  .feature { width:100%; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  h2 { font-size:1.5rem; margin:40px 0 16px; }
+  .worlds { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .world { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; border-top:4px solid var(--c); }
+  .world b { display:block; font-size:1.05rem; margin-bottom:4px; }
+  .world p { margin:0; color:var(--muted); font-size:.92rem; }
+  ul.feat { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0; }
+  ul.feat li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
+  .shots { display:flex; gap:14px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory; }
+  .shots img { width:220px; flex:0 0 auto; border-radius:18px; scroll-snap-align:start; border:1px solid var(--line); }
+  footer { margin:48px 0 32px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
+  footer a { color:var(--teal); }
+  [data-lang="en"] .tr, [data-lang="tr"] .en { display:none !important; }
+  @media (max-width:760px) {
+    .hero { grid-template-columns:1fr; padding-top:20px; }
+    .worlds, ul.feat { grid-template-columns:1fr 1fr; }
+    .home { display:none; }
+  }
+  @media (max-width:460px) { .worlds, ul.feat { grid-template-columns:1fr; } .shots img { width:180px; } }
+</style>
+</head>
+<body data-lang="tr">
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt="">2048 Realms</a>
+    <div class="spacer"></div>
+    <a class="home" href="https://azasdestek.github.io/">Azas Lab.</a>
+    <div class="lang"><button data-set="tr" class="on">TR</button><button data-set="en">EN</button></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1><span>2048 Realms</span><br>Merge Worlds</h1>
+      <p class="tag tr">Klasik 2048 bulmacası dört farklı dünyada yeniden doğuyor. Kaydır, birleştir ve dünyanın ne kadar evrimleşebileceğini gör!</p>
+      <p class="tag en">The classic 2048 puzzle, reborn across four worlds. Swipe, merge and see how far your world can evolve!</p>
+      <!-- Play Store adresi yayından sonra çalışır -->
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.asahin.my2048"><span class="tr">Google Play'den indir</span><span class="en">Get it on Google Play</span></a>
+      <p class="note tr">Ücretsiz · Reklam destekli · Android</p>
+      <p class="note en">Free · Ad-supported · Android</p>
+    </div>
+    <img class="feature" src="img/feature.jpg" alt="2048 Realms">
+  </section>
+
+  <h2><span class="tr">Dört dünya</span><span class="en">Four worlds</span></h2>
+  <div class="worlds">
+    <div class="world" style="--c:var(--teal)"><b>🧬 <span class="tr">Evrim</span><span class="en">Evolution</span></b>
+      <p class="tr">Tek bir hücreyi balığa, dinozora, insana ve ötesine dönüştür.</p>
+      <p class="en">Merge a single cell into fish, dinosaurs, humans and beyond.</p></div>
+    <div class="world" style="--c:var(--gold)"><b>🥐 <span class="tr">Gurme Fırın</span><span class="en">Gourmet Bakery</span></b>
+      <p class="tr">Undan altın kruvasana kadar pişir; birleşmeler altın gibi parlar.</p>
+      <p class="en">Bake flour all the way to the golden croissant.</p></div>
+    <div class="world" style="--c:var(--pink)"><b>⚡ <span class="tr">Neon Siber</span><span class="en">Neon Cyber</span></b>
+      <p class="tr">Parlayan synthwave karolar, glitch patlamaları ve retro müzik.</p>
+      <p class="en">Glowing synthwave tiles, glitch blasts and a retro-future soundtrack.</p></div>
+    <div class="world" style="--c:var(--sage)"><b>🍃 <span class="tr">Zen Akış</span><span class="en">Zen Flow</span></b>
+      <p class="tr">Sakin çakıl taşları, su halkaları, hafif yağmur ve piyano.</p>
+      <p class="en">Calm pebbles, soft ripples, gentle rain and piano.</p></div>
+  </div>
+
+  <h2><span class="tr">Özellikler</span><span class="en">Features</span></h2>
+  <ul class="feat">
+    <li class="tr">🎨 Her biri kendi müziği ve efektleriyle 4 tema</li><li class="en">🎨 4 themes, each with its own music and effects</li>
+    <li class="tr">🔢 3×3 (zor) ile 6×6 (rahat) arası tahta boyutları</li><li class="en">🔢 Board sizes from 3×3 (hard) to 6×6 (relax)</li>
+    <li class="tr">🏆 Küresel liderlik tablosu: tüm zamanlar ve haftalık</li><li class="en">🏆 Global leaderboards: all-time and weekly</li>
+    <li class="tr">📖 Koleksiyon: her dünyanın 17 aşamasını keşfet</li><li class="en">📖 Collection: discover all 17 stages of every world</li>
+    <li class="tr">↩️ Geri alma, ikinci şans ve otomatik kayıt</li><li class="en">↩️ Undo, second chance and auto-save</li>
+    <li class="tr">🌍 40 dil</li><li class="en">🌍 40 languages</li>
+  </ul>
+
+  <h2><span class="tr">Ekran görüntüleri</span><span class="en">Screenshots</span></h2>
+  <div class="shots tr">
+    <img src="img/tr_1.jpg" alt="" loading="lazy"><img src="img/tr_2.jpg" alt="" loading="lazy"><img src="img/tr_3.jpg" alt="" loading="lazy"><img src="img/tr_4.jpg" alt="" loading="lazy"><img src="img/tr_5.jpg" alt="" loading="lazy"><img src="img/tr_6.jpg" alt="" loading="lazy"><img src="img/tr_7.jpg" alt="" loading="lazy">
+  </div>
+  <div class="shots en">
+    <img src="img/en_1.jpg" alt="" loading="lazy"><img src="img/en_2.jpg" alt="" loading="lazy"><img src="img/en_3.jpg" alt="" loading="lazy"><img src="img/en_4.jpg" alt="" loading="lazy"><img src="img/en_5.jpg" alt="" loading="lazy"><img src="img/en_6.jpg" alt="" loading="lazy"><img src="img/en_7.jpg" alt="" loading="lazy">
+  </div>
+
+  <footer>
+    <p><a href="privacy-policy.html"><span class="tr">Gizlilik Politikası</span><span class="en">Privacy Policy</span></a>
+      · <span class="tr">İletişim</span><span class="en">Contact</span>: <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a>
+      · <a href="https://azasdestek.github.io/">Azas Lab.</a></p>
+    <p>© 2026 Azas Labs</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var lang = saved || ((navigator.language || 'en').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+    function set(l) {
+      document.body.setAttribute('data-lang', l);
+      document.documentElement.lang = l;
+      document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.set === l); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { set(b.dataset.set); }; });
+    set(lang);
+  })();
+</script>
+</body>
+</html>
