@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RadioLog: Canlı radyoyu geri sar</title>
-<meta name="description" content="Dünyanın radyoları tek uygulamada. Canlı yayını duraklat ve geri sar, çalan şarkıları günlüğünde bul, yayını kaydet. Ücretsiz, hesap gerekmez.">
+<meta name="description" content="Dünyanın radyoları tek uygulamada. Canlı yayını duraklat ve geri sar, çalan şarkıları günlüğünde bul, yayını kaydet. 40 dilde, ücretsiz, hesap gerekmez.">
 <meta name="theme-color" content="#07030F">
 <link rel="canonical" href="https://azasdestek.github.io/radiolog/">
 <link rel="icon" type="image/png" href="logo.png">
@@ -64,9 +64,11 @@ p{margin:0}
 .ghost{color:var(--ink);font-weight:600;text-underline-offset:5px;padding:10px 4px}
 .facts{font-size:.97rem;color:var(--soft)}
 .phones{position:relative;min-width:0;display:flex;justify-content:center;align-items:center;padding-left:60px}
-.phone{border-radius:34px;border:7px solid #0b0515;outline:1px solid rgba(199,125,255,.55);background:#0b0515;box-shadow:0 34px 80px rgba(0,0,0,.55);overflow:hidden;width:min(300px,100%)}
-.phone img{border-radius:27px;width:100%}
-.phones .back{position:absolute;left:0;width:54%;transform:rotate(-8deg);opacity:.9}
+/* Telefon çerçevesi: ekran görüntüleri 1080×2400 (9:20), çerçeve gerçek bir telefon gibi ince kenarlı ve yuvarlak köşeli */
+.phone{position:relative;border-radius:44px;border:9px solid #0b0515;outline:1px solid rgba(199,125,255,.55);background:#0b0515;box-shadow:inset 0 0 0 2px #2a1f3d,0 34px 80px rgba(0,0,0,.55);overflow:hidden;width:min(280px,100%);flex:0 0 auto}
+.phone img{border-radius:35px;width:100%;aspect-ratio:640/1422;object-fit:cover}
+.phone::before{content:"";position:absolute;top:11px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#05020b;box-shadow:0 0 0 2px #1d1530;z-index:1}
+.phones .back{position:absolute;left:0;width:50%;transform:rotate(-8deg);opacity:.9}
 .phones .front{position:relative;transform:rotate(3deg)}
 
 .rewind{background:var(--bg);padding-block:96px}
@@ -93,7 +95,9 @@ p{margin:0}
 .row .txt{display:grid;gap:22px;min-width:0}
 .row.flip .txt{order:2}
 .row .pic{display:flex;justify-content:center;gap:18px;min-width:0}
-.row .pic .phone:nth-child(2){margin-top:56px}
+.row .pic .phone{width:min(260px,47%)}
+.row .pic .phone:only-child{width:min(280px,80%)}
+.row .pic .phone:nth-child(2){margin-top:64px}
 .pts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .pts li{padding-left:26px;position:relative;color:var(--soft)}
 .pts li::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:1em;border-radius:6px;background:var(--tone,var(--violet))}
@@ -143,7 +147,7 @@ footer p{flex-basis:100%}
   .phones{max-width:380px;margin-inline:auto;width:100%}
   .row,.every{padding-block:64px}.rewind,.plans{padding-block:68px}
 }
-@media(max-width:480px){.cols{grid-template-columns:1fr}.btn{padding-inline:22px}.tab{border-width:5px;border-radius:18px}th,td{padding:14px 10px}table{min-width:0;font-size:.95rem}.phone{border-radius:26px;border-width:5px}.phone img{border-radius:21px}}
+@media(max-width:480px){.cols{grid-template-columns:1fr}.btn{padding-inline:22px}.tab{border-width:5px;border-radius:18px}th,td{padding:14px 10px}table{min-width:0;font-size:.95rem}.phone{border-radius:32px;border-width:6px}.phone img{border-radius:26px}.phone::before{top:8px;width:8px;height:8px;margin-left:-4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -160,9 +164,9 @@ footer p{flex-basis:100%}
     <h1><span class="tr" lang="tr">Canlı radyoyu <span class="hl">geri sar.</span></span><span class="en" lang="en">Rewind <span class="hl">live radio.</span></span></h1>
     <p class="lead"><span class="tr" lang="tr">Şarkının başını mı kaçırdın? Geri sar. Telefon mu çaldı? Duraklat, kaldığın yerden devam et. RadioLog dünyanın binlerce radyosunu cebine getirir ve çalan şarkıları senin için not eder.</span><span class="en" lang="en">Missed the start of a song? Rewind. Phone rang? Pause and pick up where you left off. RadioLog puts thousands of the world’s stations in your pocket and notes down the songs they play.</span></p>
     <div class="cta"><a class="btn soon" data-play aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span class="tr" lang="tr">Yakında Google Play'de</span><span class="en" lang="en">Coming soon to Google Play</span></a><a class="ghost" href="#rewind"><span class="tr" lang="tr">Nasıl çalıştığını dene</span><span class="en" lang="en">Try how it works</span></a></div>
-    <p class="facts"><span class="tr" lang="tr">Ücretsiz. Hesap gerekmez. Android 7.0 ve üzeri.</span><span class="en" lang="en">Free. No account. Android 7.0 and up.</span></p>
+    <p class="facts"><span class="tr" lang="tr">Ücretsiz. Hesap gerekmez. 40 dilde. Android 7.0 ve üzeri.</span><span class="en" lang="en">Free. No account. In 40 languages. Android 7.0 and up.</span></p>
   </div>
-  <div class="phones"><div class="phone back"><img class="tr" src="img/tr1.webp" width="640" height="1138" alt="Keşfet ekranı"><img class="en" src="img/en1.webp" width="640" height="1138" alt="Discover screen"></div><div class="phone front"><img class="tr" src="img/tr2.webp" width="640" height="1138" alt="Geri sarılmış canlı yayını gösteren oynatıcı"><img class="en" src="img/en2.webp" width="640" height="1138" alt="Player showing rewound live radio"></div></div>
+  <div class="phones"><div class="phone back"><img class="tr" src="img/tr1.webp" width="640" height="1422" alt="Keşfet ekranı"><img class="en" src="img/en1.webp" width="640" height="1422" alt="Discover screen"></div><div class="phone front"><img class="tr" src="img/tr2.webp" width="640" height="1422" alt="Geri sarılmış canlı yayını gösteren oynatıcı"><img class="en" src="img/en2.webp" width="640" height="1422" alt="Player showing rewound live radio"></div></div>
 </div></section>
 
 <section class="rewind" id="rewind"><div class="wrap">
@@ -184,10 +188,11 @@ footer p{flex-basis:100%}
     <li><span class="tr" lang="tr"><b>Ülkeni seç.</b> En popüler istasyonlara hemen göz at.</span><span class="en" lang="en"><b>Pick a country.</b> Browse its most popular stations right away.</span></li>
     <li><span class="tr" lang="tr"><b>Türe göre süz.</b> Pop, rock, haber, caz, klasik, dans ve daha fazlası.</span><span class="en" lang="en"><b>Filter by genre.</b> Pop, rock, news, jazz, classical, dance and more.</span></li>
     <li><span class="tr" lang="tr"><b>Yakınımda.</b> Çevrendeki yerel radyoları bul.</span><span class="en" lang="en"><b>Near me.</b> Find local stations around you.</span></li>
+    <li><span class="tr" lang="tr"><b>Akıllı arama.</b> Aradığın radyo seçtiğin ülkede yoksa dünya genelinde arar. Ülke ararken “turkiye” yazman da yeter.</span><span class="en" lang="en"><b>Smart search.</b> If a station isn’t in the country you picked, it searches the whole world. Country search ignores accents, so “turkiye” finds Türkiye.</span></li>
     <li><span class="tr" lang="tr"><b>Kendi yayınını ekle.</b> Adresini bildiğin her radyo listene girer.</span><span class="en" lang="en"><b>Add your own stream.</b> Any station whose address you know can join your list.</span></li>
     <li><span class="tr" lang="tr"><b>Bozulan bağlantıyı onarır.</b> Adresi değişen radyonun yenisini arar ve bulunca kaydeder.</span><span class="en" lang="en"><b>Repairs broken links.</b> When a station moves, RadioLog looks for the new address and saves it.</span></li>
   </ul></div>
-  <div class="pic"><div class="phone"><img class="tr" src="img/tr5.webp" width="640" height="1138" alt="Ülke seçme listesi" loading="lazy"><img class="en" src="img/en5.webp" width="640" height="1138" alt="Country list" loading="lazy"></div><div class="phone"><img class="tr" src="img/tr6.webp" width="640" height="1138" alt="Yakındaki radyolar" loading="lazy"><img class="en" src="img/en6.webp" width="640" height="1138" alt="Nearby stations" loading="lazy"></div></div>
+  <div class="pic"><div class="phone"><img class="tr" src="img/tr5.webp" width="640" height="1422" alt="Ülke seçme listesi" loading="lazy"><img class="en" src="img/en5.webp" width="640" height="1422" alt="Country list" loading="lazy"></div><div class="phone"><img class="tr" src="img/tr6.webp" width="640" height="1422" alt="Yakındaki radyolar" loading="lazy"><img class="en" src="img/en6.webp" width="640" height="1422" alt="Nearby stations" loading="lazy"></div></div>
 </div></section>
 
 <section class="row flip t2"><div class="wrap">
@@ -198,7 +203,7 @@ footer p{flex-basis:100%}
     <li><span class="tr" lang="tr"><b>Müzik uygulamanda aç.</b> Spotify, YouTube Music, YouTube ya da Apple Music.</span><span class="en" lang="en"><b>Open in your music app.</b> Spotify, YouTube Music, YouTube or Apple Music.</span></li>
     <li><span class="tr" lang="tr"><b>Kopyala ya da paylaş.</b> Şarkı adı bir dokunuş uzağında.</span><span class="en" lang="en"><b>Copy or share.</b> The title is one tap away.</span></li>
   </ul></div>
-  <div class="pic"><div class="phone"><img class="tr" src="img/tr3.webp" width="640" height="1138" alt="Şarkı Günlüğü" loading="lazy"><img class="en" src="img/en3.webp" width="640" height="1138" alt="Song Log" loading="lazy"></div></div>
+  <div class="pic"><div class="phone"><img class="tr" src="img/tr3.webp" width="640" height="1422" alt="Şarkı Günlüğü" loading="lazy"><img class="en" src="img/en3.webp" width="640" height="1422" alt="Song Log" loading="lazy"></div></div>
 </div></section>
 
 <section class="row t3"><div class="wrap">
@@ -209,7 +214,7 @@ footer p{flex-basis:100%}
     <li><span class="tr" lang="tr"><b>Telefonunda kalır.</b> Kayıtların hiçbir sunucuya yüklenmez.</span><span class="en" lang="en"><b>Stays on your phone.</b> Recordings are not uploaded to any server.</span></li>
   </ul>
   <p class="note"><span class="tr" lang="tr">Kayıt kişisel kullanım içindir. Lütfen telif haklarına saygı göster.</span><span class="en" lang="en">Recording is for personal use. Please respect copyright.</span></p></div>
-  <div class="pic"><div class="phone"><img class="tr" src="img/tr4.webp" width="640" height="1138" alt="Kaydı parçalara bölme" loading="lazy"><img class="en" src="img/en4.webp" width="640" height="1138" alt="Splitting a recording" loading="lazy"></div></div>
+  <div class="pic"><div class="phone"><img class="tr" src="img/tr4.webp" width="640" height="1422" alt="Kaydı parçalara bölme" loading="lazy"><img class="en" src="img/en4.webp" width="640" height="1422" alt="Splitting a recording" loading="lazy"></div></div>
 </div></section>
 
 <section class="row flip t4"><div class="wrap">
@@ -220,7 +225,7 @@ footer p{flex-basis:100%}
     <li><span class="tr" lang="tr"><b>Uyku zamanlayıcısı.</b> Sen uyurken yayını kapatır.</span><span class="en" lang="en"><b>Sleep timer.</b> Stops the radio after you fall asleep.</span></li>
     <li><span class="tr" lang="tr"><b>Ses normalizasyonu.</b> Kısık yayınları yükseltir.</span><span class="en" lang="en"><b>Volume normalization.</b> Lifts quiet stations.</span></li>
   </ul></div>
-  <div class="pic"><div class="phone"><img class="tr" src="img/tr8.webp" width="640" height="1138" alt="Ekolayzır" loading="lazy"><img class="en" src="img/en8.webp" width="640" height="1138" alt="Equalizer" loading="lazy"></div><div class="phone"><img class="tr" src="img/tr7.webp" width="640" height="1138" alt="Ayarlar" loading="lazy"><img class="en" src="img/en7.webp" width="640" height="1138" alt="Settings" loading="lazy"></div></div>
+  <div class="pic"><div class="phone"><img class="tr" src="img/tr8.webp" width="640" height="1422" alt="Ekolayzır" loading="lazy"><img class="en" src="img/en8.webp" width="640" height="1422" alt="Equalizer" loading="lazy"></div><div class="phone"><img class="tr" src="img/tr7.webp" width="640" height="1422" alt="Ayarlar" loading="lazy"><img class="en" src="img/en7.webp" width="640" height="1422" alt="Settings" loading="lazy"></div></div>
 </div></section>
 </div>
 
@@ -233,8 +238,9 @@ footer p{flex-basis:100%}
     <div><h3><span class="tr" lang="tr">Hızlı erişim</span><span class="en" lang="en">Quick access</span></h3><p><span class="tr" lang="tr">Kilit ekranı, bildirim, hızlı ayarlar düğmesi, araç takımı ve kısayollar.</span><span class="en" lang="en">Lock screen, notification, quick settings tile, widget and shortcuts.</span></p></div>
     <div><h3><span class="tr" lang="tr">Açık ve koyu tema</span><span class="en" lang="en">Light and dark themes</span></h3><p><span class="tr" lang="tr">Telefonda da tablette de rahat okunan bir görünüm.</span><span class="en" lang="en">A comfortable look on phones and tablets.</span></p></div>
   </div>
-  <h2><span class="tr" lang="tr">17 dil konuşur</span><span class="en" lang="en">Speaks 17 languages</span></h2>
-  <div class="langs"><span>Türkçe</span><span>English</span><span>Español</span><span>Français</span><span>Deutsch</span><span>Italiano</span><span>Polski</span><span>Русский</span><span>中文</span><span>हिन्दी</span><span>Bahasa Indonesia</span><span>اردو</span><span>日本語</span><span>Naijá</span><span>मराठी</span><span>বাংলা</span><span>Português</span></div>
+  <h2><span class="tr" lang="tr">40 dil konuşur</span><span class="en" lang="en">Speaks 40 languages</span></h2>
+  <p class="lead"><span class="tr" lang="tr">Dünyada en çok konuşulan 40 dil. Uygulama telefonunun dilinde açılır, istersen Ayarlar › Dil bölümünden değiştirirsin.</span><span class="en" lang="en">The 40 most spoken languages in the world. The app opens in your phone’s language, and you can change it in Settings › Language.</span></p>
+  <div class="langs"><span lang="tr">Türkçe</span><span lang="en">English</span><span lang="zh">中文</span><span lang="hi">हिन्दी</span><span lang="es">Español</span><span lang="ar">العربية</span><span lang="fr">Français</span><span lang="bn">বাংলা</span><span lang="pt">Português</span><span lang="ru">Русский</span><span lang="id">Bahasa Indonesia</span><span lang="ur">اردو</span><span lang="de">Deutsch</span><span lang="ja">日本語</span><span lang="mr">मराठी</span><span lang="vi">Tiếng Việt</span><span lang="te">తెలుగు</span><span lang="ha">Hausa</span><span lang="pa">ਪੰਜਾਬੀ</span><span lang="sw">Kiswahili</span><span lang="fil">Filipino</span><span lang="ta">தமிழ்</span><span lang="fa">فارسی</span><span lang="ko">한국어</span><span lang="th">ไทย</span><span lang="jv">Basa Jawa</span><span lang="it">Italiano</span><span lang="gu">ગુજરાતી</span><span lang="am">አማርኛ</span><span lang="kn">ಕನ್ನಡ</span><span lang="yo">Yorùbá</span><span lang="my">မြန်မာ</span><span lang="or">ଓଡ଼ିଆ</span><span lang="ml">മലയാളം</span><span lang="uz">Oʻzbekcha</span><span lang="pl">Polski</span><span lang="uk">Українська</span><span lang="ms">Bahasa Melayu</span><span lang="ig">Igbo</span><span lang="nl">Nederlands</span></div>
 </div></section>
 
 <section class="plans" id="plans"><div class="wrap">
