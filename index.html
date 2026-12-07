@@ -3,115 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Azas Lab. — Apps</title>
-<meta name="description" content="Azas Lab. Android uygulamaları ve oyunları / Android apps and games">
+<title>Azas Lab. — Android uygulamaları ve oyunları</title>
+<meta name="description" content="Azas Lab.: RadioLog, Playwave, Numatrix Sudoku, Emojiland, 2048 Realms, Kararmatik, Multi Screen TV ve Multi Screen Phone. Android uygulamaları ve oyunları / Android apps and games.">
+<meta name="theme-color" content="#0B0B1A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Azas Lab. — Android uygulamaları ve oyunları">
+<meta property="og:description" content="Radyo, müzik, bulmaca, oyun ve çoklu yayın: Azas Lab. uygulamalarını keşfedin.">
+<meta property="og:image" content="https://azasdestek.github.io/radiolog/img/og.jpg">
+<link rel="icon" href="radiolog/logo.png">
 <style>
-  :root { --bg:#0e1020; --card:#171a30; --line:#262a48; --text:#eef0fb; --muted:#9aa0c3; --accent:#ff4d8d; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f5f6fb; --card:#ffffff; --line:#e3e5f0; --text:#1b1e33; --muted:#5d6382; --accent:#d81b6a; } }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:860px; margin:0 auto; padding:48px 16px 64px; }
-  h1 { margin:0; font-size:2.2rem; letter-spacing:.02em; }
-  .sub { margin:4px 0 32px; color:var(--muted); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 18px 14px; display:flex; flex-direction:column; }
-  .card h2 { margin:0 0 6px; font-size:1.12rem; }
-  .card p { margin:0 0 4px; font-size:.95rem; }
-  .card .en { color:var(--muted); font-size:.88rem; }
-  .links { margin-top:auto; padding-top:12px; font-size:.9rem; }
-  a { color:var(--accent); text-decoration:none; font-weight:600; }
-  a:hover { text-decoration:underline; }
-  footer { margin-top:40px; color:var(--muted); font-size:.92rem; }
+  :root{
+    --bg:#0B0B1A; --bg2:#12122A; --card:#15152E; --line:#26264A; --text:#F4F4FF; --soft:#D6D7F0; --muted:#9A9CC4;
+    --a1:#FF4D8D; --a2:#7C5CFF; --a3:#2FD3FF; --a4:#FFC93C;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;overflow-x:clip}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* arka plan */
+  .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 700px at 15% -10%,#2A1460 0,transparent 60%),radial-gradient(900px 600px at 100% 10%,#0E3B66 0,transparent 55%),radial-gradient(900px 700px at 50% 120%,#3B0F3F 0,transparent 60%),var(--bg)}
+  .sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
+
+  header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(11,11,26,.6);border-bottom:1px solid rgba(38,38,74,.7)}
+  header.top .wrap{display:flex;align-items:center;height:62px;gap:14px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.3px;text-decoration:none}
+  .logo .mk{width:34px;height:34px;border-radius:11px;background:conic-gradient(from 200deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));display:grid;place-items:center;box-shadow:0 6px 20px rgba(124,92,255,.4)}
+  .logo .mk span{width:14px;height:14px;border-radius:5px;background:var(--bg)}
+  .top nav{margin-left:auto;display:flex;align-items:center;gap:20px}
+  .top nav a{text-decoration:none;color:var(--soft);font-size:15px}
+  .top nav a:hover{color:#fff}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--muted);font:700 13px system-ui;padding:6px 11px;cursor:pointer}
+  .lang button.on{background:linear-gradient(90deg,var(--a2),var(--a1));color:#fff}
+  @media(max-width:640px){.top nav a{display:none}}
+
+  /* hero */
+  .hero{padding:70px 0 30px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+  @media(max-width:960px){.hero .wrap{grid-template-columns:1fr;text-align:center}}
+  .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--a3);background:rgba(47,211,255,.1);border:1px solid rgba(47,211,255,.25);padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(42px,6vw,76px);line-height:1;margin:18px 0 16px;letter-spacing:-1.5px}
+  h1 .shine{background:linear-gradient(90deg,var(--a4),var(--a1),var(--a2),var(--a3),var(--a4));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+  @keyframes sh{to{background-position:300% 0}}
+  .lead{font-size:19px;color:var(--soft);max-width:560px;margin:0 0 28px}
+  @media(max-width:960px){.lead{margin-left:auto;margin-right:auto}}
+  .hbtns{display:flex;gap:12px;flex-wrap:wrap}
+  @media(max-width:960px){.hbtns{justify-content:center}}
+  .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;padding:14px 22px;border-radius:16px;font:800 16px system-ui;text-decoration:none;transition:transform .15s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.main{background:linear-gradient(100deg,var(--a1),var(--a2));color:#fff;box-shadow:0 12px 34px rgba(255,77,141,.3)}
+  .btn.main .die{display:inline-block;transition:transform .6s}
+  .btn.main:hover .die{transform:rotate(200deg)}
+  .btn.alt{background:rgba(21,21,46,.8);border:1px solid var(--line);color:var(--text)}
+  .facts{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+  @media(max-width:960px){.facts{justify-content:center}}
+  .facts div b{display:block;font-size:28px;line-height:1.1}
+  .facts div span{color:var(--muted);font-size:14px}
+
+  /* yörünge */
+  .orbit{position:relative;width:min(460px,88vw);aspect-ratio:1;margin:0 auto}
+  .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(154,156,196,.22)}
+  .ring.r2{inset:18%}
+  .core{position:absolute;inset:34%;border-radius:32%;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));animation:spin 14s linear infinite;filter:blur(.3px);box-shadow:0 0 80px rgba(124,92,255,.5)}
+  .core:after{content:"";position:absolute;inset:16%;border-radius:28%;background:var(--bg)}
+  .core-t{position:absolute;inset:34%;display:grid;place-items:center;font-weight:900;font-size:clamp(18px,3vw,26px);text-align:center;line-height:1.05;pointer-events:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sat{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin var(--t,36s) linear infinite;animation-delay:var(--d,0s)}
+  .sat a{position:absolute;width:var(--s,66px);height:var(--s,66px);left:calc(var(--s,66px) / -2);top:calc(var(--rad) * -1 - var(--s,66px) / 2);border-radius:22%;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.08);animation:spin var(--t,36s) linear infinite reverse;animation-delay:var(--d,0s);transition:box-shadow .2s}
+  .sat a:hover{box-shadow:0 0 0 3px #fff,0 14px 40px rgba(0,0,0,.5)}
+  .sat a img{width:100%;height:100%;object-fit:cover}
+  .orbit:hover .sat,.orbit:hover .sat a{animation-play-state:paused}
+  .tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:14px;color:var(--soft);background:rgba(21,21,46,.9);border:1px solid var(--line);padding:5px 12px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+  .tip.on{opacity:1}
+
+  /* filtreler */
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:40px 0 22px}
+  .bar h2{margin:0 auto 0 0;font-size:clamp(26px,3vw,36px);letter-spacing:-.5px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{border:1px solid var(--line);background:rgba(21,21,46,.8);color:var(--soft);font:700 14px system-ui;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .15s}
+  .filters button:hover{color:#fff;border-color:#3A3A6A}
+  .filters button.on{background:#fff;color:#14142B;border-color:#fff}
+  .filters button em{font-style:normal;opacity:.6;margin-left:4px}
+
+  /* kartlar */
+  .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:30px}
+  @media(max-width:1020px){.apps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.apps{grid-template-columns:1fr}}
+  .card{--acc:#7C5CFF;position:relative;border-radius:22px;background:linear-gradient(180deg,rgba(21,21,46,.96),rgba(16,16,36,.96));border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s,border-color .25s,opacity .35s;will-change:transform}
+  .card:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent),0 0 50px color-mix(in srgb,var(--acc) 22%,transparent)}
+  .card.hide{display:none}
+  .card.pick{animation:pick 1.6s ease}
+  @keyframes pick{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 4px #fff,0 0 70px var(--acc)}}
+  .card.flash{box-shadow:0 0 0 3px var(--acc),0 0 40px var(--acc)}
+  .media{display:block;position:relative;aspect-ratio:1024/500;overflow:hidden;background:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--acc) 55%,#000) 0,#0D0D20 70%)}
+  .media>img.feat{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover .media>img.feat{transform:scale(1.05)}
+  .media .phones{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;gap:12px;padding-top:16px}
+  .media .phones img{width:30%;border-radius:14px 14px 0 0;border:3px solid #050510;border-bottom:0;box-shadow:0 -10px 30px rgba(0,0,0,.5);transform:translateY(12%);transition:transform .5s}
+  .media .phones img:nth-child(2){transform:translateY(24%)}
+  .card:hover .media .phones img{transform:translateY(4%)}
+  .card:hover .media .phones img:nth-child(2){transform:translateY(12%)}
+  .badge{position:absolute;top:12px;right:12px;font:800 11px system-ui;letter-spacing:.8px;text-transform:uppercase;padding:5px 9px;border-radius:8px;background:rgba(5,5,16,.75);color:#fff;border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px)}
+  .badge.new{background:var(--acc);border-color:transparent;color:#06101F}
+  .body{position:relative;padding:0 20px 20px}
+  .icon{width:64px;height:64px;border-radius:18px;margin-top:-32px;border:3px solid #15152E;box-shadow:0 10px 24px rgba(0,0,0,.45);background:#15152E;overflow:hidden;transform:translateZ(30px)}
+  .icon img{width:100%;height:100%;object-fit:cover}
+  .card h3{margin:12px 0 4px;font-size:20px;letter-spacing:-.2px}
+  .card .cat{font-size:12.5px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.8px}
+  .card p{margin:6px 0 14px;color:var(--muted);font-size:15px;min-height:48px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .tags span{font-size:12px;color:var(--soft);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+  .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .acts>*{white-space:nowrap}
+  .acts a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font:700 14px system-ui;padding:9px 14px;border-radius:12px;transition:background .15s,transform .15s}
+  .acts a:hover{transform:translateY(-1px)}
+  .acts .info{background:var(--acc);color:#0B0B1A}
+  .acts .gp{background:rgba(255,255,255,.07);border:1px solid var(--line);color:#fff}
+  .acts .gp svg{width:16px;height:16px}
+  .acts .soon{font-size:13px;color:var(--muted);padding:9px 4px}
+  .acts .pv{margin-left:auto;color:var(--muted);font-size:13px;padding:9px 2px}
+  .acts .pv:hover{color:#fff}
+
+  /* alt bölüm */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:60px 0 20px}
+  @media(max-width:860px){.why{grid-template-columns:1fr}}
+  .why div{background:rgba(21,21,46,.75);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .why b{display:block;font-size:18px;margin:8px 0 4px}
+  .why span{color:var(--muted);font-size:15px}
+  .why .em{font-size:26px}
+  footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0 50px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+  footer a{color:var(--soft);text-decoration:none}
+  footer a:hover{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.seen{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Azas Lab.</h1>
-  <p class="sub">Android uygulamaları ve oyunları · Android apps and games</p>
+<div class="sky" id="sky"></div>
 
-  <div class="grid">
-<!-- YENI UYGULAMA: bir <div class="card"> blogunu kopyalayin; klasor adini (href) ve metinleri degistirin -->
-
-    <div class="card">
-      <h2>RadioLog: Radio &amp; Recorder</h2>
-      <p>Dünyanın radyoları: canlı yayını geri sar, kaydet, şarkı günlüğü ve alarm.</p>
-      <p class="en">World radio with live rewind, recording, song log, alarm and Android Auto.</p>
-      <div class="links"><a href="radiolog/">Info</a> · <a href="radiolog/privacy.html">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Playwave: Music Player</h2>
-      <p>Ekolayzer, müzikli alarm, uyku zamanlayıcı ve zil sesi kesici.</p>
-      <p class="en">Music player with equalizer, music alarm, sleep timer and ringtone cutter.</p>
-      <div class="links"><a href="playwave/">Info</a> · <a href="playwave/privacy.html">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Numatrix: Sudoku</h2>
-      <p>Neon ışıklı siberpunk Sudoku. 5 zorluk, günlük görev, 5 tema.</p>
-      <p class="en">Neon cyberpunk Sudoku with 5 difficulty levels and daily challenges.</p>
-      <div class="links"><a href="numatrix/">Info</a> · <a href="numatrix/privacy-policy.html">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Emojiland</h2>
-      <p>Emojilerden Türkçe kelimeyi bul! Her gün yeni bulmaca.</p>
-      <p class="en">Guess the Turkish word from emojis. A new puzzle every day.</p>
-      <div class="links"><a href="emojiland/">Info</a> · <a href="emojiland/gizlilik.html">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Aura Remote: TV Controller</h2>
-      <p>Telefonunuzu televizyonunuz için kumandaya dönüştürün.</p>
-      <p class="en">Turn your phone into a remote control for your TV.</p>
-      <div class="links"><a href="auraremote/">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Final Round: Mobile</h2>
-      <p>19 dövüşçü, 18 efsane arena. Klasik 2D sokak dövüşü.</p>
-      <p class="en">19 fighters, 18 legendary arenas. Classic 2D street fighting.</p>
-      <div class="links"><a href="finalround/">Info</a> · <a href="finalround/privacy.html">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Kararmatik</h2>
-      <p>Animasyonlu, sesli ve renkli karar çarkı. Kararsızlığa son!</p>
-      <p class="en">Animated decision wheel with sounds and colors.</p>
-      <div class="links"><a href="kararmatik/">Info</a> · <a href="kararmatik/privacy-policy.html">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>MemoZen</h2>
-      <p>Kart eşleştirme hafıza oyunu.</p>
-      <p class="en">Card-matching memory game.</p>
-      <div class="links"><a href="memozen/">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Multi Screen Phone</h2>
-      <p>4 canlı yayın tek ekranda: dikeyde alt alta, yatayda 2x2.</p>
-      <p class="en">Watch 4 live streams at once on your phone.</p>
-      <div class="links"><a href="multiscreen-phone/">Info</a> · <a href="multiscreen-phone/privacy.html">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Multi Screen TV</h2>
-      <p>Android TV için 2x2 ızgarada 4 yayın, kumandayla kullanım.</p>
-      <p class="en">4 live streams in a 2x2 grid on Android TV.</p>
-      <div class="links"><a href="multiscreen/">Info</a> · <a href="multiscreen/privacy.html">Privacy / Gizlilik</a></div>
-    </div>
-
-    <div class="card">
-      <h2>2048 Realms: Merge Worlds</h2>
-      <p>Dört dünyada sayıları birleştir: Evrim, Pastane, Neon, Zen.</p>
-      <p class="en">Merge numbers across four worlds.</p>
-      <div class="links"><a href="2048realms/">Info</a> · <a href="2048realms/privacy-policy.html">Privacy / Gizlilik</a></div>
-    </div>
-
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="mk"><span></span></span>Azas Lab.</a>
+    <nav>
+      <a href="#uygulamalar" data-en="Apps">Uygulamalar</a>
+      <a href="mailto:azas.destek@gmail.com" data-en="Contact">İletişim</a>
+      <div class="lang" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr" class="on">TR</button><button type="button" data-lang="en">EN</button></div>
+    </nav>
   </div>
+</header>
 
-  <footer>İletişim / Contact: <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a></footer>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker" data-en="Android apps &amp; games">Android uygulamaları ve oyunları</span>
+        <h1><span data-en="Smart apps,">Akıllı uygulamalar,</span><br><span class="shine" data-en="fun games.">keyifli oyunlar.</span></h1>
+        <p class="lead" data-en="Crafting user-friendly mobile tools and fun games. Explore all our published projects below.">Kullanıcı odaklı Android çözümleri ve eğlenceli mobil oyunlar üretiyoruz. Yayındaki tüm çalışmalarımızı aşağıda keşfedebilirsiniz.</p>
+        <div class="hbtns">
+          <button class="btn main" id="luck" type="button"><span class="die">🎲</span><span data-en="What should I try today?">Bugün ne deneyeyim?</span></button>
+          <a class="btn alt" href="#uygulamalar" data-en="See all apps">Tümünü gör</a>
+        </div>
+        <div class="facts">
+          <div><b id="nApps">8</b><span data-en="apps &amp; games">uygulama ve oyun</span></div>
+          <div><b>40</b><span data-en="languages in most apps">dile kadar destek</span></div>
+          <div><b>0</b><span data-en="accounts needed">hesap gerekmez</span></div>
+        </div>
+      </div>
+      <div class="orbit" id="orbit" aria-hidden="true">
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="core"></div><div class="core-t">Azas<br>Lab.</div>
+        <div class="tip" id="tip"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="uygulamalar">
+    <div class="bar">
+      <h2 data-en="Discover">Keşfet</h2>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="apps" id="apps"></div>
+    <noscript>
+      <ul>
+        <li><a href="multiscreen-tv/">Multi Screen TV</a></li><li><a href="multiscreen-phone/">Multi Screen Phone</a></li>
+        <li><a href="radiolog/">RadioLog</a></li><li><a href="playwave/">Playwave</a></li><li><a href="numatrix/">Numatrix</a></li>
+        <li><a href="emojiland/">Emojiland</a></li><li><a href="2048realms/">2048 Realms</a></li><li><a href="kararmatik/">Kararmatik</a></li>
+      </ul>
+    </noscript>
+
+    <div class="why reveal">
+      <div><span class="em">🔒</span><b data-en="No sign-up">Üyelik yok</b><span data-en="Open the app and start. Your data stays on your device.">Uygulamayı açın ve başlayın. Verileriniz cihazınızda kalır.</span></div>
+      <div><span class="em">🌍</span><b data-en="Speaks your language">Sizin dilinizde</b><span data-en="Most apps come in up to 40 languages.">Uygulamaların çoğu 40 dile kadar destekler.</span></div>
+      <div><span class="em">✨</span><b data-en="Made with care">Özenle yapıldı</b><span data-en="Clean design, fair ads, and updates that listen to your reviews.">Temiz tasarım, rahatsız etmeyen reklam ve yorumlarınızı dinleyen güncellemeler.</span></div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© Azas Lab.</span>
+    <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a>
+    <span data-en="Google Play and the Google Play logo are trademarks of Google LLC.">Google Play ve Google Play logosu Google LLC'nin ticari markalarıdır.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // live:false = Play'de henüz herkese açık değil ("Yakında" yazar). Yayına çıkınca true yapın.
+  const APPS=[
+    {id:'multiscreen-tv',name:'Multi Screen TV',cat:'tv',acc:'#3AA0FF',icon:'multiscreen-tv/img/icon192.png',media:{img:'multiscreen-tv/img/og.jpg'},pkg:'com.multiscreentv',live:false,privacy:'multiscreen-tv/privacy.html',isNew:true,
+     tr:['TV ve Video','Android TV\'de 4 canlı yayını aynı anda izleyin; kumandayla kolay.',['2x2 ızgara','M3U','40 dil']],
+     en:['TV & Video','Watch 4 live streams at once on Android TV, easy with the remote.',['2x2 grid','M3U','40 languages']]},
+    {id:'multiscreen-phone',name:'Multi Screen Phone',cat:'tv',acc:'#5B8CFF',icon:'multiscreen-phone/img/icon192.png',media:{img:'multiscreen-phone/img/og.jpg'},pkg:'com.multiscreenphone',live:false,privacy:'multiscreen-phone/privacy.html',isNew:true,
+     tr:['TV ve Video','Telefonda 4 yayın: dikeyde alt alta, yatayda 2x2.',['HLS · DASH','YouTube','Tablet']],
+     en:['TV & Video','4 streams on your phone: stacked in portrait, 2x2 in landscape.',['HLS · DASH','YouTube','Tablet']]},
+    {id:'radiolog',name:'RadioLog',cat:'app',acc:'#E040FB',icon:'radiolog/logo.png',media:{img:'radiolog/img/og.jpg'},pkg:'com.asahin.radiolog',live:true,privacy:'radiolog/privacy.html',
+     tr:['Müzik ve Ses','Dünyanın radyoları: canlı yayını duraklat, geri sar, kaydet.',['Şarkı günlüğü','Android Auto','Kayıt']],
+     en:['Music & Audio','World radio: pause, rewind and record live broadcasts.',['Song log','Android Auto','Recording']]},
+    {id:'playwave',name:'Playwave',cat:'app',acc:'#FF4D8D',icon:'playwave/img/icon.png',media:{phones:['playwave/img/tr_1.webp'],phonesEn:['playwave/img/en_1.webp']},pkg:'com.asahin.playwave',live:true,privacy:'playwave/privacy.html',
+     tr:['Müzik ve Ses','Senkron şarkı sözleri, ekolayzer ve müzikli alarmlı müzik çalar.',['Çevrimdışı','Android Auto','Zil sesi']],
+     en:['Music & Audio','Music player with synced lyrics, equalizer and music alarm.',['Offline','Android Auto','Ringtones']]},
+    {id:'numatrix',name:'Numatrix: Sudoku',cat:'game',acc:'#39FF88',icon:'numatrix/img/icon-192.png',media:{phones:['numatrix/img/tr-01.jpg']},pkg:'com.numatrix.sudoku',live:true,privacy:'numatrix/privacy-policy.html',
+     tr:['Bulmaca','Neon ışıklı siberpunk Sudoku: 5 zorluk, günlük görev, 16 tema.',['İnternetsiz','Günlük görev','40 dil']],
+     en:['Puzzle','Neon cyberpunk Sudoku: 5 levels, daily challenge, 16 themes.',['Offline','Daily challenge','40 languages']]},
+    {id:'emojiland',name:'Emojiland',cat:'game',acc:'#FFC93C',icon:'emojiland/icon.png',media:{img:'emojiland/paylasim.png'},pkg:'com.emojiland.oyun',live:true,privacy:'emojiland/gizlilik.html',
+     tr:['Kelime oyunu','2–3 emojiden Türkçe kelimeyi 6 denemede bul. Her gün yeni bulmaca!',['Günlük','Sıralama','4400 bulmaca']],
+     en:['Word game','Guess the Turkish word from 2–3 emojis in 6 tries. New puzzle daily!',['Daily','Leaderboard','4400 puzzles']]},
+    {id:'2048realms',name:'2048 Realms',cat:'game',acc:'#FF7AB6',icon:'2048realms/img/icon.png',media:{img:'2048realms/img/feature.jpg'},pkg:'com.asahin.my2048',live:true,privacy:'2048realms/privacy-policy.html',
+     tr:['Bulmaca','Klasik 2048 dört dünyada: Evrim, Fırın, Neon ve Zen.',['4 dünya','Liderlik','40 dil']],
+     en:['Puzzle','Classic 2048 across four worlds: Evolution, Bakery, Neon and Zen.',['4 worlds','Leaderboard','40 languages']]},
+    {id:'kararmatik',name:'Kararmatik',cat:'app',acc:'#FFB020',icon:'kararmatik/icon.png',media:{img:'kararmatik/feature.png'},pkg:'com.kararmatik.app',live:true,privacy:'kararmatik/privacy-policy.html',
+     tr:['Eğlence','Animasyonlu, sesli ve renkli karar çarkı. Kararsızlığa son!',['76 hazır liste','12 tema','Evet/Hayır']],
+     en:['Fun','An animated, colourful decision wheel with sound. No more indecision!',['76 lists','12 themes','Yes/No']]}
+  ];
+  const CATS={all:['Tümü','All'],game:['Oyunlar','Games'],app:['Uygulamalar','Apps'],tv:['TV ve Video','TV & Video']};
+  const T={info:['İncele','Explore'],soon:['⏳ Yakında','⏳ Coming soon'],privacy:['Gizlilik','Privacy'],isNew:['Yeni','New']};
+  let lang='tr', filter='all';
+  const L=()=>lang==='en'?1:0;
+  const gp='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17.2 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.8 0 2.4l-3.9 2.2z"/><path fill="#EA4335" d="M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1l12.2-6.7z"/><path fill="#4285F4" d="M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12l3.4-3.4z"/></svg>';
+
+  const apps=document.getElementById('apps');
+  function cards(){
+    apps.innerHTML='';
+    APPS.forEach(a=>{
+      const t=a[lang];
+      const el=document.createElement('article');
+      el.className='card reveal'+(filter!=='all'&&a.cat!==filter?' hide':'');
+      el.id='app-'+a.id; el.style.setProperty('--acc',a.acc); el.dataset.cat=a.cat;
+      let media;
+      if(a.media.img) media='<img class="feat" src="'+a.media.img+'" alt="" loading="lazy">';
+      else { const list=(lang==='en'&&a.media.phonesEn)?a.media.phonesEn:a.media.phones; media='<div class="phones">'+list.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join('')+'</div>'; }
+      const badge=a.isNew?'<span class="badge new">'+T.isNew[L()]+'</span>':'';
+      const play=a.live?'<a class="gp" href="https://play.google.com/store/apps/details?id='+a.pkg+'" rel="noopener">'+gp+'Google Play</a>':'<span class="soon">'+T.soon[L()]+'</span>';
+      el.innerHTML='<a href="'+a.id+'/" class="media" aria-label="'+a.name+'">'+media+badge+'</a>'+
+        '<div class="body"><div class="icon"><img src="'+a.icon+'" alt=""></div>'+
+        '<div class="cat">'+t[0]+'</div><h3>'+a.name+'</h3><p>'+t[1]+'</p>'+
+        '<div class="tags">'+t[2].map(x=>'<span>'+x+'</span>').join('')+'</div>'+
+        '<div class="acts"><a class="info" href="'+a.id+'/">'+T.info[L()]+' →</a>'+play+'<a class="pv" href="'+a.privacy+'">'+T.privacy[L()]+'</a></div></div>';
+      tilt(el);
+      apps.appendChild(el);
+    });
+    observe();
+  }
+  function tilt(el){
+    if(matchMedia('(hover: none)').matches) return;
+    el.addEventListener('mousemove',e=>{ const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)'; });
+    el.addEventListener('mouseleave',()=>{ el.style.transform=''; });
+  }
+  const fb=document.getElementById('filters');
+  function filters(){
+    fb.innerHTML='';
+    Object.keys(CATS).forEach(k=>{
+      const n=k==='all'?APPS.length:APPS.filter(a=>a.cat===k).length;
+      const b=document.createElement('button'); b.type='button'; b.className=k===filter?'on':'';
+      b.innerHTML=CATS[k][L()]+'<em>'+n+'</em>';
+      b.onclick=()=>{ filter=k; filters(); document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',k!=='all'&&c.dataset.cat!==k)); };
+      fb.appendChild(b);
+    });
+  }
+
+  // yörünge
+  const orbit=document.getElementById('orbit'), tip=document.getElementById('tip');
+  const R=[{rad:'48%',t:'40s',s:'70px'},{rad:'31%',t:'26s',s:'58px'}];
+  APPS.forEach((a,i)=>{
+    const ring=R[i%2], per=Math.ceil(APPS.length/2), k=Math.floor(i/2);
+    const sat=document.createElement('div'); sat.className='sat';
+    const dur=parseFloat(ring.t);
+    sat.style.cssText='--t:'+ring.t+';--d:-'+(dur*k/per+(i%2)*dur/(per*2))+'s;--s:'+ring.s+';--rad:calc(min(460px,88vw) * '+(parseFloat(ring.rad)/100)+')';
+    sat.innerHTML='<a href="#app-'+a.id+'" title="'+a.name+'"><img src="'+a.icon+'" alt="'+a.name+'"></a>';
+    const link=sat.querySelector('a');
+    link.addEventListener('mouseenter',()=>{ tip.textContent=a.name+' · '+a[lang][0]; tip.classList.add('on'); });
+    link.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+    link.addEventListener('click',e=>{ e.preventDefault(); show(a.id); });
+    orbit.appendChild(sat);
+  });
+
+  function show(id){
+    if(filter!=='all'){ filter='all'; filters(); document.querySelectorAll('.card').forEach(c=>c.classList.remove('hide')); }
+    const el=document.getElementById('app-'+id); if(!el) return;
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.remove('pick'); void el.offsetWidth; el.classList.add('pick');
+  }
+
+  // şans düğmesi: kartların üstünden geçip birinde durur
+  let busy=false;
+  document.getElementById('luck').onclick=()=>{
+    if(busy) return; busy=true;
+    if(filter!=='all'){ filter='all'; filters(); document.querySelectorAll('.card').forEach(c=>c.classList.remove('hide')); }
+    document.getElementById('uygulamalar').scrollIntoView({behavior:'smooth'});
+    const cs=[...document.querySelectorAll('.card')]; cs.forEach(c=>c.classList.add('seen'));
+    const target=Math.floor(Math.random()*cs.length); const steps=cs.length*2+target; let i=0, delay=70;
+    setTimeout(function hop(){
+      cs.forEach(c=>c.classList.remove('flash'));
+      cs[i%cs.length].classList.add('flash');
+      if(i<steps){ i++; delay+=i>steps-6?60:6; setTimeout(hop,delay); }
+      else { setTimeout(()=>{ cs.forEach(c=>c.classList.remove('flash')); show(APPS[target].id); busy=false; },350); }
+    },500);
+  };
+
+  // yıldızlar
+  const sky=document.getElementById('sky');
+  for(let i=0;i<70;i++){ const s=document.createElement('i'); s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%'; s.style.animationDelay=(Math.random()*4)+'s'; if(Math.random()<.2){s.style.width=s.style.height='3px';} sky.appendChild(s); }
+
+  // görünür olunca
+  let io;
+  function observe(){
+    if(io) io.disconnect();
+    io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }),{threshold:.1});
+    document.querySelectorAll('.reveal:not(.seen)').forEach(el=>io.observe(el));
+  }
+
+  // dil
+  const nodes=[...document.querySelectorAll('[data-en]')]; nodes.forEach(n=>n.dataset.tr=n.innerHTML);
+  function setLang(l){
+    lang=l; document.documentElement.lang=l;
+    nodes.forEach(n=>n.innerHTML=l==='en'?n.dataset.en:n.dataset.tr);
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+    filters(); cards();
+    try{localStorage.setItem('azas_lang',l)}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+  document.getElementById('nApps').textContent=APPS.length;
+  let l0='tr'; try{ l0=localStorage.getItem('azas_lang')||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en'); }catch(e){}
+  setLang(l0);
+})();
+</script>
 </body>
 </html>

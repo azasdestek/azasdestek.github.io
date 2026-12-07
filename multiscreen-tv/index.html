@@ -3,54 +3,474 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multi Screen TV — 4 yayını aynı anda izle / Watch 4 streams at once</title>
-<meta name="description" content="Android TV için 4'lü yayın oynatıcı: kendi linklerin, M3U listen, HLS, DASH, YouTube. · A 4-in-1 stream player for Android TV.">
+<title>Multi Screen TV – 4 canlı yayın, tek televizyonda</title>
+<meta name="description" content="Multi Screen TV: Android TV ve Google TV'de 4 canlı yayını aynı anda izleyin. Kendi linkleriniz, M3U listeniz; HLS, DASH, YouTube. Kumandayla kolay, 40 dil.">
+<meta name="theme-color" content="#06101F">
+<link rel="icon" href="img/icon192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Multi Screen TV – 4 canlı yayın, tek televizyonda">
+<meta property="og:description" content="Android TV'de 4 canlı yayını aynı anda izleyin: kendi linkleriniz, M3U listeniz, HLS, DASH, YouTube.">
+<meta property="og:image" content="https://azasdestek.github.io/multiscreen-tv/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  body { margin:0; background:#06101F; color:#F3F7FF; font:16px/1.6 -apple-system, "Segoe UI", Roboto, Inter, sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:40px 16px 64px; }
-  h1 { font-size:30px; margin:0 0 6px; }
-  h1 span { color:#3AA0FF; }
-  h2 { font-size:20px; margin:28px 0 6px; }
-  .card { background:#0E1F36; border:1px solid #162A47; border-radius:14px; padding:18px 20px; margin-top:18px; }
-  p, li { color:#DCE6F5; }
-  ul { padding-left:20px; margin:6px 0; }
-  .muted { color:#9DB0CA; font-size:14px; }
-  a { color:#3AA0FF; }
-  .btn { display:inline-block; margin-top:14px; padding:10px 18px; border-radius:10px; background:#1E6FD9; color:#fff; text-decoration:none; font-weight:600; }
+  :root{
+    --bg:#06101F; --bg2:#0A1830; --card:#0E1F36; --line:#1A3152; --text:#F3F7FF; --soft:#DCE6F5; --muted:#93A7C4;
+    --blue:#3AA0FF; --c1:#2F80FF; --c2:#22C55E; --c3:#A855F7; --c4:#38BDF8;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;overflow-x:clip}
+  img{max-width:100%;display:block}
+  a{color:var(--blue)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  .bars{display:flex;gap:8px}
+  .bars i{display:block;height:5px;width:34px;border-radius:9px}
+  .bars i:nth-child(1){background:var(--c1)} .bars i:nth-child(2){background:var(--c2)} .bars i:nth-child(3){background:var(--c3)} .bars i:nth-child(4){background:var(--c4)}
+
+  /* üst çubuk */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(6,16,31,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,49,82,.6)}
+  header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:19px;letter-spacing:.2px}
+  .brand img{width:36px;height:36px;border-radius:10px}
+  .brand b{color:var(--blue)}
+  nav.links{margin-left:auto;display:flex;gap:22px;align-items:center}
+  nav.links a{color:var(--soft);text-decoration:none;font-size:15px}
+  nav.links a:hover{color:#fff}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--muted);font:600 13px system-ui;padding:6px 11px;cursor:pointer}
+  .lang button.on{background:var(--blue);color:#fff}
+  @media(max-width:760px){nav.links a.hide-m{display:none}}
+
+  /* hero */
+  .hero{position:relative;padding:64px 0 40px;overflow:hidden}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;pointer-events:none}
+  .g1{width:520px;height:520px;background:#1B4DB8;left:-160px;top:-120px}
+  .g2{width:460px;height:460px;background:#5B2AA8;right:-140px;top:60px;opacity:.35}
+  .g3{width:380px;height:380px;background:#0E7C7B;left:40%;bottom:-220px;opacity:.25}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+  @media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--soft);font-size:13px;background:rgba(14,31,54,.6)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 0 rgba(239,68,68,.7);animation:live 1.6s infinite}
+  @keyframes live{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+  h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;margin:18px 0 14px;letter-spacing:-1px}
+  h1 .grad{background:linear-gradient(90deg,var(--c4),var(--blue) 40%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:19px;color:var(--soft);max-width:540px;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.play{background:#fff;color:#0B1426;box-shadow:0 10px 30px rgba(58,160,255,.25)}
+  .btn.play svg{width:22px;height:22px}
+  .btn.play small{display:block;font-size:11px;font-weight:600;color:#5B6B85;line-height:1}
+  .btn.play span{line-height:1.15}
+  .btn.play.soon{cursor:default}
+  .btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(14,31,54,.5)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chip{font-size:13px;color:var(--soft);padding:6px 11px;border-radius:999px;background:rgba(14,31,54,.75);border:1px solid var(--line)}
+
+  /* TV maketi */
+  .stage{position:relative}
+  .tv{position:relative;background:#03070F;border-radius:22px;padding:12px;border:1px solid #23395C;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(58,160,255,.05),inset 0 0 0 1px rgba(255,255,255,.03)}
+  .tv:after{content:"";position:absolute;left:50%;bottom:-46px;width:34%;height:46px;transform:translateX(-50%);background:linear-gradient(#101C30,#0A1322);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);border-radius:4px}
+  .screen{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#071226}
+  .osd{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:2.2% 3%;font-weight:800;font-size:clamp(10px,1.5vw,16px);z-index:3;background:linear-gradient(rgba(4,10,20,.85),rgba(4,10,20,0));transition:opacity .3s}
+  .osd img{width:1.9em;height:1.9em;border-radius:.45em}
+  .osd b{color:var(--blue)}
+  .osd .pages{margin-left:auto;display:flex;gap:4px}
+  .osd .pages i{width:1.35em;height:1.35em;border-radius:50%;background:#1B2C47;font-style:normal;font-size:.62em;display:grid;place-items:center;color:#9FB2CF}
+  .osd .pages i.on{background:var(--blue);color:#fff}
+  .osd .clock{font-weight:700;margin-left:10px}
+  .grid4{position:absolute;inset:13% 3% 4% 3%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2.2%;transition:inset .45s cubic-bezier(.2,.8,.2,1),gap .45s}
+  .tile{position:relative;border-radius:10px;overflow:hidden;background:#0B1A30;cursor:pointer;border:2px solid transparent;transition:transform .35s, border-color .2s, box-shadow .2s, opacity .35s}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform 6s linear}
+  .tile.focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(58,160,255,.35),0 0 30px rgba(58,160,255,.45)}
+  .tile.focus img{transform:scale(1.08)}
+  .tile .name{position:absolute;left:6px;top:6px;font-size:clamp(8px,1.05vw,12px);font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(3,8,16,.75)}
+  .tile .snd{position:absolute;right:6px;bottom:6px;width:clamp(16px,2vw,24px);height:clamp(16px,2vw,24px);border-radius:50%;background:var(--blue);display:none;place-items:center}
+  .tile.focus .snd{display:grid}
+  .tile .snd svg{width:62%;height:62%}
+  .screen.full .grid4{inset:0;gap:0}
+  .screen.full .tile{border-radius:0;border-width:0;box-shadow:none}
+  .screen.full .tile:not(.focus){opacity:0;pointer-events:none;position:absolute}
+  .screen.full .tile.focus{grid-area:1/1/3/3}
+  .screen.full .osd{opacity:0}
+  .hint{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font-size:clamp(9px,1.1vw,12px);color:#C9D6EA;background:rgba(3,8,16,.7);padding:4px 10px;border-radius:999px;z-index:4;white-space:nowrap;transition:opacity .3s}
+  .screen:not(.full) .hint{opacity:0}
+
+  /* kumanda */
+  .remote{position:absolute;right:-8px;bottom:-150px;width:132px;padding:16px 14px 18px;border-radius:40px;background:linear-gradient(160deg,#1A2A44,#0C1628);border:1px solid #2A4268;box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(8deg);z-index:5}
+  @media(max-width:980px){.remote{position:relative;right:auto;bottom:auto;margin:70px auto 0;transform:none}}
+  .remote .mic{width:8px;height:8px;border-radius:50%;background:#33507A;margin:0 auto 12px}
+  .dpad{position:relative;width:104px;height:104px;margin:0 auto;border-radius:50%;background:#0A1322;border:1px solid #2A4268}
+  .dpad button{position:absolute;border:0;background:none;color:#B9C8E0;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:10px}
+  .dpad button:hover,.dpad button.hit{color:#fff;background:rgba(58,160,255,.22)}
+  .dpad .u{left:35px;top:2px}.dpad .d{left:35px;bottom:2px}.dpad .l{left:2px;top:35px}.dpad .r{right:2px;top:35px}
+  .dpad .ok{left:28px;top:28px;width:48px;height:48px;border-radius:50%;background:#1C3150;color:#fff;font:800 13px system-ui;border:1px solid #33507A}
+  .dpad .ok.hit,.dpad .ok:hover{background:var(--blue)}
+  .rkeys{display:flex;justify-content:space-between;margin-top:14px;padding:0 6px}
+  .rkeys button{width:34px;height:34px;border-radius:50%;border:1px solid #2A4268;background:#0F1C31;color:#B9C8E0;cursor:pointer;display:grid;place-items:center}
+  .rkeys button:hover,.rkeys button.hit{background:var(--blue);color:#fff}
+  .rlabel{text-align:center;font-size:10px;color:#6F84A6;margin-top:12px;letter-spacing:.6px;text-transform:uppercase}
+
+  /* bölümler */
+  section{padding:84px 0}
+  .shead{text-align:center;max-width:720px;margin:0 auto 46px}
+  .shead h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:12px 0 12px;letter-spacing:-.5px}
+  .shead p{color:var(--soft);font-size:17px;margin:0}
+  .shead .bars{justify-content:center}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:150px}
+  @media(max-width:980px){.stats{margin-top:50px}}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:rgba(14,31,54,.7);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}
+  .stat b{display:block;font-size:30px;line-height:1.1;background:linear-gradient(90deg,#fff,#A9C7F0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:14px}
+
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:980px){.feats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.feats{grid-template-columns:1fr}}
+  .feat{position:relative;background:linear-gradient(180deg,rgba(14,31,54,.95),rgba(10,24,48,.95));border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .2s,border-color .2s}
+  .feat:hover{transform:translateY(-4px);border-color:#2B4C7C}
+  .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+  .ic svg{width:24px;height:24px}
+  .feat h3{margin:0 0 6px;font-size:17px}
+  .feat p{margin:0;color:var(--muted);font-size:14.5px}
+  .k1{background:rgba(47,128,255,.16);color:#6AAEFF}.k2{background:rgba(34,197,94,.15);color:#4ADE80}.k3{background:rgba(168,85,247,.16);color:#C084FC}.k4{background:rgba(56,189,248,.15);color:#67D3FF}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  @media(max-width:880px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .step .shot{aspect-ratio:16/9;background:#071226;overflow:hidden}
+  .step .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .step:hover .shot img{transform:scale(1.04)}
+  .step .txt{padding:18px 20px 22px}
+  .step .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blue);font-weight:800;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:18px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:14px}
+  @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+  .gallery button{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#071226;cursor:zoom-in;position:relative}
+  .gallery button img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .4s}
+  .gallery button:hover img{transform:scale(1.03)}
+  .gallery .big{grid-row:span 2}
+  .gallery .big img{aspect-ratio:auto;height:100%}
+  .cap{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;background:rgba(3,8,16,.78)}
+  .lb{position:fixed;inset:0;background:rgba(2,6,14,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-height:90vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+
+  .premium{position:relative;border-radius:26px;padding:2px;background:linear-gradient(120deg,var(--c1),var(--c3),var(--c2),var(--c4));background-size:300% 300%;animation:flow 10s ease infinite}
+  @keyframes flow{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+  .premium .in{border-radius:24px;background:linear-gradient(160deg,#0D1C35,#091428);padding:40px;display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+  @media(max-width:880px){.premium .in{grid-template-columns:1fr;padding:28px}}
+  .premium h2{margin:10px 0 10px;font-size:clamp(26px,3vw,36px)}
+  .premium p{color:var(--soft);margin:0 0 16px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(250,204,21,.14);color:#FCD34D}
+  .plist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .plist li{display:flex;gap:12px;align-items:center;background:rgba(14,31,54,.7);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--soft)}
+  .plist li svg{flex:0 0 22px;width:22px;height:22px;color:#4ADE80}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:880px){.duo{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+  .panel h3{margin:0 0 8px;font-size:20px}
+  .panel p{color:var(--muted);margin:0 0 12px}
+  .phone{display:flex;gap:16px;align-items:center}
+  .phone img{width:64px;height:64px;border-radius:16px}
+  details{border-top:1px solid var(--line);padding:14px 0}
+  details:first-of-type{border-top:0;padding-top:4px}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--blue);font-size:20px;line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{margin:8px 0 0;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+  footer a{color:var(--soft);text-decoration:none}
+  footer a:hover{color:#fff}
+  footer .note{flex-basis:100%;font-size:13px}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.seen{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<main>
-  <p class="muted"><a href="../">← Uygulamalar / Apps</a></p>
-  <h1>Multi Screen <span>TV</span></h1>
-  <p>Android TV'de 4 canlı yayını aynı anda izle. · Watch 4 live streams at once on Android TV.</p>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.multiscreentv">Google Play</a>
 
-  <div class="card">
-    <h2 style="margin-top:0">Türkçe</h2>
-    <ul>
-      <li>2x2 ızgarada 4 yayın, 10 sayfada toplam 40 yayın; tek tuşla tam ekran.</li>
-      <li>HLS, DASH ve YouTube linkleri; M3U kanal listesi içe aktarma.</li>
-      <li>Kanal seçici, favoriler, program rehberi (EPG), ses ve altyazı seçimi, ebeveyn kilidi, yedekle / geri yükle.</li>
-      <li>Kumandayla kolay kullanım: uzun OK = kanal menüsü, MENÜ = ayarlar.</li>
-      <li>Premium (tek seferlik): tanıtım kutusu kalkar; birden çok liste, link tarama, akıllı yedek link, uyku zamanlayıcısı.</li>
-    </ul>
-    <p class="muted">Uygulama kanal ya da içerik sağlamaz; yalnızca kullanıcının girdiği linkleri oynatır. İzleme hakkınız olan yayınları kullanın.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon192.png" alt=""> <span>Multi Screen <b>TV</b></span></a>
+    <nav class="links">
+      <a class="hide-m" href="#ozellikler" data-en="Features">Özellikler</a>
+      <a class="hide-m" href="#nasil" data-en="How it works">Nasıl çalışır</a>
+      <a class="hide-m" href="#premium">Premium</a>
+      <a class="hide-m" href="../" data-en="All apps">Tüm uygulamalar</a>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" class="on">TR</button><button type="button" data-lang="en">EN</button>
+      </div>
+    </nav>
   </div>
+</header>
 
-  <div class="card">
-    <h2 style="margin-top:0">English</h2>
-    <ul>
-      <li>4 streams in a 2x2 grid, 40 streams across 10 pages; one-press full screen.</li>
-      <li>HLS, DASH and YouTube links; M3U channel list import.</li>
-      <li>Channel browser, favourites, programme guide (EPG), audio and subtitle choice, parental lock, backup / restore.</li>
-      <li>Remote-friendly: long-press OK = channel menu, MENU = settings.</li>
-      <li>Premium (one-time): removes the promo box; multiple lists, link scan, smart backup links, sleep timer.</li>
-    </ul>
-    <p class="muted">The app provides no channels or content; it only plays links the user enters. Use streams you have the right to watch.</p>
-  </div>
+<main id="top">
+  <section class="hero">
+    <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span><span data-en="For Android TV &amp; Google TV">Android TV ve Google TV için</span></span>
+        <h1><span data-en="Four live streams.">Dört canlı yayın.</span><br><span class="grad" data-en="One TV.">Tek televizyon.</span></h1>
+        <p class="lead" data-en="Watch the match, the news and two more streams side by side. Add your own links or M3U playlist, pick a box with the remote, and its sound comes on.">Maçı, haberi ve iki yayını daha yan yana izleyin. Kendi linklerinizi ya da M3U listenizi ekleyin, kumandayla bir kutuyu seçin, sesi onun açılsın.</p>
+        <div class="cta">
+          <a class="btn play" id="playBtn" href="https://play.google.com/store/apps/details?id=com.multiscreentv" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17.2 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.8 0 2.4l-3.9 2.2z"/><path fill="#EA4335" d="M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1l12.2-6.7z"/><path fill="#4285F4" d="M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12l3.4-3.4z"/></svg>
+            <span><small id="playSmall" data-en="Get it on">Şimdi edinin</small>Google Play</span>
+          </a>
+          <a class="btn ghost" href="#demo" data-en="Try the demo ↓">Demoyu dene ↓</a>
+        </div>
+        <div class="chips">
+          <span class="chip">HLS · DASH</span><span class="chip">YouTube</span><span class="chip" data-en="M3U playlists">M3U listesi</span><span class="chip" data-en="Programme guide">Program rehberi</span><span class="chip" data-en="40 languages">40 dil</span>
+        </div>
+      </div>
 
-  <p style="margin-top:24px"><a href="privacy.html">Gizlilik Politikası / Privacy Policy</a> · <a href="mailto:azas.destek@gmail.com">İletişim / Contact</a></p>
+      <div class="stage" id="demo">
+        <div class="tv">
+          <div class="screen" id="screen" tabindex="0" aria-label="Multi Screen TV demo">
+            <div class="osd">
+              <img src="img/icon192.png" alt=""><span>Multi Screen <b>TV</b></span>
+              <span class="pages" id="pages"></span>
+              <span class="clock" id="clock">20:45</span>
+            </div>
+            <div class="grid4" id="grid"></div>
+            <div class="hint" data-en="BACK: return to 2x2">GERİ: 2x2'ye dön</div>
+          </div>
+        </div>
+        <div class="remote" aria-label="Kumanda / Remote">
+          <div class="mic"></div>
+          <div class="dpad">
+            <button class="u" data-k="up" aria-label="Yukarı"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="m12 7 7 8H5z"/></svg></button>
+            <button class="l" data-k="left" aria-label="Sol"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="m7 12 8-7v14z"/></svg></button>
+            <button class="ok" data-k="ok">OK</button>
+            <button class="r" data-k="right" aria-label="Sağ"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="m17 12-8 7V5z"/></svg></button>
+            <button class="d" data-k="down" aria-label="Aşağı"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="m12 17-7-8h14z"/></svg></button>
+          </div>
+          <div class="rkeys">
+            <button data-k="back" aria-label="Geri"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+            <button data-k="page" aria-label="Sayfa"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="rlabel" data-en="Try me">Dene beni</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><b>4</b><span data-en="streams at the same time">yayın aynı anda</span></div>
+        <div class="stat"><b>40</b><span data-en="channels on 10 pages">kanal, 10 sayfada</span></div>
+        <div class="stat"><b>1</b><span data-en="press for full screen">tuşla tam ekran</span></div>
+        <div class="stat"><b>40</b><span data-en="languages">dil</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ozellikler">
+    <div class="wrap">
+      <div class="shead reveal">
+        <div class="bars"><i></i><i></i><i></i><i></i></div>
+        <h2 data-en="Everything you need on the big screen">Büyük ekranda ihtiyacınız olan her şey</h2>
+        <p data-en="Designed for the remote, from the first press to the last.">İlk tuştan son tuşa kadar kumanda için tasarlandı.</p>
+      </div>
+      <div class="feats">
+        <div class="feat reveal"><div class="ic k1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3 data-en="2x2 grid, 10 pages">2x2 ızgara, 10 sayfa</h3><p data-en="Four streams per page, 40 in total. Jump between pages in one press.">Sayfada dört yayın, toplam 40. Sayfalar arasında tek tuşla geçin.</p></div>
+        <div class="feat reveal"><div class="ic k2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><h3 data-en="Sound follows you">Ses sizi izler</h3><p data-en="Only the selected box plays sound. Move with the arrows, the sound moves too.">Yalnız seçili kutunun sesi açık. Okla geçin, ses de geçsin.</p></div>
+        <div class="feat reveal"><div class="ic k3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 15 3 3 3-3M19 18V9"/></svg></div><h3 data-en="M3U import">M3U içe aktarma</h3><p data-en="Paste a playlist address once. It refreshes itself every time the app opens.">Liste adresini bir kez girin. Uygulama her açıldığında kendini yeniler.</p></div>
+        <div class="feat reveal"><div class="ic k4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3 data-en="Channel browser">Kanal seçici</h3><p data-en="Search, groups, favourites and recently watched. Long-press OK on any box.">Arama, gruplar, favoriler, son izlenenler. Herhangi bir kutuda uzun OK.</p></div>
+        <div class="feat reveal"><div class="ic k1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h5M8 16h8"/></svg></div><h3 data-en="Programme guide">Program rehberi</h3><p data-en="See what's on now and next. Catch up on past shows where the playlist allows.">Şimdi ve sonra ne var görün. Destekleyen listelerde geçmişi yeniden izleyin.</p></div>
+        <div class="feat reveal"><div class="ic k2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div><h3 data-en="Audio &amp; subtitles">Ses ve altyazı</h3><p data-en="Choose the audio track and subtitles, and the picture size for each box.">Ses dilini, altyazıyı ve her kutunun görüntü boyutunu seçin.</p></div>
+        <div class="feat reveal"><div class="ic k3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3 data-en="Parental lock">Ebeveyn kilidi</h3><p data-en="Protect settings and channel changes with a PIN.">Ayarları ve kanal değişimini PIN ile koruyun.</p></div>
+        <div class="feat reveal"><div class="ic k4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div><h3 data-en="Backup &amp; data saver">Yedek ve veri tasarrufu</h3><p data-en="Back up your boxes in one press. Boxes you're not watching can play in SD.">Kutularınızı tek tuşla yedekleyin. İzlemediğiniz kutular SD oynayabilir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nasil" style="background:linear-gradient(180deg,transparent,rgba(10,24,48,.6),transparent)">
+    <div class="wrap">
+      <div class="shead reveal">
+        <div class="bars"><i></i><i></i><i></i><i></i></div>
+        <h2 data-en="Ready in three steps">Üç adımda hazır</h2>
+        <p data-en="No account, no sign-up.">Hesap yok, üyelik yok.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="shot"><img src="img/tv_4.jpg" alt="" loading="lazy"></div><div class="txt"><span class="num">1</span><h3 data-en="Add your list">Listenizi ekleyin</h3><p data-en="Enter an M3U playlist address, or type links into the boxes one by one.">Bir M3U liste adresi girin ya da kutulara linkleri tek tek yazın.</p></div></div>
+        <div class="step reveal"><div class="shot"><img src="img/tv_3.jpg" alt="" loading="lazy"></div><div class="txt"><span class="num">2</span><h3 data-en="Arrange the boxes">Kutuları düzenleyin</h3><p data-en="40 boxes in 10 groups. Copy, paste and rename with the remote.">10 grupta 40 kutu. Kumandayla kopyalayın, yapıştırın, adlandırın.</p></div></div>
+        <div class="step reveal"><div class="shot"><img src="img/tv_1.jpg" alt="" loading="lazy"></div><div class="txt"><span class="num">3</span><h3 data-en="Watch four at once">Dördünü birden izleyin</h3><p data-en="Pick a box with the arrows; OK for full screen, Back to return.">Okla kutu seçin; OK ile tam ekran, Geri ile 2x2.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="shead reveal">
+        <div class="bars"><i></i><i></i><i></i><i></i></div>
+        <h2 data-en="See it on the TV">Televizyonda görün</h2>
+      </div>
+      <div class="gallery reveal">
+        <button class="big" data-src="img/tv_1.jpg"><img src="img/tv_1.jpg" alt="2x2" loading="lazy"><span class="cap" data-en="2x2 grid">2x2 ızgara</span></button>
+        <button data-src="img/tv_2.jpg"><img src="img/tv_2.jpg" alt="" loading="lazy"><span class="cap" data-en="Full screen">Tam ekran</span></button>
+        <button data-src="img/tv_3.jpg"><img src="img/tv_3.jpg" alt="" loading="lazy"><span class="cap" data-en="Stream settings">Yayın ayarları</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="premium">
+    <div class="wrap">
+      <div class="premium reveal"><div class="in">
+        <div>
+          <span class="tag" data-en="One-time purchase">Tek seferlik satın alma</span>
+          <h2>Premium</h2>
+          <p data-en="All the basics are free forever. Premium adds extras for heavy viewers — buy once, no subscription. Try it free for 3 days after installing.">Temel her şey sonsuza dek ücretsiz. Premium çok izleyenler için ek özellikler getirir; bir kez alırsınız, abonelik yok. Kurduktan sonra 3 gün ücretsiz deneyin.</p>
+        </div>
+        <ul class="plist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-en="No promo box on the grid">Izgarada tanıtım kutusu yok</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-en="Multiple playlists (My lists)">Birden çok liste (Listelerim)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-en="Link scan and smart backup links">Link tarama ve akıllı yedek link</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-en="Sleep timer">Uyku zamanlayıcısı</span></li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap duo">
+      <div class="panel reveal">
+        <h3 data-en="Questions">Sorular</h3>
+        <details><summary data-en="Does the app come with channels?">Uygulamada hazır kanal var mı?</summary><p data-en="No. Multi Screen TV provides no channels or content; it only plays links you add yourself. Please use streams you have the right to watch.">Hayır. Multi Screen TV kanal ya da içerik sağlamaz; yalnızca sizin eklediğiniz linkleri oynatır. Lütfen izleme hakkınız olan yayınları kullanın.</p></details>
+        <details><summary data-en="Why doesn't every YouTube box start by itself?">Neden her YouTube kutusu kendiliğinden başlamıyor?</summary><p data-en="YouTube's rules allow only one player per screen to start on its own. Select the other YouTube boxes once and they keep playing together.">YouTube kuralları bir ekranda yalnız bir oynatıcının kendiliğinden başlamasına izin verir. Diğer YouTube kutularını bir kez seçin, hepsi birlikte oynamaya devam eder.</p></details>
+        <details><summary data-en="Which devices does it run on?">Hangi cihazlarda çalışır?</summary><p data-en="Android TV and Google TV devices (TVs, boxes and sticks) with Android 6.0 or later. Weaker boxes may struggle with four HD streams; data saver helps.">Android 6.0 ve üstü Android TV ile Google TV cihazları (televizyon, kutu, stick). Zayıf kutular dört HD yayında zorlanabilir; veri tasarrufu yardımcı olur.</p></details>
+        <details><summary data-en="Do I need an account?">Hesap gerekiyor mu?</summary><p data-en="No. Your links stay on your TV. You can back them up to a file whenever you like.">Hayır. Linkleriniz televizyonunuzda kalır. İstediğiniz zaman bir dosyaya yedekleyebilirsiniz.</p></details>
+      </div>
+      <div class="panel reveal">
+        <h3 data-en="Also on your phone">Telefonunuzda da</h3>
+        <div class="phone">
+          <img src="../multiscreen-phone/img/icon192.png" alt="">
+          <div><p style="margin:0" data-en="Multi Screen Phone brings the same four-stream view to phones and tablets: stacked in portrait, 2x2 in landscape.">Multi Screen Phone aynı dörtlü izlemeyi telefona ve tablete getirir: dikeyde alt alta, yatayda 2x2.</p></div>
+        </div>
+        <p style="margin-top:14px"><a href="../multiscreen-phone/" data-en="Discover Multi Screen Phone →">Multi Screen Phone'u keşfedin →</a></p>
+        <img src="img/banner.jpg" alt="" loading="lazy" style="border-radius:14px;margin-top:18px;border:1px solid var(--line)">
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../" style="font-size:16px"><span>Azas Lab.</span></a>
+    <a href="privacy.html" data-en="Privacy Policy">Gizlilik Politikası</a>
+    <a href="mailto:azas.destek@gmail.com" data-en="Contact">İletişim</a>
+    <a href="../" data-en="All apps">Tüm uygulamalar</a>
+    <span class="note" data-en="Multi Screen TV provides no content and is not affiliated with any broadcaster. YouTube is a trademark of Google LLC. Screenshots are taken from the app; the films shown are Big Buck Bunny, Sintel, Tears of Steel and Spring — © Blender Foundation, CC BY (blender.org). The demo at the top uses illustrative images.">Multi Screen TV içerik sağlamaz ve hiçbir yayıncıyla bağlantılı değildir. YouTube, Google LLC'nin ticari markasıdır. Ekran görüntüleri uygulamadan alınmıştır; görünen filmler Big Buck Bunny, Sintel, Tears of Steel ve Spring — © Blender Foundation, CC BY (blender.org). Üstteki demo temsili görseller kullanır.</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+/* Uygulama Play'de herkese açılınca true yapın: düğme "Yakında" yerine "Şimdi edinin" der. */
+const PLAY_LIVE = false;
+
+(function(){
+  // ---- dil
+  const nodes=[...document.querySelectorAll('[data-en]')];
+  nodes.forEach(n=>n.dataset.tr=n.innerHTML);
+  const soon={tr:'Yakında',en:'Coming soon to'};
+  function setLang(l){
+    document.documentElement.lang=l;
+    nodes.forEach(n=>n.innerHTML=l==='en'?n.dataset.en:n.dataset.tr);
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+    if(!PLAY_LIVE) document.getElementById('playSmall').textContent=soon[l];
+    names.forEach((t,i)=>{ const el=document.querySelector('[data-i="'+i+'"] .name'); if(el) el.textContent=t[l==='en'?1:0]; });
+    try{localStorage.setItem('ms_lang',l)}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+  // ---- Play düğmesi
+  const pb=document.getElementById('playBtn');
+  if(!PLAY_LIVE){ pb.classList.add('soon'); pb.removeAttribute('href'); pb.setAttribute('aria-disabled','true'); }
+
+  // ---- TV demosu
+  const IMG='../multiscreen-phone/img/';
+  const pagesData=[
+    ['kutu_futbol','kutu_aslan','kutu_konser','kutu_sehir'],
+    ['kutu_stadyum','kutu_denizalti','kutu_mutfak','kutu_firtina']
+  ];
+  const namesAll=[
+    [['Spor','Sports'],['Belgesel','Documentary'],['Canlı Konser','Live Concert'],['Şehir Kamerası','City Cam']],
+    [['Stadyum','Stadium'],['Okyanus','Ocean'],['Mutfak','Cooking'],['Hava Durumu','Weather']]
+  ];
+  let names=namesAll[0];
+  const grid=document.getElementById('grid'), screen=document.getElementById('screen'), pages=document.getElementById('pages');
+  let page=0, sel=0, full=false, auto=true;
+  for(let i=1;i<=10;i++){ const d=document.createElement('i'); d.textContent=i; pages.appendChild(d); }
+  function render(){
+    names=namesAll[page%2];
+    grid.innerHTML='';
+    pagesData[page%2].forEach((src,i)=>{
+      const t=document.createElement('div'); t.className='tile'+(i===sel?' focus':''); t.dataset.i=i;
+      const lang=document.documentElement.lang==='en'?1:0;
+      t.innerHTML='<img src="'+IMG+src+'.jpg" alt=""><span class="name">'+names[i][lang]+'</span><span class="snd"><svg viewBox="0 0 24 24" fill="#fff"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>';
+      t.onclick=()=>{ stopAuto(); if(sel===i) toggleFull(); else focus(i); };
+      grid.appendChild(t);
+    });
+    [...pages.children].forEach((d,i)=>d.classList.toggle('on',i===page));
+  }
+  function focus(i){ sel=i; [...grid.children].forEach((t,k)=>t.classList.toggle('focus',k===i)); }
+  function toggleFull(v){ full=(v===undefined)?!full:v; screen.classList.toggle('full',full); }
+  function move(dx,dy){
+    if(full) return;
+    let c=sel%2, r=Math.floor(sel/2);
+    c=Math.min(1,Math.max(0,c+dx)); r=Math.min(1,Math.max(0,r+dy));
+    focus(r*2+c);
+  }
+  function key(k){
+    flash(k);
+    if(k==='up')move(0,-1); else if(k==='down')move(0,1); else if(k==='left')move(-1,0); else if(k==='right')move(1,0);
+    else if(k==='ok')toggleFull(); else if(k==='back')toggleFull(false);
+    else if(k==='page'){ toggleFull(false); page=(page+1)%10; sel=0; render(); }
+  }
+  function flash(k){ const b=document.querySelector('[data-k="'+k+'"]'); if(!b)return; b.classList.add('hit'); setTimeout(()=>b.classList.remove('hit'),180); }
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ stopAuto(); key(b.dataset.k); });
+  screen.addEventListener('keydown',e=>{
+    const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',' ':'ok',Escape:'back',Backspace:'back',PageDown:'page'};
+    if(m[e.key]){ e.preventDefault(); stopAuto(); key(m[e.key]); }
+  });
+  // kendi kendine gezinen demo (kullanıcı dokununca durur)
+  const tour=['right','down','left','ok','back','up','page','right','down'];
+  let ti=0, timer=null;
+  function stopAuto(){ auto=false; if(timer){clearInterval(timer); timer=null;} }
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  render();
+  if(!reduced) timer=setInterval(()=>{ if(auto){ key(tour[ti%tour.length]); ti++; } },2200);
+
+  // saat
+  const clock=document.getElementById('clock');
+  function tick(){ const d=new Date(); clock.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  tick(); setInterval(tick,15000);
+
+  // ---- galeri
+  const lb=document.getElementById('lb');
+  document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{ lb.querySelector('img').src=b.dataset.src; lb.classList.add('on'); });
+  lb.onclick=()=>lb.classList.remove('on');
+  addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('on'); });
+
+  // ---- görünür olunca
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---- başlangıç dili
+  let l='tr'; try{ l=localStorage.getItem('ms_lang')||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en'); }catch(e){}
+  setLang(l);
+})();
+</script>
 </body>
 </html>
