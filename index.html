@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azas Lab. — Android uygulamaları ve oyunları</title>
-<meta name="description" content="Azas Lab.: RadioLog, Playwave, Numatrix Sudoku, Emojiland, 2048 Realms, Kararmatik, Multi Screen TV ve Multi Screen Phone. Android uygulamaları ve oyunları / Android apps and games.">
+<meta name="description" content="Azas Lab.: RadioLog, Playwave, Numatrix Sudoku, Emojiland, 2048 Realms, Kararmatik, ZapRadio TV, Multi Screen TV ve Multi Screen Phone. Android uygulamaları ve oyunları / Android apps and games.">
 <meta name="theme-color" content="#0B0B1A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Azas Lab. — Android uygulamaları ve oyunları">
@@ -192,7 +192,7 @@
     <div class="apps" id="apps"></div>
     <noscript>
       <ul>
-        <li><a href="multiscreen-tv/">Multi Screen TV</a></li><li><a href="multiscreen-phone/">Multi Screen Phone</a></li>
+        <li><a href="zapradio-tv/">ZapRadio TV</a></li><li><a href="multiscreen-tv/">Multi Screen TV</a></li><li><a href="multiscreen-phone/">Multi Screen Phone</a></li>
         <li><a href="radiolog/">RadioLog</a></li><li><a href="playwave/">Playwave</a></li><li><a href="numatrix/">Numatrix</a></li>
         <li><a href="emojiland/">Emojiland</a></li><li><a href="2048realms/">2048 Realms</a></li><li><a href="kararmatik/">Kararmatik</a></li>
       </ul>
@@ -218,6 +218,9 @@
 (function(){
   // live:false = Play'de henüz herkese açık değil ("Yakında" yazar). Yayına çıkınca true yapın.
   const APPS=[
+    {id:'zapradio-tv',name:'ZapRadio TV',cat:'tv',acc:'#3FD3FF',icon:'zapradio-tv/img/icon192.png',media:{img:'zapradio-tv/img/og.jpg'},pkg:'com.azaslab.zapradiotv',live:false,privacy:'zapradio-tv/privacy.html',isNew:true,
+     tr:['Müzik ve Ses','Dünyanın radyoları televizyonunuzda: kumandayla gezinin, radyo hemen çalsın.',['Uyku zamanlayıcısı','Ekran koruyucu','25 dil']],
+     en:['Music & Audio','World radio on your TV: browse with the remote and it starts playing.',['Sleep timer','Screensaver','25 languages']]},
     {id:'multiscreen-tv',name:'Multi Screen TV',cat:'tv',acc:'#3AA0FF',icon:'multiscreen-tv/img/icon192.png',media:{img:'multiscreen-tv/img/og.jpg'},pkg:'com.multiscreentv',live:false,privacy:'multiscreen-tv/privacy.html',isNew:true,
      tr:['TV ve Video','Android TV\'de 4 canlı yayını aynı anda izleyin; kumandayla kolay.',['2x2 ızgara','M3U','40 dil']],
      en:['TV & Video','Watch 4 live streams at once on Android TV, easy with the remote.',['2x2 grid','M3U','40 languages']]},
