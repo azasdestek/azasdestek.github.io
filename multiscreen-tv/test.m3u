@@ -1,0 +1,9 @@
+#EXTM3U
+#EXTINF:-1 group-title="Test",Big Buck Bunny (HLS)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 group-title="Test",Sintel (DASH)
+https://storage.googleapis.com/shaka-demo-assets/sintel/dash.mpd
+#EXTINF:-1 group-title="Test",Tears of Steel (DASH)
+https://storage.googleapis.com/shaka-demo-assets/tos-ttml/dash.mpd
+#EXTINF:-1 group-title="Test",Spring (YouTube)
+https://www.youtube.com/watch?v=WhWc3b3KhnY
