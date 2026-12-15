@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hop On Pals: Color Bus Puzzle</title>
+<meta name="description" content="Hop On Pals: match the colors, clear the parking lot and help cute animal pals hop on! A free color puzzle for ages 3 and up, offline, in 20 languages. / Sevimli hayvan dostları doğru renkteki araca bindir! 3 yaş ve üzeri için ücretsiz renk bulmacası.">
+<meta name="theme-color" content="#4FB3FF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hop On Pals: Color Bus Puzzle">
+<meta property="og:description" content="Help cute pals hop on the right colored ride! / Sevimli dostları doğru renkteki araca bindir!">
+<meta property="og:image" content="https://azasdestek.github.io/hoponpals/img/og.jpg">
+<meta property="og:url" content="https://azasdestek.github.io/hoponpals/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon192.png">
+<link rel="apple-touch-icon" href="img/icon192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#4FB3FF;--sky2:#C9ECFF;--ink:#1D2A55;--deep:#1D4FA3;--sun:#FFD23F;--sunD:#E0A800;--coral:#FF5A5F;--coralD:#C2343A;--asphalt:#5B6080;--asphaltD:#474B68;--grass:#8FDB7A;--grassD:#6CC25A;--curb:#FFE7A8;
+  --title:"Baloo 2","Baloo Bhaijaan 2","M PLUS Rounded 1c",Jua,Mitr,Nunito,system-ui,sans-serif;--g:max(18px,calc((100vw - 1160px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--grass);color:var(--ink);font:700 18px/1.5 Nunito,"Baloo Bhaijaan 2","M PLUS Rounded 1c",Jua,Mitr,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.btn{font-family:var(--title);font-weight:800;line-height:1.1}
+h2{font-size:clamp(34px,5vw,56px);text-wrap:balance}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:14px}
+svg{display:block;overflow:visible}
+section{padding:clamp(56px,8vw,100px) var(--g);position:relative}
+.lead{font-size:clamp(18px,2vw,21px);max-width:34em;margin-top:10px;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:var(--ink);font-size:24px;padding:13px 30px 11px;border-radius:24px;box-shadow:0 7px 0 var(--sunD);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--sunD)}
+.btn:active{transform:translateY(6px);box-shadow:0 1px 0 var(--sunD)}
+.btn.red{background:var(--coralD);color:#fff;box-shadow:0 7px 0 #8E2026}
+
+/* ust cubuk */
+nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:14px;padding:16px var(--g)}
+nav a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:900}
+nav img{width:44px;height:44px;border-radius:13px}
+.lang{margin-inline-start:auto;position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;inset-inline-start:13px;width:20px;height:20px;pointer-events:none}
+.lang select{appearance:none;background:#fff;border:0;border-radius:22px;height:44px;padding-inline:42px 18px;font-size:16px;font-weight:800;cursor:pointer;max-width:200px}
+
+/* acilis */
+.hero{background:linear-gradient(var(--sky),var(--sky2) 78%);min-height:min(100svh,860px);padding:96px 0 0;display:flex;flex-direction:column;overflow:hidden;text-align:center}
+.hero .txt{position:relative;z-index:2;padding:0 18px;margin-block:auto;display:flex;flex-direction:column;align-items:center}
+h1{font-size:clamp(64px,13vw,150px);line-height:.86;color:#fff;-webkit-text-stroke:clamp(12px,2vw,22px) var(--deep);paint-order:stroke fill;letter-spacing:-.01em;direction:ltr}
+h1 b{white-space:nowrap}
+h1 span{display:inline-block;animation:letter 4s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+@keyframes letter{0%,60%,100%{transform:none}30%{transform:translateY(-7%) rotate(-2deg)}}
+.hero .lead{font-weight:800;margin:22px 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:16px 22px;justify-content:center;align-items:center}
+.soon{display:inline-flex;align-items:center;gap:9px;font-weight:900}
+.soon svg{width:24px;height:24px;flex:none}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:20px 0 10px;padding:0;list-style:none;font-size:16px;font-weight:800}
+.facts li{display:flex;align-items:center;gap:7px}
+.facts li::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}
+.sunny{position:absolute;right:6vw;top:74px;width:clamp(90px,14vw,190px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 0 clamp(16px,2.6vw,36px) #FFD23F4d}
+.cloud{position:absolute;left:0;width:var(--w);animation:drift var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes drift{from{transform:translateX(-40vw)}to{transform:translateX(110vw)}}
+.street{position:relative;direction:ltr;flex:none;margin-top:12px}
+.town{position:absolute;bottom:100%;left:0;width:100%;height:clamp(120px,20vw,230px);margin-bottom:-60px}
+.line{position:relative;z-index:1;background:linear-gradient(#0000 40%,var(--grass) 40%);display:flex;justify-content:center;align-items:flex-end;padding:0 10px;height:clamp(70px,11vw,122px)}
+.line button{width:clamp(44px,9.4vw,116px);margin-inline:clamp(-7px,-.4vw,-2px);animation:wait 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s)}
+@keyframes wait{to{transform:translateY(-7%)}}
+.jump svg{animation:jump .7s cubic-bezier(.3,.6,.4,1)}
+@keyframes jump{0%{transform:scale(1.1,.85)}40%{transform:translateY(-62%) scale(.94,1.08) rotate(-8deg)}80%{transform:scale(1.1,.88)}100%{transform:none}}
+.curb{height:16px;background:var(--curb);position:relative}
+.road{height:clamp(84px,11vw,124px);background:var(--asphalt);position:relative;overflow:visible}
+.road::before{content:"";position:absolute;inset:auto 0 22%;height:8px;background:repeating-linear-gradient(90deg,#ffffffd9 0 46px,#0000 46px 92px)}
+.ride{position:absolute;bottom:8%;left:0;width:clamp(170px,23vw,290px);animation:drive 15s linear infinite;z-index:2}
+@keyframes drive{from{transform:translateX(-320px)}to{transform:translateX(calc(100vw + 40px))}}
+.ride.honk svg{animation:honk .35s 2}
+@keyframes honk{50%{transform:scale(1.07,.94)}}
+
+/* oynanan bolum */
+.demo{background:var(--grass);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,70px);align-items:center}
+.demo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,#ffffff1f 0 90px,#0000 90px 180px)}
+.demo>*{position:relative}
+.demo .who{width:min(300px,70%);margin-top:26px;direction:ltr}
+.game{direction:ltr;position:relative;width:100%;max-width:560px;justify-self:end}
+.gbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gbar b{background:#fff;border-radius:20px;padding:6px 20px;font:800 20px/1.3 var(--title)}
+.round{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #5FAE4E}
+.round:active{transform:translateY(3px);box-shadow:0 1px 0 #5FAE4E}
+.round svg{width:24px;height:24px}
+.queue{position:relative;height:84px;background:#ffffffb8;border-radius:24px;display:flex;align-items:flex-end;padding:0 10px 8px 44px;overflow:hidden}
+.queue>svg{position:absolute;left:8px;bottom:6px;width:30px;height:70px}
+.queue i{flex:none;width:50px;margin-right:-7px;transition:width .25s}
+.queue i:first-of-type{width:68px;animation:wait .4s ease-in-out infinite alternate}
+.perons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.perons div{aspect-ratio:5/3.3;border-radius:14px;border:3px dashed #fff;background:#ffffff4d;display:grid;align-items:end}
+.perons svg{width:100%;animation:park .45s cubic-bezier(.3,1.6,.5,1)}
+.perons .sit svg{animation:honk .25s}
+.perons .go svg{animation:leave .75s ease-in forwards}
+@keyframes park{from{transform:translateY(50px) scale(.8);opacity:0}}
+@keyframes leave{25%{transform:translateX(-6px)}to{transform:translateX(420px);opacity:0}}
+.lot{border-radius:26px;background:var(--asphalt);border:7px solid var(--curb);overflow:hidden;position:relative;container-type:inline-size}
+.lot::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(var(--asphaltD),var(--asphaltD)) 50%/0 0 no-repeat}
+.cell{position:absolute;padding:.7%}
+.cell::before{content:"";display:block;width:100%;height:100%;background:var(--asphaltD);border-radius:16%}
+.car{position:absolute;z-index:1;transition:transform .45s ease-in,opacity .15s .33s;border-radius:18px}
+.car:focus-visible{outline-color:#fff;outline-offset:-4px}
+.car .bd{position:absolute;left:50%;top:50%}
+.car .hd{position:absolute;left:50%;top:50%;transform:translate(-50%,-53%)}
+.car.hint{animation:hint .55s ease-in-out infinite alternate}
+@keyframes hint{to{transform:scale(1.09)}}
+.car.bump{animation:bump .3s}
+@keyframes bump{30%{transform:translate(calc(var(--x)*9px),calc(var(--y)*9px))}65%{transform:translate(calc(var(--x)*-5px),calc(var(--y)*-5px))}}
+.over{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:16px;background:#1d2a55c7;border-radius:26px;text-align:center;padding:16px;animation:fade .3s}
+.over[hidden]{display:none}
+.over h3{font-size:clamp(34px,6vw,50px);color:#fff}
+.over .row{display:flex;justify-content:center}
+.over .row svg{width:clamp(54px,13vw,84px);margin-inline:-5px;animation:wait .42s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.14s)}
+@keyframes fade{from{opacity:0}}
+
+/* dostlar */
+.pals{background:var(--pc);transition:background .4s;overflow:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center;margin-top:26px}
+.big{position:relative;width:100%;max-width:440px;margin:auto;display:block}
+.big::before{content:"";position:absolute;left:4%;right:4%;bottom:-4%;height:26%;border-radius:50%;background:#fff}
+.big svg{position:relative;width:100%}
+.big.jump svg{animation:jump2 .8s cubic-bezier(.3,.6,.4,1)}
+@keyframes jump2{0%{transform:scale(1.06,.9)}40%{transform:translateY(-16%) rotate(-6deg)}78%{transform:scale(1.07,.92)}100%{transform:none}}
+.who2 h3{font-size:clamp(64px,10vw,124px);line-height:.95;direction:ltr;width:max-content}
+.who2 p{font-size:24px;font-weight:800;margin-bottom:22px}
+.pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;direction:ltr}
+.pick button{background:#ffffff8c;border-radius:22px;padding:5px;transition:transform .15s,background .15s}
+.pick button:hover{transform:translateY(-4px) rotate(-3deg)}
+.pick button[aria-pressed=true]{background:#fff;box-shadow:0 0 0 4px var(--ink)}
+
+/* dunyalar */
+.worlds{background:#fff}
+.scene{position:relative;height:clamp(290px,42vw,520px);margin:28px calc(var(--g)*-1) 0;overflow:hidden;direction:ltr}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;animation:fade .45s}
+.veh{position:absolute;left:50%;bottom:var(--b);width:clamp(210px,31vw,390px);margin-left:calc(clamp(210px,31vw,390px)/-2);animation:come .9s cubic-bezier(.2,1.1,.4,1)}
+.veh svg{animation:float 2.2s ease-in-out infinite alternate}
+@keyframes come{from{transform:translateX(-75vw)}}
+@keyframes float{to{transform:translateY(-5%) rotate(1deg)}}
+.tagw{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:18px;padding:7px 20px;font-weight:900;white-space:nowrap}
+.tagw[hidden]{display:none}
+.stops{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+.stops button{display:grid;justify-items:center;gap:8px;font:800 clamp(16px,1.7vw,21px)/1.2 var(--title);padding:4px 2px;align-content:start}
+.stops span{width:34px;height:34px;border-radius:50%;background:#fff;border:8px solid var(--asphalt);position:relative;transition:.2s}
+.stops::before{content:"";position:absolute;top:17px;left:10%;right:10%;height:9px;background:repeating-linear-gradient(90deg,var(--asphalt) 0 18px,#0000 18px 30px)}
+.stops [aria-pressed=true] span{border-color:var(--coral);background:var(--sun);transform:scale(1.25)}
+
+/* ebeveynler */
+.parents{background:var(--curb)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:96px}
+.cards article{background:#fff;border-radius:28px;padding:26px 22px 28px;position:relative}
+.cards svg{position:absolute;width:104px;bottom:calc(100% - 22px);inset-inline-start:16px;z-index:0}
+.cards h3{font-size:24px;margin-bottom:8px}
+.cards p{font-size:16.5px;font-weight:700;line-height:1.5}
+.cards article::before{content:"";position:absolute;inset:0;border-radius:28px;background:#fff;z-index:0}
+.cards h3,.cards p{position:relative}
+
+footer{background:var(--ink);color:#fff;text-align:center;padding:64px var(--g) 34px;font-size:16px}
+.sleep{display:flex;justify-content:center;direction:ltr;margin-bottom:20px}
+.sleep svg{width:clamp(50px,9vw,100px);margin-inline:-3px}
+footer h2{direction:ltr;margin-bottom:12px}
+footer .soon{font-size:20px}
+footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;list-style:none;padding:0;margin:30px 0 16px}
+footer a{color:#fff;display:inline-block;padding:8px 0}
+footer small{font-size:14px;color:#C9D3F2}
+
+@media(max-width:900px){
+  .demo,.stage{grid-template-columns:minmax(0,1fr)}
+  .demo .who{display:none}
+  .game{justify-self:center}
+  .big{max-width:270px}
+  .who2{text-align:center}.who2 h3{width:auto}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:106px}
+}
+@media(max-width:560px){
+  h1{font-size:min(23vw,96px)}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .stops{grid-template-columns:minmax(0,1fr);gap:2px;margin-inline:auto;width:max-content}
+  .stops button{grid-template-columns:34px auto;align-items:center;justify-items:start;gap:16px;min-height:50px;text-align:start;font-size:20px}
+  .stops::before{left:13px;inset-inline-start:13px;right:auto;top:22px;bottom:22px;width:9px;height:auto;background:repeating-linear-gradient(var(--asphalt) 0 14px,#0000 14px 24px)}
+  [dir=rtl] .stops::before{left:auto;right:13px}
+  .queue{height:74px}.queue i{width:42px}.queue i:first-of-type{width:58px}
+  nav a span{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.ride{transform:translateX(30vw)!important;animation:none!important}.cloud{animation:none!important;transform:translateX(var(--rest))}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav>
+    <a href="https://azasdestek.github.io/"><img src="img/icon192.png" alt="" width="44" height="44"><span>Azas Lab.</span></a>
+    <div class="lang"><svg viewBox="0 0 24 24" fill="none" stroke="#1D2A55" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c6 6 6 13 0 19M12 2.5c-6 6-6 13 0 19"/></svg><select id="lang" aria-label="Language"></select></div>
+  </nav>
+  <div class="sunny"></div>
+  <div id="clouds"></div>
+  <div class="txt">
+    <h1 id="h1" aria-label="Hop On Pals"></h1>
+    <p class="lead" data-t="tag">The cutest pals are waiting at the stop. Find the ride in their color and help everyone hop on!</p>
+    <div class="cta"><a class="btn" href="#play" data-t="play_now">Play now</a><span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#FBBC04" d="m17.2 15.4-3.4-3.4 3.4-3.4 3.9 2.2c1.1.6 1.1 1.8 0 2.4l-3.9 2.2z"/><path fill="#EA4335" d="M17.2 15.4 13.8 12 3.6 22.2c.4.2.9.2 1.4-.1l12.2-6.7z"/><path fill="#4285F4" d="M17.2 8.6 5 1.9c-.5-.3-1-.3-1.4-.1L13.8 12l3.4-3.4z"/></svg><span data-t="soon">Coming soon to Google Play</span></span></div>
+    <ul class="facts"><li style="--c:#FF5A5F" data-t="age">Ages 3+</li><li style="--c:#2E9A4A" data-t="free">Free</li><li style="--c:#9B6BFF" data-t="offline">Plays offline</li><li style="--c:#FF9A2E" data-t="langs">20 languages</li></ul>
+  </div>
+  <div class="street">
+    <div class="town" id="town"></div>
+    <div class="line" id="line"></div>
+    <div class="curb"></div>
+    <div class="road"><button class="ride" id="ride" aria-label="Bus"></button></div>
+  </div>
+</header>
+
+<main>
+<section class="demo" id="play">
+  <div>
+    <h2 data-t="demo_h">Try it right here</h2>
+    <p class="lead" data-t="demo_p">Tap a ride with a clear way out. Pals hop on when the color matches.</p>
+    <div class="who" id="who"></div>
+  </div>
+  <div class="game">
+    <div class="gbar">
+      <button class="round" id="re"><svg viewBox="0 0 24 24" fill="none" stroke="#1D2A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7.5 7.5 0 1 0 2.4-5.5M5 3.5V8h4.6"/></svg></button>
+      <b id="lv">1</b>
+      <button class="round" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1D2A55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#1D2A55" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9q2.4 3 0 6M18.5 6.5q4.4 5.5 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+    </div>
+    <div class="queue" id="queue"></div>
+    <div class="perons" id="perons"></div>
+    <div class="lot" id="lot"></div>
+    <div class="over" id="over" hidden><h3></h3><div class="row"></div><button class="btn"></button></div>
+  </div>
+</section>
+
+<section class="pals" id="pals">
+  <h2 data-t="pals_h">Meet the pals</h2>
+  <p class="lead" data-t="pals_p">Ten colors, ten pals. Tap one to say hello!</p>
+  <div class="stage">
+    <button class="big" id="big"></button>
+    <div class="who2"><div aria-live="polite"><h3 id="pn"></h3><p id="pd"></p></div><div class="pick" id="pick"></div></div>
+  </div>
+</section>
+
+<section class="worlds">
+  <h2 data-t="worlds_h">Five worlds to visit</h2>
+  <p class="lead" data-t="worlds_p">The trip starts in Sunny Town. More worlds are on the way!</p>
+  <div class="scene" id="scene"></div>
+  <div class="stops" id="stops"></div>
+</section>
+
+<section class="parents">
+  <h2 data-t="parents">For parents</h2>
+  <div class="cards" id="cards">
+    <article data-p="aslan"><h3 data-t="p1_h">Kid-safe ads</h3><p data-t="p1_p"></p></article>
+    <article data-p="penguen"><h3 data-t="p2_h">No account needed</h3><p data-t="p2_p"></p></article>
+    <article data-p="kopek"><h3 data-t="p3_h">Parental gate</h3><p data-t="p3_p"></p></article>
+    <article data-p="civciv"><h3 data-t="kids_mode">Little Ones mode</h3><p data-t="kids_mode_desc"></p></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="sleep" id="sleep"></div>
+  <h2>Hop On Pals</h2>
+  <span class="soon" data-t="soon">Coming soon to Google Play</span>
+  <ul><li><a href="privacy.html" data-t="privacy">Privacy policy</a></li><li><a href="mailto:azas.destek@gmail.com" data-t="contact">Contact us</a></li><li><a href="https://azasdestek.github.io/">Azas Lab.</a></li></ul>
+  <small>© 2026 Azas Lab. · Google Play and the Google Play logo are trademarks of Google LLC.</small>
+</footer>
+
+<script src="brand.js"></script>
+<script src="i18n.js"></script>
+<script>
+{
+hopDefs();
+const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pal=(id,e='')=>`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#c-${id}${e&&'-'+e}"/></svg>`;
+let T=I18N.en;
+
+/* ---------- ses ---------- */
+let ac,sound=true;
+function tone(f,t=0,d=.12,type='sine',v=.14,to=f){
+  if(!sound)return;
+  ac??=new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;
+  o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(to,s+d);
+  g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
+  o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d);
+}
+const sfx={pop:i=>tone(420+i*45,0,.13,'sine',.16,820+i*60),honk(){tone(330,0,.13,'square',.05);tone(392,0,.13,'square',.05);tone(330,.17,.22,'square',.05);tone(392,.17,.22,'square',.05)},bump:()=>tone(160,0,.14,'triangle',.22,80),win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.24,'triangle',.16))},sad(){tone(392,0,.2,'triangle',.14);tone(294,.2,.34,'triangle',.14)}};
+
+/* ---------- acilis ---------- */
+$('h1').innerHTML=['Hop','On','Pals'].map((w,k)=>`<b>${[...w].map((c,i)=>`<span aria-hidden="true" style="--i:${k*3+i}">${c}</span>`).join('')}</b>`).join(' ');
+$('clouds').innerHTML=[[190,60,'90px',-12,'12vw'],[130,82,'200px',-50,'70vw'],[240,74,'300px',-34,'44vw']].map(([w,t,y,d,r])=>`<svg class="cloud" style="--w:${w}px;--t:${t}s;--d:${d}s;--rest:${r};top:${y}" viewBox="0 0 120 60" fill="#fff" aria-hidden="true"><path d="M22 54a20 20 0 0 1 3-39 27 27 0 0 1 49-4 22 22 0 0 1 27 18 13 13 0 0 1-2 25z"/></svg>`).join('');
+const house=(x,y,w,h,c,r)=>`<path d="M${x} ${y}h${w}v${-h}l${-w/2} ${-w*.42}L${x} ${y-h}z" fill="${c}"/><path d="M${x-10} ${y-h+4}L${x+w/2} ${y-h-w*.5}L${x+w+10} ${y-h+4}z" fill="${r}"/><path d="M${x+w*.6} ${y-h+18}h${w*.22}v${w*.24}h${-w*.22}zM${x+w*.16} ${y-h+18}h${w*.22}v${w*.24}h${-w*.22}z" fill="#FFF3A8"/><path d="M${x+w*.36} ${y}v-34a${w*.14} 14 0 0 1 ${w*.28} 0v34z" fill="${r}"/>`;
+const tree=(x,y,s,c='#4CCB6A',d='#2E9A4A')=>`<path d="M${x-5*s} ${y}v${-40*s}h${10*s}v${40*s}z" fill="#8E5A2B"/><circle cx="${x}" cy="${y-62*s}" r="${34*s}" fill="${d}"/><circle cx="${x-6*s}" cy="${y-67*s}" r="${27*s}" fill="${c}"/>`;
+const town=`<path d="M0 190Q180 60 400 170T820 150T1200 120V300H0z" fill="#A9E39A"/><path d="M0 250Q260 130 560 220T1200 190V300H0z" fill="#8FDB7A"/>`+house(120,236,96,70,'#FFF','#FF5A5F')+house(236,232,74,104,'#FFE1EE','#9B6BFF')+tree(350,238,1.1)+tree(70,246,.9)+house(880,226,104,78,'#FFF3D6','#3FA2F5')+house(1010,222,78,108,'#FFF','#FF9A2E')+tree(1130,232,1.2);
+$('town').innerHTML=`<svg viewBox="0 0 1200 300" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${town}</svg>`;
+$('line').innerHTML=C.map((o,i)=>`<button style="--i:${i}" data-i="${i}">${pal(o.id,i%4===1?'sevincli':'')}</button>`).join('');
+$('line').onclick=e=>{const b=e.target.closest('button');if(b)hop(b,+b.dataset.i)};
+function hop(b,i){b.innerHTML=pal(C[i].id,'sevincli');b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');sfx.pop(i)}
+$('ride').innerHTML=veh('bus','ugur',['kedi','tilki','kurbaga'].map(x=>x+'-sevincli'));
+$('ride').onclick=()=>{const r=$('ride');r.classList.remove('honk');void r.offsetWidth;r.classList.add('honk');sfx.honk()};
+$('who').innerHTML=veh('bus','civciv',['maymun-sevincli','civciv-sevincli','aslan-sevincli']);
+$('sleep').innerHTML=['kopek','kedi','ahtapot','aslan','ugur'].map(x=>pal(x,'uykulu')).join('');
+document.querySelectorAll('[data-p]').forEach(a=>a.insertAdjacentHTML('afterbegin',pal(a.dataset.p,a.dataset.p==='civciv'?'sevincli':'')));
+
+/* ---------- oyun: uygulamadaki kurallarin kucuk hali ---------- */
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]];
+const body=o=>`<svg viewBox="0 0 200 100"><rect x="8" y="2" width="34" height="14" rx="5" fill="${ink}"/><rect x="148" y="2" width="34" height="14" rx="5" fill="${ink}"/><rect x="8" y="84" width="34" height="14" rx="5" fill="${ink}"/><rect x="148" y="84" width="34" height="14" rx="5" fill="${ink}"/><rect x="4" y="9" width="192" height="82" rx="24" fill="${o.c}" ${st(o.d,4)}/><rect x="24" y="20" width="118" height="60" rx="16" fill="#fff" opacity=".28"/><rect x="150" y="17" width="28" height="66" rx="11" fill="#D8F0FF" ${st(o.d,3)}/><circle cx="189" cy="22" r="5.5" fill="#FFF3A8" ${st(o.d,2)}/><circle cx="189" cy="78" r="5.5" fill="#FFF3A8" ${st(o.d,2)}/><path d="M157 36L173 50L157 64Z" fill="${ink}"/></svg>`;
+const SIZES=[[5,4,4],[5,5,6],[6,5,8],[6,6,9]];
+let G,run=0,level=0,idle;
+const cells=c=>[[c.x,c.y],[c.x+(c.d%2?0:1),c.y+(c.d%2)]];
+function path(c,W,H){ // aracin onundeki hucreler, sinira kadar
+  const [dx,dy]=DIR[c.d],cs=cells(c);let [x,y]=(dx+dy>0)?cs[1]:cs[0];const p=[];
+  for(x+=dx,y+=dy;x>=0&&y>=0&&x<W&&y<H;x+=dx,y+=dy)p.push(x+','+y);return p;
+}
+function make(W,H,n){
+  for(;;){
+    const cars=[],occ=new Set(),cols=C.map((_,i)=>i).sort(()=>Math.random()-.5);
+    for(let k=0;k<n;k++){
+      const opts=[];
+      for(let d=0;d<4;d++)for(let x=0;x<W-(d%2?0:1);x++)for(let y=0;y<H-(d%2);y++){
+        const c={x,y,d};
+        if(cells(c).some(p=>occ.has(p+''))||path(c,W,H).some(p=>occ.has(p)))continue;
+        const mine=new Set(cells(c).map(String));
+        opts.push([cars.filter(o=>path(o,W,H).some(p=>mine.has(p))).length+Math.random()*.9,c]);
+      }
+      if(!opts.length)break;
+      const c=opts.sort((a,b)=>b[0]-a[0])[0][1];c.col=cols[k];c.id=k;cars.push(c);cells(c).forEach(p=>occ.add(p+''));
+    }
+    if(cars.length<n)continue;
+    // Cozum, yerlestirmenin tersidir; komsu araclarin birer yolcusu yer degistirir
+    const q=[...cars].reverse().flatMap(c=>[c.col,c.col,c.col]);
+    for(let i=3;i<q.length;i+=3)if(level&&Math.random()<.6)[q[i-1],q[i]]=[q[i],q[i-1]];
+    return {W,H,cars,q,slots:[null,null,null,null],busy:false,done:false};
+  }
+}
+const free=c=>{const o=new Set(G.cars.flatMap(x=>x===c?[]:cells(x).map(String)));return !path(c,G.W,G.H).some(p=>o.has(p))};
+function start(){
+  run++;const [W,H,n]=SIZES[Math.min(level,3)];G=make(W,H,n);
+  $('over').hidden=true;$('lv').textContent=level+1;
+  const lot=$('lot');lot.style.aspectRatio=W+'/'+H;
+  let h='';for(let y=0;y<H;y++)for(let x=0;x<W;x++)h+=`<div class="cell" style="left:${x/W*100}%;top:${y/H*100}%;width:${100/W}%;height:${100/H}%"></div>`;
+  lot.innerHTML=h;
+  G.cars.forEach(c=>{
+    const v=c.d%2,b=document.createElement('button');b.className='car';c.el=b;
+    b.style.cssText=`left:${c.x/W*100}%;top:${c.y/H*100}%;width:${(v?1:2)/W*100}%;height:${(v?2:1)/H*100}%;--x:${DIR[c.d][0]};--y:${DIR[c.d][1]}`;
+    b.innerHTML=`<div class="bd" style="width:${v?192:96}%;transform:translate(-50%,-50%) rotate(${c.d*90}deg)">${body(C[c.col])}</div><div class="hd" style="width:${v?76:38}%">${pal(C[c.col].id)}</div>`;
+    b.onclick=()=>tap(c);lot.append(b);
+  });
+  names();draw();hint();
+}
+function names(){G&&G.cars.forEach(c=>c.el.setAttribute('aria-label',T.colors[c.col]+', '+T.animals[c.col]))}
+const sign='<svg viewBox="0 0 30 70" aria-hidden="true"><rect x="12.500" y="20" width="5" height="50" rx="2" fill="#1D2A55"/><circle cx="15" cy="16" r="13" fill="#FFD23F" stroke="#E0A800" stroke-width="3"/><rect x="7" y="11" width="16" height="10" rx="3" fill="#FF5A5F"/></svg>';
+function draw(){
+  $('queue').innerHTML=sign+G.q.slice(0,12).map((c,i)=>`<i>${pal(C[c].id,i===0&&G.lost?'uzgun':'')}</i>`).join('');
+  $('perons').innerHTML=G.slots.map(()=>'<div></div>').join('');
+  G.slots.forEach((s,i)=>s&&slot(i));
+}
+function slot(i,cls=''){const s=G.slots[i],d=$('perons').children[i];d.className=cls;d.innerHTML=s?veh('bus',C[s.col].id,Array(s.n).fill(C[s.col].id+'-sevincli')):''}
+function shift(){const i=$('queue').querySelector('i');i&&i.remove();const c=G.q[11];if(c!=null)$('queue').insertAdjacentHTML('beforeend',`<i>${pal(C[c].id)}</i>`)}
+function hint(){
+  clearTimeout(idle);G.cars.forEach(c=>c.el.classList.remove('hint'));
+  idle=setTimeout(()=>{if(G.done)return;const c=G.cars.find(c=>free(c)&&c.col===G.q[0])||[...G.cars].reverse().find(free);c&&!G.slots.some(s=>s&&s.col===G.q[0])&&c.el.classList.add('hint')},level?6500:2500);
+}
+async function tap(c){
+  if(G.done||c.out)return;hint();
+  const i=G.slots.indexOf(null);
+  if(!free(c)||i<0){c.el.classList.remove('bump');void c.el.offsetWidth;c.el.classList.add('bump');sfx.bump();return}
+  c.out=true;const r=run,s=G.slots[i]={col:c.col,n:0,ready:false};
+  G.cars=G.cars.filter(x=>x!==c);
+  const [dx,dy]=DIR[c.d],v=c.d%2;sfx.pop(0);
+  c.el.style.transform=`translate(${dx*(v?700:350)}%,${dy*(v?350:700)}%)`;c.el.style.opacity=0;c.el.disabled=true;
+  await wait(430);if(r!==run)return;
+  c.el.remove();s.ready=true;slot(i);await wait(300);if(r===run)pump();
+}
+async function pump(){
+  if(G.busy)return;G.busy=true;const r=run;
+  for(;;){
+    const i=G.slots.findIndex(s=>s&&s.ready&&s.n<3&&s.col===G.q[0]);
+    if(i<0)break;
+    const s=G.slots[i];G.q.shift();s.n++;shift();slot(i,'sit');sfx.pop(s.n*2);
+    if(s.n===3)leave(i,r);
+    await wait(250);if(r!==run)return;
+  }
+  G.busy=false;
+  if(!G.q.length)return end(true);
+  if(G.slots.every(s=>s&&s.ready&&s.n<3))end(false);
+}
+async function leave(i,r){await wait(260);if(r!==run)return;slot(i,'go');sfx.honk();await wait(740);if(r!==run)return;G.slots[i]=null;slot(i);if(!G.done)pump()}
+async function end(won){
+  if(G.done)return;G.done=true;clearTimeout(idle);const r=run,g=G;if(!won){G.lost=true;$('queue').querySelector('i').innerHTML=pal(C[G.q[0]].id,'uzgun')}
+  await wait(won?1000:500);if(r!==run)return;
+  won?sfx.win():sfx.sad();const o=$('over');o.dataset.won=won?1:'';
+  o.children[1].innerHTML=(won?C.slice().sort(()=>Math.random()-.5).slice(0,5).map(x=>pal(x.id,'sevincli')):[pal(C[g.q[0]].id,'uzgun')]).map((s,i)=>s.replace('<svg',`<svg style="--i:${i}"`)).join('');
+  overText();o.hidden=false;o.children[2].focus({preventScroll:true});
+}
+function overText(){const o=$('over'),w=!!o.dataset.won;o.children[0].textContent=w?T.great:T.stops_full;o.children[2].textContent=w?T.next:T.try_again;o.children[2].className=w?'btn':'btn red'}
+$('over').children[2].onclick=()=>{if($('over').dataset.won)level++;start()};
+$('re').onclick=start;
+const sv=()=>{$('snd').setAttribute('aria-pressed',sound);$('snd').querySelector('.on').style.display=sound?'':'none';$('snd').querySelector('.off').style.display=sound?'none':''};
+$('snd').onclick=()=>{sound=!sound;sv();sfx.pop(2)};sv();
+
+/* ---------- dostlar ---------- */
+let cur=6;
+$('pick').innerHTML=C.map((o,i)=>`<button data-i="${i}">${pal(o.id)}</button>`).join('');
+function show(i,jump){
+  cur=i;const o=C[i],b=$('big');
+  $('pals').style.setProperty('--pc',`color-mix(in srgb,${o.id==='aslan'?'#F5B85A':o.c} 52%,#fff)`);
+  $('pn').textContent=o.n;$('pd').textContent=T.animals[i]+' · '+T.colors[i];
+  b.setAttribute('aria-label',o.n);[...$('pick').children].forEach((x,k)=>{x.setAttribute('aria-pressed',k===i);x.setAttribute('aria-label',C[k].n+', '+T.animals[k])});
+  if(jump)hop(b,i);else b.innerHTML=pal(o.id);
+}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)};
+$('big').onclick=()=>hop($('big'),cur);
+
+/* ---------- dunyalar ---------- */
+const cl=(x,y,s,f='#fff')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M22 54a20 20 0 0 1 3-39 27 27 0 0 1 49-4 22 22 0 0 1 27 18 13 13 0 0 1-2 25z" fill="${f}"/>`;
+const bg=(a,b)=>`<defs><linearGradient id="sg" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="-600" width="2400" height="520" fill="url(#sg)"/>`;
+const wide=(y,f)=>`<rect x="-600" y="${y}" width="2400" height="${520-y}" fill="${f}"/>`;
+const wave=(y,f)=>`<path d="M-600 ${y}${'q25 -18 50 0t50 0'.repeat(24)}V520H-600z" fill="${f}"/>`;
+const W=[
+ {v:['bus','tilki',['kedi','kopek','civciv']],b:'9%',s:()=>bg('#4FB3FF','#DDF3FF')+`<circle cx="960" cy="100" r="62" fill="#FFD23F"/><circle cx="960" cy="100" r="88" fill="#FFD23F" opacity=".3"/>`+cl(170,50,1.5)+cl(640,90,1)+`<g transform="translate(0 130)">${town}</g>`+wide(405,'#FFE7A8')+wide(418,'#5B6080')+`<path d="M-600 480H1800" stroke="#fff" stroke-width="8" stroke-dasharray="46 46"/>`},
+ {v:['train','kurbaga',['maymun','kurbaga']],b:'8%',s:()=>bg('#A7E3D0','#F2FBD9')+[-20,90,210,320,450,570,690,800,930,1050,1180].map((x,i)=>tree(x,360,2+i%3*.35,'#8FD9A0','#74C58A')).join('')+`<path d="M-600 350Q200 290 600 345T1800 330V520H-600z" fill="#5FBF6B"/>`+[40,190,1010,1160].map((x,i)=>tree(x,430,2.5+i%2*.5)+[0,1,2,3].map(k=>`<circle cx="${x-36+k*24}" cy="${430-(150+k%2*36)}" r="9" fill="${k%2?'#9B6BFF':'#FF4D5E'}"/>`).join('')).join('')+wide(440,'#4AA85A')+`<path d="M-600 474H1800" stroke="#8E5A2B" stroke-width="22" stroke-dasharray="12 24"/><path d="M-600 467H1800M-600 481H1800" stroke="#474B68" stroke-width="5"/>`},
+ {v:['boat','penguen',['penguen','ahtapot','kopek']],b:'16%',s:()=>bg('#7CD3FF','#FFF1C9')+`<circle cx="260" cy="130" r="60" fill="#FFD23F"/>`+cl(760,50,1.5)+cl(470,110,.9)+wide(300,'#3FA2F5')+`<path d="M830 312Q930 232 1080 300L1110 312z" fill="#FFE2A0"/><path d="M955 268Q942 200 978 150" stroke="#8E5A2B" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M978 152q-60-38-92 12q50-18 92-12zM978 152q60-38 92 12q-50-18-92-12zM978 152q-8-58-66-54q44 12 66 54zM978 152q8-58 66-54q-44 12-66 54z" fill="#4CCB6A"/>`+wave(350,'#5DB7FF')+wave(395,'#3FA2F5')+wave(450,'#2586DB')},
+ {v:['balloon','kedi',['kedi','aslan']],b:'24%',s:()=>bg('#9CCBFF','#FFE1EE')+['#FF5A5F','#FF9A2E','#FFD23F','#4CCB6A','#3FA2F5','#9B6BFF'].map((c,i)=>`<circle cx="600" cy="500" r="${400-i*24}" fill="none" stroke="${c}" stroke-width="24" opacity=".8"/>`).join('')+cl(60,90,2)+cl(960,60,2.3)+cl(850,230,1.2,'#FFF6FB')+[-500,-300,-100,80,270,460,650,840,1030,1200,1400,1600].map((x,i)=>cl(x,350+i%2*34,3.1,i%2?'#fff':'#FFF0F7')).join('')},
+ {v:['rocket','ahtapot',['aslan','maymun']],b:'34%',s:()=>bg('#1D2A55','#5B3FA8')+Array.from({length:70},(_,i)=>`<circle cx="${Math.sin(i*12.9)*43758%1200}" cy="${Math.abs(Math.sin(i*78.2)*9631%400)}" r="${1.500+i%4}" fill="${i%5?'#fff':'#FFD23F'}"/>`).join('')+`<circle cx="970" cy="130" r="72" fill="#FF9A2E"/><path d="M905 100a72 72 0 0 1 130-8q-60 26-130 8zM899 142q80 24 142 0q-4 24-18 38q-60 12-108-6z" fill="#FFC27A"/><ellipse cx="970" cy="134" rx="122" ry="24" fill="none" stroke="#FFE7A8" stroke-width="11" transform="rotate(-14 970 134)"/><path d="M906 108a72 72 0 0 1 128-4l6 18-140 24z" fill="#FF9A2E"/><circle cx="210" cy="140" r="46" fill="#7FD0FF"/><circle cx="196" cy="126" r="11" fill="#5DB7E8"/><circle cx="226" cy="156" r="8" fill="#5DB7E8"/><path d="M-600 450Q600 360 1800 450V520H-600z" fill="#C9CCE0"/><ellipse cx="330" cy="462" rx="56" ry="13" fill="#A9AEC9"/><ellipse cx="820" cy="450" rx="40" ry="9" fill="#A9AEC9"/><ellipse cx="620" cy="490" rx="70" ry="12" fill="#A9AEC9"/>`}
+];
+let wi=0;
+$('stops').innerHTML=W.map((_,i)=>`<button data-i="${i}"><span></span><b></b></button>`).join('');
+function world(i){
+  wi=i;const w=W[i];
+  $('scene').innerHTML=`<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${w.s()}</svg><div class="veh" style="--b:${w.b}">${veh(...w.v)}</div><div class="tagw"${i?'':' hidden'}></div>`;
+  worldText();
+}
+function worldText(){$('scene').lastChild.textContent=T.badge;[...$('stops').children].forEach((b,k)=>{b.setAttribute('aria-pressed',k===wi);b.lastChild.textContent=T.worlds[k]})}
+$('stops').onclick=e=>{const b=e.target.closest('button');if(b){world(+b.dataset.i);sfx.honk()}};
+
+/* ---------- dil ---------- */
+const FONT={ar:'Baloo+Bhaijaan+2:wght@700;800',ja:'M+PLUS+Rounded+1c:wght@700;800',ko:'Jua',th:'Mitr:wght@500;600'};
+const sel=$('lang');
+Object.entries(I18N).forEach(([k,v])=>sel.add(new Option(v.name,k)));
+function match(l){
+  if(!l)return;l=l.toLowerCase();
+  if(l.startsWith('zh'))return /tw|hk|mo|hant/.test(l)?'zh-TW':'zh-CN';
+  const b=l.split('-')[0];return I18N[b]?b:undefined;
+}
+function setLang(l){
+  T=I18N[l];sel.value=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=T.title;
+  if(FONT[l]&&!$('f-'+l)){const k=document.createElement('link');k.id='f-'+l;k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family='+FONT[l]+'&display=swap';document.head.append(k)}
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
+  sel.setAttribute('aria-label',T.language);$('re').setAttribute('aria-label',T.restart);$('snd').setAttribute('aria-label',T.sound);
+  [...$('line').children].forEach((b,i)=>b.setAttribute('aria-label',C[i].n+', '+T.animals[i]));
+  names();overText();show(cur);worldText();
+}
+sel.onchange=()=>{setLang(sel.value);try{localStorage.setItem('hop_lang',sel.value);localStorage.setItem('lang',sel.value==='tr'?'tr':'en')}catch{}};
+let saved;try{saved=localStorage.getItem('hop_lang')}catch{}
+world(0);start();
+setLang(match(new URLSearchParams(location.search).get('lang'))||match(saved)||(navigator.languages||[navigator.language]).map(match).find(Boolean)||'en');
+}
+</script>
+</body>
+</html>

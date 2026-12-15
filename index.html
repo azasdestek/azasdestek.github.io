@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azas Lab. — Android uygulamaları ve oyunları</title>
-<meta name="description" content="Azas Lab.: RadioLog, Playwave, Numatrix Sudoku, Emojiland, 2048 Realms, Kararmatik, ZapRadio TV, Multi Screen TV ve Multi Screen Phone. Android uygulamaları ve oyunları / Android apps and games.">
+<meta name="description" content="Azas Lab.: Hop On Pals, RadioLog, Playwave, Numatrix Sudoku, Emojiland, 2048 Realms, Kararmatik, ZapRadio TV, Multi Screen TV ve Multi Screen Phone. Android uygulamaları ve oyunları / Android apps and games.">
 <meta name="theme-color" content="#0B0B1A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Azas Lab. — Android uygulamaları ve oyunları">
@@ -192,7 +192,7 @@
     <div class="apps" id="apps"></div>
     <noscript>
       <ul>
-        <li><a href="zapradio-tv/">ZapRadio TV</a></li><li><a href="multiscreen-tv/">Multi Screen TV</a></li><li><a href="multiscreen-phone/">Multi Screen Phone</a></li>
+        <li><a href="hoponpals/">Hop On Pals</a></li><li><a href="zapradio-tv/">ZapRadio TV</a></li><li><a href="multiscreen-tv/">Multi Screen TV</a></li><li><a href="multiscreen-phone/">Multi Screen Phone</a></li>
         <li><a href="radiolog/">RadioLog</a></li><li><a href="playwave/">Playwave</a></li><li><a href="numatrix/">Numatrix</a></li>
         <li><a href="emojiland/">Emojiland</a></li><li><a href="2048realms/">2048 Realms</a></li><li><a href="kararmatik/">Kararmatik</a></li>
       </ul>
@@ -218,6 +218,9 @@
 (function(){
   // live:false = Play'de henüz herkese açık değil ("Yakında" yazar). Yayına çıkınca true yapın.
   const APPS=[
+    {id:'hoponpals',name:'Hop On Pals',cat:'game',acc:'#FFD23F',icon:'hoponpals/img/icon192.png',media:{img:'hoponpals/img/feature.jpg'},pkg:'com.azaslab.hoponpals',live:false,privacy:'hoponpals/privacy.html',isNew:true,
+     tr:['Çocuk · Bulmaca','Sevimli hayvan dostları doğru renkteki araca bindir! 3 yaş ve üzeri herkes için.',['Ücretsiz','İnternetsiz','20 dil']],
+     en:['Kids · Puzzle','Help cute animal pals hop on the right colored ride! For ages 3 and up.',['Free','Offline','20 languages']]},
     {id:'zapradio-tv',name:'ZapRadio TV',cat:'tv',acc:'#3FD3FF',icon:'zapradio-tv/img/icon192.png',media:{img:'zapradio-tv/img/og.jpg'},pkg:'com.azaslab.zapradiotv',live:false,privacy:'zapradio-tv/privacy.html',isNew:true,
      tr:['Müzik ve Ses','Dünyanın radyoları televizyonunuzda: kumandayla gezinin, radyo hemen çalsın.',['Uyku zamanlayıcısı','Ekran koruyucu','25 dil']],
      en:['Music & Audio','World radio on your TV: browse with the remote and it starts playing.',['Sleep timer','Screensaver','25 languages']]},
