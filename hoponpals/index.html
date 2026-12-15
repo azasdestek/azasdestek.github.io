@@ -141,8 +141,6 @@ h1 span{display:inline-block;animation:letter 4s ease-in-out infinite;animation-
 .veh svg{animation:float 2.2s ease-in-out infinite alternate}
 @keyframes come{from{transform:translateX(-75vw)}}
 @keyframes float{to{transform:translateY(-5%) rotate(1deg)}}
-.tagw{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:18px;padding:7px 20px;font-weight:900;white-space:nowrap}
-.tagw[hidden]{display:none}
 .stops{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
 .stops button{display:grid;justify-items:center;gap:8px;font:800 clamp(16px,1.7vw,21px)/1.2 var(--title);padding:4px 2px;align-content:start}
 .stops span{width:34px;height:34px;border-radius:50%;background:#fff;border:8px solid var(--asphalt);position:relative;transition:.2s}
@@ -266,8 +264,8 @@ footer small{font-size:14px;color:#C9D3F2}
   <small>© 2026 Azas Lab. · Google Play and the Google Play logo are trademarks of Google LLC.</small>
 </footer>
 
-<script src="brand.js"></script>
-<script src="i18n.js"></script>
+<script src="brand.js?v=2"></script>
+<script src="i18n.js?v=2"></script>
 <script>
 {
 hopDefs();
@@ -420,19 +418,19 @@ const wide=(y,f)=>`<rect x="-600" y="${y}" width="2400" height="${520-y}" fill="
 const wave=(y,f)=>`<path d="M-600 ${y}${'q25 -18 50 0t50 0'.repeat(24)}V520H-600z" fill="${f}"/>`;
 const W=[
  {v:['bus','tilki',['kedi','kopek','civciv']],b:'9%',s:()=>bg('#4FB3FF','#DDF3FF')+`<circle cx="960" cy="100" r="62" fill="#FFD23F"/><circle cx="960" cy="100" r="88" fill="#FFD23F" opacity=".3"/>`+cl(170,50,1.5)+cl(640,90,1)+`<g transform="translate(0 130)">${town}</g>`+wide(405,'#FFE7A8')+wide(418,'#5B6080')+`<path d="M-600 480H1800" stroke="#fff" stroke-width="8" stroke-dasharray="46 46"/>`},
- {v:['train','kurbaga',['maymun','kurbaga']],b:'8%',s:()=>bg('#A7E3D0','#F2FBD9')+[-20,90,210,320,450,570,690,800,930,1050,1180].map((x,i)=>tree(x,360,2+i%3*.35,'#8FD9A0','#74C58A')).join('')+`<path d="M-600 350Q200 290 600 345T1800 330V520H-600z" fill="#5FBF6B"/>`+[40,190,1010,1160].map((x,i)=>tree(x,430,2.5+i%2*.5)+[0,1,2,3].map(k=>`<circle cx="${x-36+k*24}" cy="${430-(150+k%2*36)}" r="9" fill="${k%2?'#9B6BFF':'#FF4D5E'}"/>`).join('')).join('')+wide(440,'#4AA85A')+`<path d="M-600 474H1800" stroke="#8E5A2B" stroke-width="22" stroke-dasharray="12 24"/><path d="M-600 467H1800M-600 481H1800" stroke="#474B68" stroke-width="5"/>`},
- {v:['boat','penguen',['penguen','ahtapot','kopek']],b:'16%',s:()=>bg('#7CD3FF','#FFF1C9')+`<circle cx="260" cy="130" r="60" fill="#FFD23F"/>`+cl(760,50,1.5)+cl(470,110,.9)+wide(300,'#3FA2F5')+`<path d="M830 312Q930 232 1080 300L1110 312z" fill="#FFE2A0"/><path d="M955 268Q942 200 978 150" stroke="#8E5A2B" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M978 152q-60-38-92 12q50-18 92-12zM978 152q60-38 92 12q-50-18-92-12zM978 152q-8-58-66-54q44 12 66 54zM978 152q8-58 66-54q-44 12-66 54z" fill="#4CCB6A"/>`+wave(350,'#5DB7FF')+wave(395,'#3FA2F5')+wave(450,'#2586DB')},
- {v:['balloon','kedi',['kedi','aslan']],b:'24%',s:()=>bg('#9CCBFF','#FFE1EE')+['#FF5A5F','#FF9A2E','#FFD23F','#4CCB6A','#3FA2F5','#9B6BFF'].map((c,i)=>`<circle cx="600" cy="500" r="${400-i*24}" fill="none" stroke="${c}" stroke-width="24" opacity=".8"/>`).join('')+cl(60,90,2)+cl(960,60,2.3)+cl(850,230,1.2,'#FFF6FB')+[-500,-300,-100,80,270,460,650,840,1030,1200,1400,1600].map((x,i)=>cl(x,350+i%2*34,3.1,i%2?'#fff':'#FFF0F7')).join('')},
- {v:['rocket','ahtapot',['aslan','maymun']],b:'34%',s:()=>bg('#1D2A55','#5B3FA8')+Array.from({length:70},(_,i)=>`<circle cx="${Math.sin(i*12.9)*43758%1200}" cy="${Math.abs(Math.sin(i*78.2)*9631%400)}" r="${1.500+i%4}" fill="${i%5?'#fff':'#FFD23F'}"/>`).join('')+`<circle cx="970" cy="130" r="72" fill="#FF9A2E"/><path d="M905 100a72 72 0 0 1 130-8q-60 26-130 8zM899 142q80 24 142 0q-4 24-18 38q-60 12-108-6z" fill="#FFC27A"/><ellipse cx="970" cy="134" rx="122" ry="24" fill="none" stroke="#FFE7A8" stroke-width="11" transform="rotate(-14 970 134)"/><path d="M906 108a72 72 0 0 1 128-4l6 18-140 24z" fill="#FF9A2E"/><circle cx="210" cy="140" r="46" fill="#7FD0FF"/><circle cx="196" cy="126" r="11" fill="#5DB7E8"/><circle cx="226" cy="156" r="8" fill="#5DB7E8"/><path d="M-600 450Q600 360 1800 450V520H-600z" fill="#C9CCE0"/><ellipse cx="330" cy="462" rx="56" ry="13" fill="#A9AEC9"/><ellipse cx="820" cy="450" rx="40" ry="9" fill="#A9AEC9"/><ellipse cx="620" cy="490" rx="70" ry="12" fill="#A9AEC9"/>`}
+ {v:['train','kurbaga',['maymun','civciv','ugur']],b:'8%',s:()=>bg('#A7E3D0','#F2FBD9')+[-20,90,210,320,450,570,690,800,930,1050,1180].map((x,i)=>tree(x,360,2+i%3*.35,'#8FD9A0','#74C58A')).join('')+`<path d="M-600 350Q200 290 600 345T1800 330V520H-600z" fill="#5FBF6B"/>`+[40,190,1010,1160].map((x,i)=>tree(x,430,2.5+i%2*.5)+[0,1,2,3].map(k=>`<circle cx="${x-36+k*24}" cy="${430-(150+k%2*36)}" r="9" fill="${k%2?'#9B6BFF':'#FF4D5E'}"/>`).join('')).join('')+wide(440,'#4AA85A')+`<path d="M-600 474H1800" stroke="#8E5A2B" stroke-width="22" stroke-dasharray="12 24"/><path d="M-600 467H1800M-600 481H1800" stroke="#474B68" stroke-width="5"/>`},
+ {v:['boat','ugur',['penguen','ahtapot','kopek']],b:'16%',s:()=>bg('#7CD3FF','#FFF1C9')+`<circle cx="260" cy="130" r="60" fill="#FFD23F"/>`+cl(760,50,1.5)+cl(470,110,.9)+wide(300,'#3FA2F5')+`<path d="M830 312Q930 232 1080 300L1110 312z" fill="#FFE2A0"/><path d="M955 268Q942 200 978 150" stroke="#8E5A2B" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M978 152q-60-38-92 12q50-18 92-12zM978 152q60-38 92 12q-50-18-92-12zM978 152q-8-58-66-54q44 12 66 54zM978 152q8-58 66-54q-44 12-66 54z" fill="#4CCB6A"/>`+wave(350,'#5DB7FF')+wave(395,'#3FA2F5')+wave(450,'#2586DB')},
+ {v:['balloon','kedi',['kedi','aslan','tilki']],b:'24%',s:()=>bg('#9CCBFF','#FFE1EE')+['#FF5A5F','#FF9A2E','#FFD23F','#4CCB6A','#3FA2F5','#9B6BFF'].map((c,i)=>`<circle cx="600" cy="500" r="${400-i*24}" fill="none" stroke="${c}" stroke-width="24" opacity=".8"/>`).join('')+cl(60,90,2)+cl(960,60,2.3)+cl(850,230,1.2,'#FFF6FB')+[-500,-300,-100,80,270,460,650,840,1030,1200,1400,1600].map((x,i)=>cl(x,350+i%2*34,3.1,i%2?'#fff':'#FFF0F7')).join('')},
+ {v:['rocket','ahtapot',['maymun','ugur','kurbaga']],b:'34%',s:()=>bg('#1D2A55','#5B3FA8')+Array.from({length:70},(_,i)=>`<circle cx="${Math.sin(i*12.9)*43758%1200}" cy="${Math.abs(Math.sin(i*78.2)*9631%400)}" r="${1.500+i%4}" fill="${i%5?'#fff':'#FFD23F'}"/>`).join('')+`<circle cx="970" cy="130" r="72" fill="#FF9A2E"/><path d="M905 100a72 72 0 0 1 130-8q-60 26-130 8zM899 142q80 24 142 0q-4 24-18 38q-60 12-108-6z" fill="#FFC27A"/><ellipse cx="970" cy="134" rx="122" ry="24" fill="none" stroke="#FFE7A8" stroke-width="11" transform="rotate(-14 970 134)"/><path d="M906 108a72 72 0 0 1 128-4l6 18-140 24z" fill="#FF9A2E"/><circle cx="210" cy="140" r="46" fill="#7FD0FF"/><circle cx="196" cy="126" r="11" fill="#5DB7E8"/><circle cx="226" cy="156" r="8" fill="#5DB7E8"/><path d="M-600 450Q600 360 1800 450V520H-600z" fill="#C9CCE0"/><ellipse cx="330" cy="462" rx="56" ry="13" fill="#A9AEC9"/><ellipse cx="820" cy="450" rx="40" ry="9" fill="#A9AEC9"/><ellipse cx="620" cy="490" rx="70" ry="12" fill="#A9AEC9"/>`}
 ];
 let wi=0;
 $('stops').innerHTML=W.map((_,i)=>`<button data-i="${i}"><span></span><b></b></button>`).join('');
 function world(i){
   wi=i;const w=W[i];
-  $('scene').innerHTML=`<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${w.s()}</svg><div class="veh" style="--b:${w.b}">${veh(...w.v)}</div><div class="tagw"${i?'':' hidden'}></div>`;
+  $('scene').innerHTML=`<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${w.s()}</svg><div class="veh" style="--b:${w.b}">${veh(...w.v)}</div>`;
   worldText();
 }
-function worldText(){$('scene').lastChild.textContent=T.badge;[...$('stops').children].forEach((b,k)=>{b.setAttribute('aria-pressed',k===wi);b.lastChild.textContent=T.worlds[k]})}
+function worldText(){[...$('stops').children].forEach((b,k)=>{b.setAttribute('aria-pressed',k===wi);b.lastChild.textContent=T.worlds[k]})}
 $('stops').onclick=e=>{const b=e.target.closest('button');if(b){world(+b.dataset.i);sfx.honk()}};
 
 /* ---------- dil ---------- */
