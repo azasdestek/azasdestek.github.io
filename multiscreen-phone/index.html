@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multi Screen Phone – 4 canlı yayın, tek ekranda</title>
-<meta name="description" content="Multi Screen Phone: eklediğiniz HLS, DASH ve YouTube yayınlarını telefonda ve tablette aynı anda izleyin. Dikeyde alt alta, yatayda 2x2. M3U listesi, kanal seçici, program rehberi, 40 dil.">
+<title>MultiGrid TV – 2–12 canlı kanal, tek ekranda</title>
+<meta name="description" content="MultiGrid TV: 2–12 canlı kanalı telefonda ve tablette aynı anda izleyin. Açık TV kanalları, radyo, YouTube ve M3U listesi; 31 ızgara şablonu, program rehberi, 40 dil.">
 <meta name="theme-color" content="#06101F">
 <link rel="icon" href="img/icon192.png">
 <link rel="apple-touch-icon" href="img/icon192.png">
-<meta property="og:title" content="Multi Screen Phone – Watch 4 live streams at once">
-<meta property="og:description" content="Play the HLS, DASH and YouTube links you add, 4 at a time. Stacked in portrait, 2x2 in landscape. 40 languages.">
+<meta property="og:title" content="MultiGrid TV – Watch 2–12 live channels at once">
+<meta property="og:description" content="Open TV channels, radio, YouTube and your own M3U lists, 2 to 12 at a time. 31 grid layouts, 40 languages.">
 <meta property="og:image" content="https://azasdestek.github.io/multiscreen-phone/img/og.jpg">
 <meta property="og:type" content="website">
 <style>
@@ -79,14 +79,15 @@
   /* telefon maketi */
   .stage{position:relative;display:flex;justify-content:center;min-height:620px}
   .phone{position:relative;width:310px;height:640px;border-radius:48px;background:#0A0E16;padding:12px;
-    box-shadow:0 0 0 2px #263752,0 0 0 9px #0F1726,0 0 0 10px #22344F,0 50px 100px rgba(0,0,0,.6),0 0 160px rgba(30,139,255,.25);
+    box-shadow:0 0 0 2px #3A3070,0 0 0 9px #120E26,0 0 0 10px #4A3F86,0 50px 100px rgba(0,0,0,.6),0 0 160px rgba(139,92,246,.35);
     transform:rotate(-3deg);animation:float 7s ease-in-out infinite}
   @keyframes float{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-12px)}}
-  .screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:linear-gradient(180deg,#0A1A30,#06101F);
+  .screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:radial-gradient(75% 60% at 5% 10%,rgba(61,123,255,.36),transparent),radial-gradient(85% 60% at 95% 90%,rgba(255,77,141,.33),transparent),linear-gradient(180deg,#1E1250,#0A0820);
     display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px}
   .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#05070B;box-shadow:0 0 0 2px #111827;z-index:5}
-  .tile{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px #1C3253}
-  .tile.sel{box-shadow:0 0 0 2px #3AA0FF,0 0 18px rgba(58,160,255,.5)}
+  .tile{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #3A3070}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.duo .live{font-size:7.5px;padding:2px 4px;right:4px;top:4px}
+  .tile.sel{border:3px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(135deg,#22D3EE,#8B5CF6,#FF4D8D) border-box;box-shadow:0 0 18px rgba(139,92,246,.5)}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s}
   .tile img.b{opacity:0}
   .tile.swap img.a{opacity:0}.tile.swap img.b{opacity:1}
@@ -96,9 +97,9 @@
   @keyframes blink{50%{opacity:.25}}
   .score{position:absolute;left:6px;bottom:6px;z-index:2;display:flex;font:800 10px system-ui;border-radius:4px;overflow:hidden}
   .score span{padding:3px 6px;background:rgba(7,16,31,.88)}.score .h{background:#1E8BFF}.score .a{background:#F97316}
-  .hud{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px 8px;border-radius:999px;background:rgba(11,26,46,.88);border:1px solid #1C3253;z-index:4}
-  .hud b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 10px system-ui;background:#1A2E4C;color:#9DB0CA}
-  .hud b.on{background:#1E8BFF;color:#fff}
+  .hud{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px 8px;border-radius:999px;background:linear-gradient(90deg,rgba(42,29,102,.92),rgba(74,27,90,.92));border:1px solid rgba(168,85,247,.5);z-index:4}
+  .hud b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 10px system-ui;background:#332A66;color:#B3ABD6}
+  .hud b.on{background:linear-gradient(135deg,#3D7BFF,#FF4D8D);color:#fff}
   .chip{position:absolute;z-index:6;display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:14px;background:rgba(14,32,56,.86);border:1px solid var(--line2);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.45);font-weight:700;font-size:14px;white-space:nowrap}
   .chip em{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:14px;color:#fff}
@@ -133,7 +134,7 @@
   .show{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
   .show.rev{grid-template-columns:1.1fr .9fr}
   .show.rev .txt{order:2}
-  .frame{border-radius:32px;overflow:hidden;box-shadow:0 0 0 2px #263752,0 40px 90px rgba(0,0,0,.6),0 0 140px rgba(30,139,255,.2)}
+  .frame{border-radius:32px;overflow:hidden;box-shadow:0 0 0 2px #4A3F86,0 40px 90px rgba(0,0,0,.6),0 0 140px rgba(139,92,246,.3)}
   .frame img{width:100%;height:auto}
   .ticks{list-style:none;margin-top:22px;display:grid;gap:12px}
   .ticks li{display:flex;gap:12px;color:var(--soft)}
@@ -224,7 +225,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#"><img src="img/icon192.png" alt="">Multi Screen Phone<small>· Azas Lab.</small></a>
+    <a class="brand" href="#"><img src="img/icon192.png" alt="">MultiGrid TV<small>· Azas Lab.</small></a>
     <span class="sp"></span>
     <nav class="navlinks">
       <a href="#ozellikler" data-i="nav1">Özellikler</a>
@@ -242,9 +243,9 @@
   <!-- KAHRAMAN -->
   <div class="hero">
     <div>
-      <span class="eyebrow"><span class="dot"></span><span data-i="eyebrow">Aynı anda 4 canlı yayın</span></span>
-      <h1 data-i="h1" data-html>Tek ekran.<br><span class="grad">Dört yayın.</span></h1>
-      <p class="lead" data-i="lead">Maçı, haberi, konseri ve belgeseli aynı anda izle. Multi Screen Phone, eklediğin HLS, DASH ve YouTube bağlantılarını telefonunda ve tabletinde yan yana oynatır.</p>
+      <span class="eyebrow"><span class="dot"></span><span data-i="eyebrow">Aynı anda 2–12 canlı kanal</span></span>
+      <h1 data-i="h1" data-html>Tek ekran.<br><span class="grad">On iki kanal.</span></h1>
+      <p class="lead" data-i="lead">Maçı, haberi, konseri ve belgeseli aynı anda izle. MultiGrid TV; açık TV kanallarını, radyoları, YouTube videolarını ve kendi bağlantılarını telefonunda ve tabletinde yan yana oynatır.</p>
       <div class="cta">
         <a class="btn btn-play play-link" href="https://play.google.com/store/apps/details?id=com.multiscreenphone" target="_blank" rel="noopener">
           <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="rgba(255,255,255,.18)"/><path d="M12.5 9.5v13l10.5-6.5z" fill="#fff"/></svg>
@@ -267,20 +268,24 @@
           <div class="hud"><b class="on">1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b></div>
           <div class="tile sel"><img class="a" src="img/kutu_futbol.jpg" alt=""><img class="b" src="img/kutu_stadyum.jpg" alt=""><div class="score"><span class="h">AZR</span><span>2 - 1</span><span class="a">KRT</span></div></div>
           <div class="tile"><img class="a" src="img/kutu_konser.jpg" alt=""><img class="b" src="img/kutu_mutfak.jpg" alt=""><span class="live"><i></i><span data-i="live">CANLI</span></span></div>
+          <div class="duo">
           <div class="tile"><img class="a" src="img/kutu_aslan.jpg" alt=""><img class="b" src="img/kutu_denizalti.jpg" alt=""><span class="live"><i></i><span data-i="live">CANLI</span></span></div>
           <div class="tile"><img class="a" src="img/kutu_sehir.jpg" alt=""><img class="b" src="img/kutu_firtina.jpg" alt=""><span class="live"><i></i><span data-i="live">CANLI</span></span></div>
+          <div class="tile"><img class="a" src="img/kutu_mutfak.jpg" alt=""><img class="b" src="img/kutu_konser.jpg" alt=""><span class="live"><i></i><span data-i="live">CANLI</span></span></div>
+          <div class="tile"><img class="a" src="img/kutu_denizalti.jpg" alt=""><img class="b" src="img/kutu_aslan.jpg" alt=""></div>
+          </div>
         </div>
       </div>
-      <div class="chip c1"><em style="background:#1E8BFF">⤢</em><span><span data-i="ch1">Yan çevir, 2x2</span><small data-i="ch1s">Görüntü kırpılmaz</small></span></div>
+      <div class="chip c1"><em style="background:#1E8BFF">⤢</em><span><span data-i="ch1">31 ızgara şablonu</span><small data-i="ch1s">Görüntü kırpılmaz</small></span></div>
       <div class="chip c2"><em style="background:#22C55E">♪</em><span><span data-i="ch2">Ses seçili kutudan</span><small data-i="ch2s">Dokun, sesi değiştir</small></span></div>
-      <div class="chip c3"><em style="background:#A855F7">≡</em><span><span data-i="ch3">M3U listeni ekle</span><small data-i="ch3s">Tek dokunuşla 40 kanal</small></span></div>
+      <div class="chip c3"><em style="background:#A855F7">≡</em><span><span data-i="ch3">Boş kutuya dokun</span><small data-i="ch3s">Kanalını seç, izle</small></span></div>
     </div>
   </div>
 
   <!-- SAYILAR -->
   <div class="stats rv">
-    <div class="stat"><b class="grad">4</b><span data-i="s1">yayın aynı anda</span></div>
-    <div class="stat"><b class="grad">40</b><span data-i="s2">yayın, 10 sayfada</span></div>
+    <div class="stat"><b class="grad">12</b><span data-i="s1">kanala kadar aynı anda</span></div>
+    <div class="stat"><b class="grad">31</b><span data-i="s2">ızgara şablonu</span></div>
     <div class="stat"><b class="grad">40</b><span data-i="s3">dil desteği</span></div>
     <div class="stat"><b class="grad">16:9</b><span data-i="s4">kırpılmayan kutular</span></div>
   </div>
@@ -290,12 +295,12 @@
     <div class="center rv">
       <div class="kicker" data-i="fk">Özellikler</div>
       <h2 data-i="fh">İzlemek için ihtiyacın olan her şey</h2>
-      <p class="sub" data-i="fs">Basit başla: bir bağlantı yapıştır ya da listeni içe aktar. Gerisini Multi Screen halleder.</p>
+      <p class="sub" data-i="fs">Basit başla: şablonunu seç, boş kutuya dokun, kanalını ekle. Gerisini MultiGrid TV halleder.</p>
     </div>
     <div class="feats">
-      <div class="feat rv"><div class="ico" style="background:rgba(30,139,255,.16)"><svg viewBox="0 0 24 24" fill="#3AA0FF"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg></div><h3 data-i="f1h">Dikey ve yatay düzen</h3><p data-i="f1p">Dikeyde 4 yayın alt alta, yan çevirince 2x2 ızgara. Döndürünce yayın durmaz.</p></div>
-      <div class="feat rv"><div class="ico" style="background:rgba(34,197,94,.16)"><svg viewBox="0 0 24 24" fill="#22C55E"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm13 0 4 3-4 3z"/></svg></div><h3 data-i="f2h">M3U listesi</h3><p data-i="f2p">Adresten ya da dosyadan içe aktar. Liste her açılışta kendiliğinden yenilenir.</p></div>
-      <div class="feat rv"><div class="ico" style="background:rgba(168,85,247,.16)"><svg viewBox="0 0 24 24" fill="#A855F7"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></div><h3 data-i="f3h">Kanal seçici</h3><p data-i="f3p">Ara, grupla, favorilere ekle. Son izlediklerin hep elinin altında.</p></div>
+      <div class="feat rv"><div class="ico" style="background:rgba(30,139,255,.16)"><svg viewBox="0 0 24 24" fill="#3AA0FF"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg></div><h3 data-i="f1h">2'den 12'ye ızgara</h3><p data-i="f1p">Dikeyde ve yatayda 31 hazır şablon. Döndürünce yayın durmaz, görüntü kırpılmaz.</p></div>
+      <div class="feat rv"><div class="ico" style="background:rgba(34,197,94,.16)"><svg viewBox="0 0 24 24" fill="#22C55E"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4zm13 0 4 3-4 3z"/></svg></div><h3 data-i="f2h">M3U listesi</h3><p data-i="f2p">Adresten ya da dosyadan içe aktar. Kendi HLS, DASH ve video bağlantılarını da ekle.</p></div>
+      <div class="feat rv"><div class="ico" style="background:rgba(168,85,247,.16)"><svg viewBox="0 0 24 24" fill="#A855F7"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></div><h3 data-i="f3h">Kanallar ve YouTube</h3><p data-i="f3p">Ülkelere göre açık TV kanalları, radyolar ve ücretsiz videolar. YouTube'u da uygulama içinde aç, ızgarana ekle.</p></div>
       <div class="feat rv"><div class="ico" style="background:rgba(234,179,8,.16)"><svg viewBox="0 0 24 24" fill="#EAB308"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zM7 11h5v5H7z"/></svg></div><h3 data-i="f4h">Program rehberi</h3><p data-i="f4p">XMLTV/EPG ile şimdi ne var gör. Destekleyen kanallarda geçmişi izle.</p></div>
       <div class="feat rv"><div class="ico" style="background:rgba(56,189,248,.16)"><svg viewBox="0 0 24 24" fill="#38BDF8"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></div><h3 data-i="f5h">Akıllı ses</h3><p data-i="f5p">Ses yalnız seçtiğin kutudan gelir. Bir kez daha dokun, tam ekran.</p></div>
       <div class="feat rv"><div class="ico" style="background:rgba(236,72,153,.16)"><svg viewBox="0 0 24 24" fill="#EC4899"><path d="M12 3a9 9 0 0 0-9 9h2a7 7 0 1 1 2 4.9L9 15H3v6l2.5-2.5A9 9 0 1 0 12 3z"/></svg></div><h3 data-i="f6h">Otomatik yeniden bağlanma</h3><p data-i="f6p">Bağlantı koparsa yayın kendiliğinden geri gelir, sen izlemeye devam edersin.</p></div>
@@ -309,15 +314,15 @@
     <div class="show">
       <div class="txt rv">
         <div class="kicker" data-i="tk">Büyük ekranda daha iyi</div>
-        <h2 data-i="th">Tablette 2x2, gerçek bir yayın duvarı</h2>
-        <p class="sub" data-i="ts">Dört yayını büyük ekranda yan yana izle. Kutular hep 16:9, hiçbir görüntü kırpılmaz.</p>
+        <h2 data-i="th">Tablette gerçek bir yayın duvarı</h2>
+        <p class="sub" data-i="ts">Kanalları büyük ekranda yan yana izle. Kutular hep 16:9, hiçbir görüntü kırpılmaz.</p>
         <ul class="ticks">
-          <li data-i="tt1">Sayfalar arasında kaydırarak 40 yayına ulaş</li>
+          <li data-i="tt1">Sayfalar arasında kaydır, kanallarını grupla (10 sayfaya kadar)</li>
           <li data-i="tt2">Dokun, seçtiğin yayın tam ekran açılsın</li>
           <li data-i="tt3">Kaydırarak sıradaki yayına geç, ekran açık kalsın</li>
         </ul>
       </div>
-      <div class="frame rv"><img class="ls" data-src="tablet_1" src="img/tr_tablet_1.jpg" alt="" loading="lazy" width="1120" height="714"></div>
+      <div class="frame rv"><img class="ls" data-src="tablet_1" src="img/tr_tablet_1.jpg" alt="" loading="lazy" width="1120" height="700"></div>
     </div>
   </section>
 
@@ -333,7 +338,7 @@
           <li data-i="fs3">Yayın koparsa yedek bağlantıya geçer</li>
         </ul>
       </div>
-      <div class="frame rv"><img class="ls" data-src="tablet_3" src="img/tr_tablet_3.jpg" alt="" loading="lazy" width="1120" height="714"></div>
+      <div class="frame rv"><img class="ls" data-src="tablet_3" src="img/tr_tablet_3.jpg" alt="" loading="lazy" width="1120" height="700"></div>
     </div>
   </section>
 
@@ -348,9 +353,10 @@
       <img class="ls" data-src="ekran_1" src="img/tr_ekran_1.jpg" alt="" loading="lazy" width="540" height="960">
       <img class="ls" data-src="ekran_2" src="img/tr_ekran_2.jpg" alt="" loading="lazy" width="540" height="960">
       <img class="ls" data-src="ekran_3" src="img/tr_ekran_3.jpg" alt="" loading="lazy" width="540" height="960">
-      <img class="ls" data-src="ekran_6" src="img/tr_ekran_6.jpg" alt="" loading="lazy" width="540" height="960">
       <img class="ls" data-src="ekran_4" src="img/tr_ekran_4.jpg" alt="" loading="lazy" width="540" height="960">
       <img class="ls" data-src="ekran_5" src="img/tr_ekran_5.jpg" alt="" loading="lazy" width="540" height="960">
+      <img class="ls" data-src="ekran_6" src="img/tr_ekran_6.jpg" alt="" loading="lazy" width="540" height="960">
+      <img class="ls" data-src="ekran_7" src="img/tr_ekran_7.jpg" alt="" loading="lazy" width="540" height="960">
     </div>
   </section>
 
@@ -362,8 +368,8 @@
     </div>
     <div class="steps">
       <div class="step rv"><h3 data-i="h1h">Uygulamayı indir</h3><p data-i="h1p">Google Play'den ücretsiz kur. Hesap açman gerekmez.</p></div>
-      <div class="step rv"><h3 data-i="h2h">Bağlantılarını ekle</h3><p data-i="h2p">Yayın bağlantılarını yapıştır ya da M3U listeni içe aktar. 40 kutu seni bekliyor.</p></div>
-      <div class="step rv"><h3 data-i="h3h">Dördünü birden izle</h3><p data-i="h3p">Sayfalar arasında kaydır, sesini seç, istediğini tam ekrana al.</p></div>
+      <div class="step rv"><h3 data-i="h2h">Kanalını seç</h3><p data-i="h2p">Boş kutuya dokun; ülkeni, radyoyu ya da YouTube'u seç. İstersen M3U listeni içe aktar.</p></div>
+      <div class="step rv"><h3 data-i="h3h">Hepsini birden izle</h3><p data-i="h3p">Sayfalar arasında kaydır, sesini seç, istediğini tam ekrana al.</p></div>
     </div>
   </section>
 
@@ -372,22 +378,22 @@
     <div class="center rv">
       <div class="kicker" data-i="pk">Ücretsiz ve Premium</div>
       <h2 data-i="ph">Ücretsiz başla, istersen yükselt</h2>
-      <p class="sub" data-i="ps">Premium tek seferlik bir satın almadır. Abonelik yok.</p>
+      <p class="sub" data-i="ps">Aylık, yıllık ya da ömür boyu. Aboneliği istediğin zaman iptal edebilirsin.</p>
     </div>
     <div class="plans">
       <div class="plan rv">
         <h3 data-i="p1h">Ücretsiz</h3><p class="pr" data-i="p1p">Hemen kullanmaya başla</p>
         <ul>
-          <li data-i="p1a">Aynı anda 4 yayın, 10 sayfada 40 yayın</li>
-          <li data-i="p1b">M3U listesi, kanal seçici, program rehberi</li>
+          <li data-i="p1a">2 kutulu ızgara şablonları, 10 sayfaya kadar</li>
+          <li data-i="p1b">Kanal kataloğu, radyo, YouTube, M3U listesi, program rehberi</li>
           <li data-i="p1c">Ebeveyn kilidi, yedekleme, 40 dil</li>
-          <li data-i="p1d">4. kutu sessiz reklam alanı; kısa bir reklam izle, 4 saat boyunca 4 kutunun hepsini kullan</li>
+          <li data-i="p1d">Kısa bir reklam izle, Premium'u 24 saat dene</li>
         </ul>
       </div>
       <div class="plan pro rv" data-badge="PREMIUM">
-        <h3 data-i="p2h">Premium</h3><p class="pr" data-i="p2p">Tek seferlik satın alma</p>
+        <h3 data-i="p2h">Premium</h3><p class="pr" data-i="p2p">Aylık · Yıllık · Ömür boyu</p>
         <ul>
-          <li data-i="p2a">Reklam yok, 4 kutu her zaman senin</li>
+          <li data-i="p2a">Reklam yok; 3–12 kutulu bütün şablonlar açık</li>
           <li data-i="p2b">Küçük pencerede izleme (PiP)</li>
           <li data-i="p2c">Uyku zamanlayıcısı</li>
           <li data-i="p2d">Birden çok liste, bağlantı tarama</li>
@@ -404,19 +410,19 @@
       <h2 data-i="qh">Sık sorulan sorular</h2>
     </div>
     <div class="faq">
-      <details class="rv"><summary data-i="q1">Uygulama kanal veriyor mu?</summary><p data-i="a1">Hayır. Multi Screen Phone hiçbir kanal, yayın ya da içerik sağlamaz. Yalnızca senin eklediğin bağlantıları oynatır. Sadece izleme hakkına sahip olduğun yayınları ekle.</p></details>
-      <details class="rv"><summary data-i="q2">Hangi bağlantıları oynatır?</summary><p data-i="a2">HLS (.m3u8), DASH (.mpd), düz video bağlantıları ve YouTube bağlantıları. M3U kanal listelerini adresten ya da dosyadan içe aktarabilirsin.</p></details>
-      <details class="rv"><summary data-i="q3">Tablette çalışır mı?</summary><p data-i="a3">Evet. Telefonda ve tablette çalışır; ekran büyüdükçe 2x2 ızgara daha da rahat izlenir.</p></details>
+      <details class="rv"><summary data-i="q1">Kanallar nereden geliyor?</summary><p data-i="a1">Katalog, herkese açık üçüncü taraf listelerden gelir: açık TV kanalı listeleri, radyo dizini ve ücretsiz video arşivleri. Yayınları biz barındırmıyor ve denetlemiyoruz; bazıları kapalı ya da bölgende engelli olabilir. Yalnızca izleme hakkın olan yayınları izle. Bir kanalı bildirmek için azas.destek@gmail.com adresine yaz.</p></details>
+      <details class="rv"><summary data-i="q2">Kendi bağlantılarımı ekleyebilir miyim?</summary><p data-i="a2">Evet. HLS (.m3u8), DASH (.mpd), düz video ve YouTube bağlantılarını ekleyebilir, M3U kanal listelerini adresten ya da dosyadan içe aktarabilirsin.</p></details>
+      <details class="rv"><summary data-i="q3">Tablette ve televizyonda çalışır mı?</summary><p data-i="a3">Telefonda ve tablette çalışır. Android TV sürümü hazırlanıyor. 4 kutudan fazlasında eski cihazlarda ya da zayıf internette görüntü takılabilir.</p></details>
       <details class="rv"><summary data-i="q4">Bağlantılarım nerede saklanıyor?</summary><p data-i="a4">Yalnızca kendi cihazında. Hesap açman gerekmez, bağlantıların bize gönderilmez. Ayrıntılar gizlilik politikasında.</p></details>
-      <details class="rv"><summary data-i="q5">Premium abonelik mi?</summary><p data-i="a5">Hayır, tek seferlik bir satın almadır. Telefonu değiştirsen de aynı Google hesabıyla "Satın almayı geri yükle" ile geri alırsın.</p></details>
+      <details class="rv"><summary data-i="q5">Premium abonelik mi?</summary><p data-i="a5">Üç seçenek var: aylık abonelik, yıllık abonelik ya da tek ödemeyle ömür boyu. Abonelikler iptal edene kadar otomatik yenilenir; Google Play'den istediğin zaman iptal edebilirsin, Premium ödediğin dönemin sonuna kadar açık kalır. Abonelik bitince 2 kutulu ücretsiz sürüme dönersin, kanalların silinmez. Aynı Google hesabıyla başka cihazda da geçerlidir.</p></details>
     </div>
   </section>
 
   <!-- SON ÇAĞRI -->
   <div class="final rv">
     <img class="ic" src="img/icon192.png" alt="">
-    <h2 data-i="zh">Dört yayın, tek ekranda. Hemen dene.</h2>
-    <p class="sub" style="margin:0 auto" data-i="zs">Ücretsiz indir, ilk bağlantını ekle, birkaç saniyede izlemeye başla.</p>
+    <h2 data-i="zh">Bütün kanalların tek ekranda. Hemen dene.</h2>
+    <p class="sub" style="margin:0 auto" data-i="zs">Ücretsiz indir, şablonunu seç, birkaç saniyede izlemeye başla.</p>
     <div class="cta">
       <a class="btn btn-play play-link" href="https://play.google.com/store/apps/details?id=com.multiscreenphone" target="_blank" rel="noopener">
         <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="rgba(255,255,255,.18)"/><path d="M12.5 9.5v13l10.5-6.5z" fill="#fff"/></svg>
@@ -424,7 +430,7 @@
       </a>
     </div>
   </div>
-  <p class="note" data-i="note">Bu uygulama hiçbir kanal, yayın veya içerik sağlamaz; yalnızca kullanıcının eklediği bağlantıları oynatır. Görsellerdeki kanal adları ve yayınlar örnektir.</p>
+  <p class="note" data-i="note">Kanallar herkese açık üçüncü taraf listelerden gelir; yayınları biz barındırmıyor ve denetlemiyoruz. Görsellerdeki kanal adları ve yayınlar örnektir.</p>
 </main>
 
 <footer>
@@ -441,48 +447,48 @@
 <script>
 const EN = {
   nav1:"Features", nav2:"Screens", nav3:"Premium", nav4:"FAQ",
-  eyebrow:"4 live streams at once",
-  h1:'One screen.<br><span class="grad">Four streams.</span>',
-  lead:"Watch the match, the news, a concert and a documentary at the same time. Multi Screen Phone plays the HLS, DASH and YouTube links you add, side by side on your phone and tablet.",
+  eyebrow:"2–12 live channels at once",
+  h1:"One screen.<br><span class=\"grad\">Twelve channels.</span>",
+  lead:"Watch the match, the news, a concert and a documentary at the same time. MultiGrid TV plays open TV channels, radio, YouTube videos and your own links side by side on your phone and tablet.",
   get:"Get it on", see:"See the screens →",
   t1:"Free", t2:"No account needed", t3:"40 languages", t4:"Phone and tablet",
   k2:"Live Music", k3:"Wild Planet", k4:"City 24", live:"LIVE",
-  ch1:"Turn sideways, 2x2", ch1s:"Nothing cropped", ch2:"Sound from your pick", ch2s:"Tap to switch audio", ch3:"Add your M3U list", ch3s:"40 channels in one tap",
-  s1:"streams at once", s2:"streams on 10 pages", s3:"languages", s4:"tiles, never cropped",
-  fk:"Features", fh:"Everything you need to watch", fs:"Start simple: paste a link or import your list. Multi Screen does the rest.",
-  f1h:"Portrait and landscape", f1p:"4 streams stacked in portrait, a 2x2 grid in landscape. Rotation never stops playback.",
-  f2h:"M3U lists", f2p:"Import from a URL or a file. Your list refreshes every time you open the app.",
-  f3h:"Channel picker", f3p:"Search, group and favorite. Recently watched is always one tap away.",
+  ch1:"31 grid layouts", ch1s:"Nothing cropped", ch2:"Sound from your pick", ch2s:"Tap to switch audio", ch3:"Tap an empty box", ch3s:"Pick a channel and watch",
+  s1:"channels at once, at most", s2:"grid layouts", s3:"languages", s4:"tiles, never cropped",
+  fk:"Features", fh:"Everything you need to watch", fs:"Start simple: pick a layout, tap an empty box and add a channel. MultiGrid TV does the rest.",
+  f1h:"Grids from 2 to 12", f1p:"31 ready layouts for portrait and landscape. Rotation never stops playback and nothing is cropped.",
+  f2h:"M3U lists", f2p:"Import from a URL or a file. Add your own HLS, DASH and video links too.",
+  f3h:"Channels and YouTube", f3p:"Open TV channels by country, radio and free videos. Browse YouTube in the app and add videos to your grid.",
   f4h:"Program guide", f4p:"See what's on now with XMLTV/EPG. Catch-up on channels that support it.",
   f5h:"Smart audio", f5p:"Sound comes only from the tile you pick. Tap again for full screen.",
   f6h:"Auto reconnect", f6p:"If the connection drops, the stream comes back by itself and you keep watching.",
   f7h:"Parental lock", f7p:"Protect settings and channels with a 4-digit PIN.",
   f8h:"Backup and restore", f8p:"Save your tiles, lists and settings to one file. Data saver on mobile data.",
-  tk:"Better on the big screen", th:"2x2 on a tablet: your own stream wall", ts:"Watch four streams side by side on the big screen. Tiles are always 16:9, nothing is ever cropped.",
-  tt1:"Swipe between pages to reach 40 streams", tt2:"Tap and your pick opens full screen", tt3:"Swipe to the next stream, the screen stays on",
+  tk:"Better on the big screen", th:"Your own channel wall on a tablet", ts:"Watch channels side by side on the big screen. Boxes are always 16:9, nothing is ever cropped.",
+  tt1:"Swipe between up to 10 pages and group your channels", tt2:"Tap and your pick opens full screen", tt3:"Swipe to the next stream, the screen stays on",
   fsk:"Full screen", fsh:"One tap, cinema mode", fss:"Tap any stream in the grid to go full screen. Choose audio, subtitles and picture size right there.",
   fs1:"Audio language and subtitles", fs2:"Picture-in-picture and sleep timer with Premium", fs3:"Switches to a backup link if a stream drops",
   gk:"Screens", gh:"From inside the app", gs:"Swipe to browse.",
   hk:"How it works", hh:"Start watching in three steps",
   h1h:"Get the app", h1p:"Install it free from Google Play. No account to create.",
-  h2h:"Add your links", h2p:"Paste stream links or import your M3U list. 40 tiles are waiting.",
-  h3h:"Watch all four", h3p:"Swipe between pages, pick your sound, go full screen on anything.",
-  pk:"Free and Premium", ph:"Start free, upgrade if you like", ps:"Premium is a one-time purchase. No subscription.",
-  p1h:"Free", p1p:"Start right away", p1a:"4 streams at once, 40 streams on 10 pages", p1b:"M3U lists, channel picker, program guide", p1c:"Parental lock, backup, 40 languages", p1d:"The 4th box is a muted ad space; watch a short ad to use all 4 boxes for 4 hours",
-  p2h:"Premium", p2p:"One-time purchase", p2a:"No ads, all 4 boxes are always yours", p2b:"Picture-in-picture", p2c:"Sleep timer", p2d:"Multiple lists, link scan", p2e:"Smart backup links",
+  h2h:"Pick your channels", h2p:"Tap an empty box and choose your country, radio or YouTube. Or import your M3U list.",
+  h3h:"Watch them all", h3p:"Swipe between pages, pick your sound, go full screen on anything.",
+  pk:"Free and Premium", ph:"Start free, upgrade if you like", ps:"Monthly, yearly or lifetime. Cancel a subscription any time.",
+  p1h:"Free", p1p:"Start right away", p1a:"2-box grid layouts, up to 10 pages", p1b:"Channel catalog, radio, YouTube, M3U lists, program guide", p1c:"Parental lock, backup, 40 languages", p1d:"Watch a short ad to try Premium for 24 hours",
+  p2h:"Premium", p2p:"Monthly · Yearly · Lifetime", p2a:"No ads; every layout with 3–12 boxes", p2b:"Picture-in-picture", p2c:"Sleep timer", p2d:"Multiple lists, link scan", p2e:"Smart backup links",
   qk:"FAQ", qh:"Frequently asked questions",
-  q1:"Does the app provide channels?", a1:"No. Multi Screen Phone does not provide any channels, streams or content. It only plays the links you add yourself. Only add streams you have the right to watch.",
-  q2:"Which links does it play?", a2:"HLS (.m3u8), DASH (.mpd), plain video links and YouTube links. You can import M3U channel lists from a URL or a file.",
-  q3:"Does it work on tablets?", a3:"Yes. It works on phones and tablets; the bigger the screen, the better the 2x2 grid.",
+  q1:"Where do the channels come from?", a1:"The catalog comes from public third-party sources: open TV channel lists, a radio directory and free video archives. We do not host or control the streams; some may be offline or blocked in your region. Only watch streams you have the right to watch. To report a channel, write to azas.destek@gmail.com.",
+  q2:"Can I add my own links?", a2:"Yes. You can add HLS (.m3u8), DASH (.mpd), plain video and YouTube links, and import M3U channel lists from a URL or a file.",
+  q3:"Does it work on tablets and TVs?", a3:"It works on phones and tablets. An Android TV version is on the way. With more than 4 boxes, the picture may stutter on older devices or slow connections.",
   q4:"Where are my links stored?", a4:"Only on your device. No account needed, and your links are never sent to us. See the privacy policy for details.",
-  q5:"Is Premium a subscription?", a5:"No, it's a one-time purchase. On a new phone, use “Restore purchase” with the same Google account to get it back.",
-  zh:"Four streams, one screen. Try it now.", zs:"Download for free, add your first link, start watching in seconds.",
-  note:"This app does not provide any channels, streams or content; it only plays links added by the user. Channel names and streams shown in the images are examples.",
+  q5:"Is Premium a subscription?", a5:"You choose: a monthly subscription, a yearly subscription, or lifetime with a single payment. Subscriptions renew automatically until you cancel; you can cancel any time in Google Play and Premium stays on until the end of the period you paid for. When it ends you go back to the free 2-box version and your channels are kept. It also works on your other devices with the same Google account.",
+  zh:"All your channels on one screen. Try it now.", zs:"Download for free, pick a layout, start watching in seconds.",
+  note:"Channels come from public third-party lists; we do not host or control the streams. Channel names and streams shown in the images are examples.",
   fp:"Privacy Policy", fa:"More apps"
 };
 const TR = {};
 document.querySelectorAll("[data-i]").forEach(el => { TR[el.dataset.i] = el.hasAttribute("data-html") ? el.innerHTML : el.textContent; });
-const TITLES = {tr: document.title, en: "Multi Screen Phone – Watch 4 live streams at once"};
+const TITLES = {tr: document.title, en: "MultiGrid TV – Watch 2–12 live channels at once"};
 
 function setLang(l) {
   const d = l === "en" ? EN : TR;
