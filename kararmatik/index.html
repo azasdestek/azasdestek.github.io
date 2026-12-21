@@ -3,48 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kararmatik — Karar Çarkı</title>
-<meta name="description" content="Kararmatik: animasyonlu, sesli ve renkli karar çarkı. Kararsızlığa son!">
+<title>Kararmatik: Kararsızlığa Son | Karar çarkı, zar, yazı-tura</title>
+<meta name="description" content="Seçeneklerini yaz, çarkı çevir, karar çıksın. Karar çarkı, zar, yazı-tura, evet/hayır ve 76 hazır liste tek ücretsiz Android uygulamasında. Hemen bu sayfada dene.">
+<meta name="theme-color" content="#2A1B5C">
+<link rel="canonical" href="https://azasdestek.github.io/kararmatik/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kararmatik: Kararsızlığa Son">
+<meta property="og:description" content="Karar veremedin mi? Çevir, çark seçsin. Sayfada hemen dene.">
+<meta property="og:url" content="https://azasdestek.github.io/kararmatik/">
+<meta property="og:image" content="https://azasdestek.github.io/kararmatik/feature.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:#f4f1ff; background: linear-gradient(180deg,#2a1b5c,#120c2c) fixed; line-height:1.6; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
-  header { display:flex; gap:20px; align-items:center; }
-  header img { width:96px; height:96px; border-radius:22px; }
-  h1 { margin:0; font-size: 2.3rem; }
-  .tag { color:#ffc23d; margin: 4px 0 0; font-weight:600; }
-  .hero { width:100%; border-radius:18px; margin:32px 0 8px; }
-  ul { padding:0; list-style:none; display:grid; gap:10px; margin:24px 0 32px; }
-  li { background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 16px; }
-  .btn { display:inline-block; background:#ffc23d; color:#1a1238; padding: 12px 22px; border-radius: 999px; text-decoration:none; font-weight:700; }
-  footer { margin-top: 40px; color:#cbc6dd; font-size: .9rem; }
-  footer a { color:#ffc23d; }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-  <header>
-    <img src="icon.png" alt="Kararmatik simgesi">
-    <div>
-      <h1>Kararmatik</h1>
-      <p class="tag">Kararsızlığa son! Çevir, eğlen, karar ver.</p>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Kararmatik"><img src="icon.png" alt="" width="36" height="36"><span>Kararmatik</span></a>
+    <nav aria-label="Ana menü">
+      <a class="wide" href="#dene">Zar ve para</a>
+      <a class="wide" href="#temalar">Temalar</a>
+      <a href="ozellikler.html">Özellikler</a>
+      <a class="wide" href="privacy-policy.html">Gizlilik</a>
+      <a href="../">Tüm uygulamalar</a>
+    </nav>
+    <button class="sound" type="button" data-sound aria-pressed="false" aria-label="Ses efektleri" title="Ses efektleri">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="icerik">
+
+<section class="hero wrap" id="cark">
+  <div class="intro">
+    <h1>Karar veremedin mi? <em>Çevir, çark seçsin.</em></h1>
+    <p class="lead">Ne yiyeceğinizi, ne izleyeceğinizi, bulaşığı kimin yıkayacağını tartışmayı bırakın. Seçenekleri yazın, gerisini Kararmatik halletsin.</p>
+    <div class="cta">
+      <button class="btn main" type="button" data-spin>Çarkı çevir</button>
+      <span class="btn play" data-play></span>
     </div>
-  </header>
-  <img class="hero" src="feature.png" alt="Kararmatik karar çarkı">
-  <ul>
-    <li>🎡 Animasyonlu çark: ışıklı çerçeve, tıkırdayan ibre, konfeti</li>
-    <li>🤔 Üç mod: Özel Çark, Evet/Hayır, Sayı Çarkı</li>
-    <li>📚 15 kategoride 76 hazır liste: ne yesek, oyun gecesi, doğruluk mu cesaret mi…</li>
-    <li>🎨 12 renk teması, ses efektleri ve titreşim</li>
-    <li>🏆 Eleme modu, rastgele sıralama ve oturum geçmişi</li>
-  </ul>
-  <!-- Play Store adresi yayından sonra çalışır -->
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.kararmatik.app">Google Play'den indir</a>
-  <footer>
-    <p><a href="privacy-policy.html">Gizlilik Politikası / Privacy Policy</a> · İletişim: <a href="mailto:EPOSTA@ORNEK.COM">EPOSTA@ORNEK.COM</a></p>
-  </footer>
+    <p class="fine">Ücretsiz. Hesap açmak yok. Yazdıkların telefonunda kalır.</p>
+  </div>
+
+  <div class="wheelbox">
+    <div class="wheel" id="heroWheel">
+      <canvas aria-hidden="true"></canvas>
+      <button class="hub" type="button" data-spin aria-label="Çarkı çevir">ÇEVİR</button>
+      <div class="result" role="dialog" aria-labelledby="resName" hidden>
+        <p class="r-top">Çark kararını verdi</p>
+        <p class="r-name" id="resName"></p>
+        <div class="r-act">
+          <button class="btn main small" type="button" data-again>Tekrar çevir</button>
+          <button class="btn ghost small" type="button" data-close>Tamam</button>
+        </div>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite" id="live"></p>
+  </div>
+
+  <div class="editor">
+    <div class="e-head">
+      <h2 id="listName">Ne Yesek?</h2>
+      <button class="link" type="button" id="clear">Boş çarkla başla</button>
+    </div>
+    <form id="addForm">
+      <label class="sr" for="addInput">Yeni seçenek</label>
+      <input id="addInput" maxlength="40" autocomplete="off" placeholder="Yeni seçenek ekle" enterkeyhint="done">
+      <button type="submit" aria-label="Seçeneği ekle"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+    <p class="hint" id="hint"></p>
+    <ul class="chips" id="chips"></ul>
+  </div>
+</section>
+
+<section class="band" id="listeler">
+  <div class="wrap">
+    <div class="head">
+      <h2>Aklına seçenek gelmiyorsa liste hazır</h2>
+      <p>Birine dokun, yukarıdaki çarka yüklensin. Uygulamada 15 kategoride 76 liste ve 950’den fazla seçenek var.</p>
+    </div>
+    <div class="lists" id="lists"></div>
+  </div>
+</section>
+
+<section class="wrap split" id="dene">
+  <div class="stage-col">
+    <div class="wheel stage" id="playWheel">
+      <canvas aria-hidden="true"></canvas>
+      <button class="hub" type="button" data-act aria-label="Çevir" hidden>ÇEVİR</button>
+      <div class="dice" id="dice" hidden></div>
+      <div class="coin" id="coin" hidden><div class="flip"><div class="side tura"><b>★</b>TURA</div><div class="side yazi"><b>1</b>YAZI</div></div></div>
+    </div>
+  </div>
+  <div class="play-col">
+    <h2>Çark yetmezse zar at, para çevir</h2>
+    <p>Beş karar yöntemi aynı uygulamada. Bu dördü de burada çalışıyor.</p>
+    <div class="modes" role="group" aria-label="Karar yöntemi" id="modes">
+      <button type="button" data-mode="dice"><i>🎲</i>Zar</button>
+      <button type="button" data-mode="coin"><i>🪙</i>Yazı-Tura</button>
+      <button type="button" data-mode="yesno"><i>🤔</i>Evet/Hayır</button>
+      <button type="button" data-mode="number"><i>🔢</i>Sayı</button>
+    </div>
+    <p class="outcome" id="outcome" aria-live="polite"></p>
+    <button class="btn main" type="button" data-act id="act">Zarları at</button>
+    <p class="fine" id="modeNote"></p>
+  </div>
+</section>
+
+<section class="wrap" id="temalar">
+  <div class="head">
+    <h2>Rengini seç, sayfa da değişsin</h2>
+    <p>Uygulamadaki 12 tema bunlar. Dokunduğun tema çarka ve bütün sayfaya uygulanır.</p>
+  </div>
+  <div class="themes" id="themes" role="group" aria-label="Renk teması"></div>
+</section>
+
+<section class="shots-sec" id="ekranlar">
+  <div class="wrap">
+    <div class="head">
+      <h2>Telefonunda böyle görünecek</h2>
+      <p><a href="ozellikler.html">Bütün özellikleri ayrıntılı gör</a></p>
+    </div>
+  </div>
+  <div class="shots" tabindex="0" role="region" aria-label="Ekran görüntüleri, yana kaydır">
+    <figure><img src="img/wheel.webp" width="540" height="1200" loading="lazy" alt="Ne Yesek listesi yüklü karar çarkı ekranı"><figcaption>Dokun, savur ya da telefonu salla</figcaption></figure>
+    <figure><img src="img/result.webp" width="540" height="1200" loading="lazy" alt="Çarkın seçtiği sonucu gösteren ekran"><figcaption>Kazanan konfetiyle ilan edilir</figcaption></figure>
+    <figure><img src="img/dice.webp" width="540" height="1200" loading="lazy" alt="Çift zar ekranı"><figcaption>Tek ya da çift zar</figcaption></figure>
+    <figure><img src="img/coin.webp" width="540" height="1200" loading="lazy" alt="Yazı-tura ekranı"><figcaption>Yazı-tura ve istatistiği</figcaption></figure>
+    <figure><img src="img/teams.webp" width="540" height="1200" loading="lazy" alt="Oyuncuları takımlara bölme penceresi"><figcaption>Oyuncuları takımlara böl</figcaption></figure>
+    <figure><img src="img/library.webp" width="540" height="1200" loading="lazy" alt="Hazır liste kütüphanesi"><figcaption>76 hazır liste</figcaption></figure>
+    <figure><img src="img/themes.webp" width="540" height="1200" loading="lazy" alt="Renk teması seçimi"><figcaption>12 renk teması</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap final">
+  <img src="icon.png" alt="" width="96" height="96">
+  <h2>Kararsızlığa son.</h2>
+  <p>Kararmatik ücretsizdir ve küçük reklamlarla desteklenir.</p>
+  <div class="cta"><span class="btn play" data-play></span><a class="btn ghost" href="ozellikler.html">Özelliklere bak</a></div>
+</section>
+
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30"><span>Kararmatik</span></a>
+    <nav aria-label="Alt menü">
+      <a href="ozellikler.html">Özellikler</a>
+      <a href="privacy-policy.html">Gizlilik Politikası</a>
+      <a href="../">Tüm uygulamalar</a>
+      <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="site.js"></script>
 </body>
 </html>
