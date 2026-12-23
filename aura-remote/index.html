@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura Remote: TV Controller</title>
+<meta name="description" content="Telefonunu TV kumandası, fare ve klavyeye dönüştür. Android TV, Google TV, Samsung, LG, Roku, Fire TV, Bluetooth ve IR. / Turn your phone into a TV remote, mouse and keyboard.">
+<meta property="og:title" content="Aura Remote: TV Controller">
+<meta property="og:description" content="Wi-Fi · Bluetooth · IR · Voice · Keyboard · Mouse">
+<meta property="og:url" content="https://azasdestek.github.io/aura-remote/">
+<meta property="og:image" content="https://azasdestek.github.io/aura-remote/img/og.png">
+<meta name="theme-color" content="#151A24">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+d.dataset.theme=g('aura_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+d.lang=g('aura_lang')||((navigator.language||'en').toLowerCase().indexOf('tr')===0?'tr':'en');})();
+</script>
+<style>
+/* Renkler uygulamanın Theme.kt dosyasındaki açık/koyu temadan alınmıştır */
+:root{--bg:#151A24;--surf:#1A202C;--press:#141922;--sd:rgba(5,7,12,.75);--sl:rgba(58,72,106,.24);--text:#E8ECF4;--muted:#9AA4B7;--accent:#45CFEA;--soft:#193444;--on:#06121A;--line:rgba(255,255,255,.1);--danger:#FF4D57;--ok:#34D399;--aura:#2f6fd8}
+:root[data-theme=light]{--bg:#E6EBF2;--surf:#E9EEF5;--press:#DDE3EC;--sd:rgba(150,166,192,.55);--sl:#fff;--text:#1E2433;--muted:#566074;--accent:#1F66DB;--soft:#D5E3FD;--on:#fff;--line:rgba(30,36,51,.13);--danger:#D42633;--ok:#12805A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Onest,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:background .3s,color .3s}
+html[lang=en] [data-l=tr],html[lang=tr] [data-l=en]{display:none!important}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg.i{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.up{background:var(--surf);box-shadow:6px 6px 14px var(--sd),-6px -6px 14px var(--sl)}
+.in{background:var(--press);box-shadow:inset 4px 4px 9px var(--sd),inset -4px -4px 9px var(--sl)}
+.key{background:var(--surf);box-shadow:4px 4px 9px var(--sd),-4px -4px 9px var(--sl);display:grid;place-items:center;border-radius:18px;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:box-shadow .12s,color .12s}
+.key:active,.key.on{box-shadow:inset 4px 4px 8px var(--sd),inset -4px -4px 8px var(--sl);color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* üst çubuk */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);transition:background .3s}
+nav .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand img{width:36px;height:36px;border-radius:10px}
+nav a.l{color:var(--muted);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--text)}
+.tools{display:flex;gap:12px}
+.tools button{height:40px;min-width:44px;border-radius:13px;font-size:14px;font-weight:600}
+
+/* giriş: çalışan kumanda + TV */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 336px;grid-template-rows:auto 1fr;column-gap:68px;padding-top:36px;padding-bottom:40px}
+.copy{grid-column:1}
+h1{font-size:clamp(38px,5.2vw,62px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:18px;color:var(--muted);max-width:54ch;margin:0 0 34px}
+.tvbox{grid-column:1;position:relative;align-self:start}
+.tvbox::before{content:"";position:absolute;inset:-5% -4% 4%;background:var(--aura);filter:blur(60px);opacity:.5;border-radius:40%;transition:background .8s,opacity .5s}
+.tvbox.off::before,.tvbox.noaura::before{opacity:0}
+[data-theme=light] .tvbox::before{opacity:.38}
+.tv{position:relative;aspect-ratio:16/9;background:#05070c;border-radius:14px;padding:7px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:8px;container-type:inline-size;background:#0a1020;color:#fff;font-size:2.1cqw;line-height:1.35}
+.screen{container-type:size}
+.foot{position:relative;width:34%;height:11px;margin:0 auto;background:linear-gradient(#0b0e15,#2a3140);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.view.on{opacity:1;visibility:visible}
+.bgart{position:absolute;inset:0;opacity:.42;transition:opacity .4s}
+.bgart svg,.full svg,.tile svg.art{width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,20,.88),rgba(6,10,20,.4)),linear-gradient(0deg,rgba(6,10,20,.8),transparent 60%)}
+.home{position:absolute;inset:0;padding:4.4cqw 5cqw}
+.thead{display:flex;justify-content:space-between;font-size:2.2cqw;opacity:.85}
+.htitle{font-size:5.2cqw;font-weight:700;letter-spacing:-.02em;margin:2.2cqw 0 2.6cqw;line-height:1.1}
+.row{display:flex;gap:1.9cqw;margin-bottom:2.5cqw}
+.rl{font-size:1.9cqw;opacity:.75;margin-bottom:1.7cqw}
+.tile{position:relative;flex:1;border-radius:1.4cqw;overflow:hidden;transition:transform .16s,box-shadow .16s}
+.tile.app{height:8.6cqw;background:rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;gap:1cqw;font-size:1.9cqw;font-weight:600}
+.tile.app svg{width:2.9cqw;height:2.9cqw}
+.tile.art{height:16.5cqw}
+.tile.art::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(4,8,18,.85))}
+.tile.art b{position:absolute;z-index:1;left:1.2cqw;bottom:.8cqw;font-size:1.9cqw;font-weight:600;text-shadow:0 1px 4px #000}
+.tile.f{transform:scale(1.07);box-shadow:0 0 0 .5cqw #fff,0 1.4cqw 3cqw rgba(0,0,0,.6);z-index:2}
+.full{position:absolute;inset:0}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:9cqw 5cqw 4cqw;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+.bar b{font-size:3.8cqw;letter-spacing:-.01em;display:flex;align-items:center;gap:1.4cqw}
+.track{height:.8cqw;border-radius:1cqw;background:rgba(255,255,255,.28);margin-top:1.8cqw}
+.track i{display:block;height:100%;width:0;border-radius:1cqw;background:#45CFEA}
+.chno{position:absolute;right:5cqw;top:4cqw;font-size:9cqw;font-weight:700;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.pan{position:absolute;inset:0;padding:5cqw 6cqw;background:#0c1322}
+.pan h3{font-size:4cqw;margin:0 0 2.6cqw;font-weight:700}
+.sbox{border:.35cqw solid #45CFEA;border-radius:1.4cqw;padding:1.5cqw 2.2cqw;font-size:3.6cqw;min-height:8.4cqw;white-space:nowrap;overflow:hidden}
+.sbox i{display:inline-block;width:.35cqw;height:3.6cqw;background:#45CFEA;vertical-align:-.5cqw;margin-left:.4cqw;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.res{display:flex;gap:1.9cqw;margin-top:3cqw}
+.res .tile{flex:0 0 20cqw}
+.set{display:flex;justify-content:space-between;padding:1.9cqw 2.4cqw;border-radius:1.4cqw;font-size:2.8cqw;background:rgba(255,255,255,.07);margin-bottom:1.4cqw}
+.set.f{background:#fff;color:#0c1322}
+.osd{position:absolute;right:3cqw;top:50%;transform:translateY(-50%);width:7cqw;padding:2cqw 0 1.6cqw;border-radius:3.5cqw;background:rgba(10,14,24,.88);display:grid;justify-items:center;gap:1.2cqw;opacity:0;transition:opacity .25s;z-index:4;font-weight:600}
+.osd.on{opacity:1}
+.osd .v{width:1.2cqw;height:20cqw;border-radius:1cqw;background:rgba(255,255,255,.22);display:flex;align-items:flex-end}
+.osd .v i{width:100%;border-radius:1cqw;background:#45CFEA;transition:height .12s}
+.osd svg{width:3cqw;height:3cqw}
+.say{position:absolute;left:50%;bottom:5cqw;transform:translate(-50%,2cqw);background:rgba(10,14,24,.93);border-radius:4cqw;padding:1.6cqw 3.2cqw;font-size:3cqw;font-weight:600;display:flex;gap:1.6cqw;align-items:center;white-space:nowrap;opacity:0;transition:.25s;z-index:5}
+.say.on{opacity:1;transform:translate(-50%,0)}
+.say svg{color:#45CFEA;width:3.4cqw;height:3.4cqw}
+.night{position:absolute;inset:0;background:#3a1900;mix-blend-mode:multiply;opacity:0;transition:opacity .5s;z-index:6;pointer-events:none}
+.night.on{opacity:.72}
+.cur{position:absolute;left:0;top:0;width:3.4cqw;height:3.4cqw;z-index:8;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7));transition:opacity .2s}
+.cur.on{opacity:1}
+.dark{position:absolute;inset:0;background:#030407;z-index:9;opacity:0;visibility:hidden;transition:.35s}
+.off .dark{opacity:1;visibility:visible}
+.under{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px}
+.play{display:inline-flex;align-items:center;gap:12px;border-radius:16px;padding:12px 22px 12px 17px;text-decoration:none;color:var(--text);font-weight:700;line-height:1.25}
+.play svg{width:26px;height:26px}
+.play small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.under p{margin:0;font-size:15px;color:var(--muted);max-width:36ch}
+
+/* telefon */
+.phone{grid-column:2;grid-row:1/3;align-self:start;width:336px;border-radius:46px;padding:18px 17px 22px;position:relative;box-shadow:14px 14px 34px var(--sd),-10px -10px 26px var(--sl),inset 0 0 0 2px var(--line);background:var(--bg)}
+.ptop{display:flex;align-items:center;gap:12px;padding:4px 5px 14px}
+.ptop div{flex:1;min-width:0;line-height:1.3}
+.ptop b{display:block;font-size:16px}
+.ptop span.st{font-size:13px;color:var(--ok)}
+.ptop span.st.no{color:var(--muted)}
+.pwr{width:44px;height:44px;border-radius:50%;color:var(--danger)}
+.tabs{display:flex;border-radius:16px;padding:5px;margin-bottom:18px}
+.tabs button{flex:1;height:38px;border-radius:12px;font-size:13px;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--surf);color:var(--accent);box-shadow:3px 3px 7px var(--sd),-2px -2px 6px var(--sl)}
+.panel{display:none;height:480px;flex-direction:column;gap:16px}
+.panel.on{display:flex}
+.dpad{position:relative;width:200px;height:200px;border-radius:50%;margin:0 auto;flex:none}
+.dpad button{position:absolute;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:20px;touch-action:manipulation}
+.dpad button:active{color:var(--accent)}
+.dpad .u{left:69px;top:2px}.dpad .d{left:69px;bottom:2px}.dpad .lf{left:2px;top:69px}.dpad .r{right:2px;top:69px}
+.dpad .ok{left:62px;top:62px;width:76px;height:76px;font-weight:700;color:var(--accent);font-size:18px;position:absolute}
+.dpad .ok.hint{animation:hint 2s ease-out infinite}
+@keyframes hint{0%{outline:2px solid var(--accent);outline-offset:0}80%,100%{outline:2px solid transparent;outline-offset:22px}}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:122px}
+.quad .rk{border-radius:20px;display:grid;grid-template-rows:1fr auto 1fr;text-align:center;font-size:12px;font-weight:600;color:var(--muted)}
+.rk button{display:grid;place-items:center;font-size:18px;color:var(--text);touch-action:manipulation;user-select:none}
+.rk button:active{color:var(--accent)}
+.two{display:grid;gap:12px}
+.mics{display:flex;align-items:center;justify-content:space-between}
+.mics .key{width:52px;height:52px;border-radius:17px}
+.mics .mic{width:68px;height:68px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:21px}
+.mic.live{background:var(--accent);color:var(--on)}
+.pad{flex:1;display:flex;gap:12px;min-height:0}
+.touch{flex:1;border-radius:22px;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px;touch-action:none;cursor:crosshair;font-weight:600;font-size:15px;user-select:none;-webkit-user-select:none}
+.touch small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:6px}
+.strip{width:50px;border-radius:20px;display:grid;place-items:center;color:var(--muted);touch-action:none;cursor:ns-resize}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mk .key{height:54px;font-size:14px;font-weight:600}
+.btl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0}
+.btl svg{color:var(--ok)}
+.fld{width:100%;height:52px;border-radius:16px;border:0;padding:0 16px;font:600 16px Onest,system-ui,sans-serif;color:var(--text)}
+.fld::placeholder{color:var(--muted);font-weight:400}
+.kb{display:grid;gap:9px}
+.kb div{display:flex;gap:5px;justify-content:center}
+.kb .key{flex:1;max-width:29px;height:46px;border-radius:9px;font-size:15px;font-weight:600;box-shadow:2px 2px 5px var(--sd),-2px -2px 5px var(--sl)}
+.kb .w{max-width:none;font-size:13px}
+.kb .go{background:var(--accent);color:var(--on)}
+.kn{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+
+/* bölümler */
+section{padding:92px 0 0}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.028em;font-weight:700;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 36px}
+.dev{display:grid;grid-template-columns:320px minmax(0,1fr);gap:34px;align-items:stretch}
+.dl{display:grid;gap:12px}
+.dl button{display:flex;align-items:center;gap:14px;text-align:left;border-radius:17px;padding:12px 17px;font-weight:600;font-size:16px;place-items:unset}
+.dl button svg{color:var(--muted);flex:none}
+.dl button.on svg{color:var(--accent)}
+.dd{border-radius:28px;padding:36px 38px}
+.dd h3{font-size:26px;margin:0 0 22px;letter-spacing:-.02em}
+.dd dl{margin:0;display:grid;gap:20px}
+.dd dt{font-weight:600;color:var(--accent);font-size:15px}
+.dd dd{margin:2px 0 0;max-width:58ch}
+.ptr{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.ptr h3{font-size:21px;margin:0 0 8px;letter-spacing:-.01em}
+.ptr p{margin:0;color:var(--muted)}
+.ptr ol{margin:14px 0 0;padding-left:1.25em;color:var(--muted)}
+.ptr li{margin:5px 0}.ptr li::marker{color:var(--accent);font-weight:700}
+.map{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
+.bigk{width:210px;height:210px;border-radius:50%;margin:0 auto;font-weight:700;font-size:19px;box-shadow:12px 12px 28px var(--sd),-10px -10px 24px var(--sl);touch-action:none}
+.bigk span{padding:0 22px;text-align:center}
+.gl{list-style:none;margin:0;padding:0}
+.gl li{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:15px 20px;border-radius:16px;transition:background .15s,color .15s}
+.gl li+li{margin-top:4px}
+.gl b{font-weight:600}.gl span{color:var(--muted)}
+.gl li.on{background:var(--accent);color:var(--on)}.gl li.on span{color:inherit}
+.more{columns:2;column-gap:60px;margin:0}
+.more div{break-inside:avoid;padding:0 0 26px}
+.more dt{font-weight:700;font-size:18px}.more dd{margin:3px 0 0;color:var(--muted)}
+.priv{border-radius:32px;padding:46px 50px;display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:center}
+.priv h2{margin:0}.priv p{margin:0 0 12px}
+details{border-bottom:1px solid var(--line);padding:19px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1.1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted);max-width:68ch}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer a:not(.brand){color:var(--text);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer p{flex-basis:100%;margin:10px 0 0;font-size:14px;max-width:84ch}
+
+@media(max-width:1020px){.stage{column-gap:36px}nav a.l{display:none}}
+@media(max-width:860px){
+ .stage{display:block;padding-top:18px}
+ .lead{margin-bottom:22px}
+ .tvbox{position:sticky;top:68px;z-index:10;max-width:560px;margin:0 auto}
+ .tvbox::before{filter:blur(34px);inset:0 0 8%}
+ .phone{margin:34px auto 0;max-width:100%}
+ .dev,.ptr,.map,.priv{grid-template-columns:minmax(0,1fr);gap:30px}
+ .dl{grid-template-columns:1fr 1fr}
+ .dl button{padding:12px;font-size:15px;gap:10px}
+ .more{columns:1}.priv{padding:32px 26px}.dd{padding:28px 24px}
+ section{padding-top:72px}
+ .under{margin-top:36px;justify-content:center}
+}
+@media(max-width:480px){.wrap{padding:0 18px}.gl li{grid-template-columns:1fr;gap:0;padding:12px 16px}.brand{font-size:16px}.tools{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="brand" href="#top"><img src="img/icon.png" alt="">Aura Remote</a>
+ <a class="l" href="#tvs"><span data-l="tr">Desteklenen TV'ler</span><span data-l="en">Supported TVs</span></a>
+ <a class="l" href="#tvmode"><span data-l="tr">TV modu</span><span data-l="en">TV mode</span></a>
+ <a class="l" href="#faq"><span data-l="tr">Sorular</span><span data-l="en">Questions</span></a>
+ <div class="tools">
+  <button class="key" id="theme" data-a="Açık / koyu tema|Light / dark theme" data-i="sun"></button>
+  <button class="key" id="lang" data-a="Switch to English|Türkçeye geç"></button>
+ </div>
+</div></nav>
+
+<main id="top">
+<div class="wrap stage">
+ <div class="copy">
+  <h1><span data-l="tr">Telefonun artık TV kumandası</span><span data-l="en">Your phone is the TV remote now</span></h1>
+  <p class="lead"><span data-l="tr">Bu kumanda gerçekten çalışıyor: yön tuşlarına bas, sesi aç, fareyle gez, televizyona yazı yaz.</span><span data-l="en">This remote actually works. Press the arrows, turn up the volume, move the mouse, type on the TV.</span></p>
+ </div>
+
+ <div class="tvbox" id="tvbox">
+  <div class="tv"><div class="screen" id="screen">
+   <div class="view" id="v-home"><div class="bgart" id="bgart"></div><div class="shade"></div><div class="home" id="home"></div></div>
+   <div class="view" id="v-play"><div class="full" id="playart"></div><div class="bar"><b id="playt"></b><div class="track"><i id="prog"></i></div></div></div>
+   <div class="view" id="v-live"><div class="full" id="liveart"></div><div class="chno" id="chno"></div><div class="bar"><b id="cht"></b></div></div>
+   <div class="view" id="v-search"><div class="pan"><h3 id="st"></h3><div class="sbox"><span id="stext"></span><i></i></div><div class="res" id="res"></div></div></div>
+   <div class="view" id="v-set"><div class="pan"><h3 id="sett"></h3><div id="sets"></div></div></div>
+   <div class="osd" id="osd"><span id="oi"></span><div class="v"><i id="ov"></i></div><span id="on"></span></div>
+   <div class="say" id="say"><span data-i="mic"></span><span id="sayt"></span></div>
+   <div class="night" id="night"></div>
+   <svg class="cur" id="cur" viewBox="0 0 24 24"><path d="M4 2v18l5-4.6 3.2 7 3-1.4-3.2-6.8 7-.6z" fill="#fff" stroke="#0a1020" stroke-width="1.4" stroke-linejoin="round"/></svg>
+   <div class="dark"></div>
+  </div></div>
+  <div class="foot"></div>
+  <div class="sr" aria-live="polite" id="live"></div>
+ </div>
+
+ <div class="phone" id="phone">
+  <div class="ptop">
+   <div><b><span data-l="tr">Oturma Odası</span><span data-l="en">Living Room</span></b><span class="st" id="pst"></span></div>
+   <button class="key pwr" data-k="power" data-i="power" data-a="Aç / kapat|Power"></button>
+  </div>
+  <div class="tabs in" role="tablist">
+   <button role="tab" aria-selected="true" data-t="0"><span data-l="tr">Kumanda</span><span data-l="en">Remote</span></button>
+   <button role="tab" aria-selected="false" data-t="1"><span data-l="tr">Fare</span><span data-l="en">Mouse</span></button>
+   <button role="tab" aria-selected="false" data-t="2"><span data-l="tr">Klavye</span><span data-l="en">Keyboard</span></button>
+  </div>
+
+  <div class="panel on">
+   <div class="dpad up">
+    <button class="u" data-k="up" data-i="cu" data-a="Yukarı|Up"></button><button class="lf" data-k="left" data-i="cl" data-a="Sol|Left"></button>
+    <button class="key ok hint" id="okb" data-k="ok">OK</button>
+    <button class="r" data-k="right" data-i="cr" data-a="Sağ|Right"></button><button class="d" data-k="down" data-i="cd" data-a="Aşağı|Down"></button>
+   </div>
+   <div class="quad">
+    <div class="rk up"><button data-k="vol+" data-rep data-i="plus" data-a="Sesi aç|Volume up"></button><span data-l="tr">SES</span><span data-l="en">VOL</span><button data-k="vol-" data-rep data-i="minus" data-a="Sesi kıs|Volume down"></button></div>
+    <div class="two"><button class="key" data-k="back" data-i="back" data-a="Geri|Back"></button><button class="key" data-k="play" data-i="pp" data-a="Oynat / duraklat|Play / pause"></button></div>
+    <div class="two"><button class="key" data-k="home" data-i="home" data-a="Ana ekran|Home"></button><button class="key" data-k="mute" data-i="mute" data-a="Sessize al|Mute"></button></div>
+    <div class="rk up"><button data-k="ch+" data-i="cu" data-a="Sonraki kanal|Channel up"></button><span data-l="tr">KANAL</span><span data-l="en">CH</span><button data-k="ch-" data-i="cd" data-a="Önceki kanal|Channel down"></button></div>
+   </div>
+   <div class="mics">
+    <button class="key" data-k="search" data-i="search" data-a="Arama|Search"></button>
+    <button class="key mic" id="mic" data-k="voice" data-i="mic" data-a="Örnek sesli komut|Sample voice command"></button>
+    <button class="key" data-k="set" data-i="gear" data-a="Ayarlar|Settings"></button>
+   </div>
+   <p class="kn" style="text-align:center"><span data-l="tr">Mikrofona dokun, örnek bir komut çalışsın.</span><span data-l="en">Tap the mic to run a sample command.</span></p>
+  </div>
+
+  <div class="panel">
+   <p class="btl"><span data-i="bt"></span><span data-l="tr">İmleç açık</span><span data-l="en">Pointer on</span></p>
+   <div class="pad">
+    <div class="touch in" id="touch"><span data-l="tr">Parmağını burada gezdir<small>Dokun: sol tık</small></span><span data-l="en">Slide your finger here<small>Tap: left click</small></span></div>
+    <div class="strip in" id="strip" data-i="ud"></div>
+   </div>
+   <div class="mk">
+    <button class="key" data-m="l"><span data-l="tr">Sol tık</span><span data-l="en">Left click</span></button>
+    <button class="key" data-m="r"><span data-l="tr">Sağ tık (geri)</span><span data-l="en">Right (back)</span></button>
+   </div>
+  </div>
+
+  <div class="panel">
+   <input class="fld in" id="fld" autocomplete="off" spellcheck="false" maxlength="24" data-p="TV'de ara|Search on TV" data-a="TV'ye yaz|Type on the TV">
+   <div class="kb" id="kb"></div>
+   <p class="kn"><span data-l="tr">Uygulamada 9 dilin klavye düzeni, kopyala-yapıştır ve sesle yazma var. İstersen telefonunun kendi klavyesini de kullanabilirsin.</span><span data-l="en">The app has layouts for 9 languages, copy and paste, and dictation. You can also use your phone's own keyboard.</span></p>
+  </div>
+ </div>
+
+ <div class="under">
+  <a class="play up" id="play"><svg viewBox="0 0 24 24"><path fill="#00A8D8" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#F0B400" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c1-.6 1-1.8 0-2.4z"/><path fill="#00B85C" d="M3.6 1.8c.3-.2.8-.2 1.3 0l11.9 6.8-3.4 3.4z"/><path fill="#F0333D" d="m13.4 12 3.4 3.4-11.9 6.8c-.5.3-1 .2-1.3 0z"/></svg><span>Google Play<small id="playn"></small></span></a>
+  <p><span data-l="tr">Android 7.0 ve üzeri. Hesap açman gerekmez.</span><span data-l="en">Android 7.0 and up. No account needed.</span></p>
+ </div>
+</div>
+
+<section id="tvs"><div class="wrap">
+ <h2><span data-l="tr">Senin televizyonun hangisi?</span><span data-l="en">Which TV do you have?</span></h2>
+ <p class="sub"><span data-l="tr">Seç, nasıl bağlandığını ve neler yapabildiğini gör.</span><span data-l="en">Pick one to see how it connects and what you can do with it.</span></p>
+ <div class="dev"><div class="dl" id="dl"></div><div class="dd in" id="dd" aria-live="polite"></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2><span data-l="tr">Android TV'de gerçek fare imleci</span><span data-l="en">A real mouse pointer on Android TV</span></h2>
+ <p class="sub"><span data-l="tr">Android TV'nin Wi-Fi kumanda bağlantısı ekranda imleç gösteremez. Aura Remote bunun için iki yol sunar.</span><span data-l="en">Android TV's Wi-Fi remote connection can't show a pointer. Aura Remote gives you two ways around that.</span></p>
+ <div class="ptr">
+  <div><h3><span data-l="tr">TV'ye bir şey kurmadan</span><span data-l="en">Without installing anything on the TV</span></h3>
+   <p><span data-l="tr">Telefon, Wi-Fi bağlantısı sürerken TV'ye Bluetooth fare olarak da bağlanır. Bir kez eşleştirmen yeterli.</span><span data-l="en">While Wi-Fi stays connected, the phone also joins the TV as a Bluetooth mouse. You pair it once.</span></p>
+   <ol data-l="tr"><li>Uygulamada Fare ekranını aç, "Bir kez eşleştir"e dokun.</li><li>TV'de Kumandalar ve aksesuarlar → Aksesuar ekle'yi aç.</li><li>Telefonda TV'ni seç ve kodu onayla.</li></ol>
+   <ol data-l="en"><li>Open the Mouse screen in the app and start the one-time pairing.</li><li>On the TV, open Remotes &amp; accessories → Add accessory.</li><li>Pick your TV on the phone and confirm the code.</li></ol></div>
+  <div><h3><span data-l="tr">Aura Remote'u TV'ye de kurarak</span><span data-l="en">By installing Aura Remote on the TV too</span></h3>
+   <p><span data-l="tr">Aynı uygulama televizyonda TV moduna geçer ve imleci kendisi çizer. Telefonunun Bluetooth fare özelliği kapalıysa bu yolu kullan.</span><span data-l="en">On a TV, the same app switches to TV mode and draws the pointer itself. Use this if your phone maker has disabled the Bluetooth mouse feature.</span></p>
+   <ol data-l="tr"><li>TV'de uygulamayı aç, erişilebilirlik hizmetini etkinleştir.</li><li>Telefonunu TV ekranında bir kez onayla.</li></ol>
+   <ol data-l="en"><li>Open the app on the TV and turn on its accessibility service.</li><li>Approve your phone once on the TV screen.</li></ol></div>
+ </div>
+</div></section>
+
+<section id="tvmode"><div class="wrap">
+ <h2><span data-l="tr">TV modunda bir tuşa beş görev</span><span data-l="en">In TV mode, one button does five jobs</span></h2>
+ <p class="sub"><span data-l="tr">Televizyonun kendi kumandasındaki tuşlara yeni işler ver. Aşağıdaki tuşa farklı şekillerde basarak dene. Görevler örnektir, hepsini sen seçersin.</span><span data-l="en">Give the buttons on your TV's own remote new jobs. Try pressing this one in different ways. These jobs are examples, you choose your own.</span></p>
+ <div class="map">
+  <button class="key bigk" id="bigk"><span id="bigt"></span></button>
+  <ul class="gl" id="gl"></ul>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2 style="margin-bottom:34px"><span data-l="tr">Günlük kullanımda işe yarayanlar</span><span data-l="en">Handy every day</span></h2>
+ <dl class="more">
+  <div><dt><span data-l="tr">Ekran kapansa da bağlı kalır</span><span data-l="en">Stays connected with the screen off</span></dt><dd><span data-l="tr">Bağlantı, sen "Bağlantıyı kes" diyene kadar sürer. Koparsa kendiliğinden yeniden bağlanır.</span><span data-l="en">The connection lasts until you tap Disconnect. If it drops, the app reconnects by itself.</span></dd></div>
+  <div><dt><span data-l="tr">9 dilde sesli komut</span><span data-l="en">Voice commands in 9 languages</span></dt><dd><span data-l="tr">"Sesi 5 artır" ya da "Sessize al" demen yeter. Android TV'de mikrofona basılı tutup TV asistanıyla da konuşabilirsin.</span><span data-l="en">Say "Volume up" or "Mute". On Android TV, hold the mic to talk to the TV's own assistant.</span></dd></div>
+  <div><dt><span data-l="tr">Uygulama kısayolları</span><span data-l="en">App shortcuts</span></dt><dd><span data-l="tr">Sık kullandığın yayın uygulamalarını tek dokunuşla aç, kendi kısayollarını ekle.</span><span data-l="en">Open your streaming apps with one tap and add your own shortcuts.</span></dd></div>
+  <div><dt><span data-l="tr">Uygulamayı açmadan kontrol</span><span data-l="en">Control without opening the app</span></dt><dd><span data-l="tr">Bildirimden, ana ekran widget'ından veya telefonun ses tuşlarıyla.</span><span data-l="en">From the notification, the home screen widget or your phone's volume buttons.</span></dd></div>
+  <div><dt><span data-l="tr">Uyku zamanlayıcı</span><span data-l="en">Sleep timer</span></dt><dd><span data-l="tr">Süreyi seç, dolunca TV kapansın.</span><span data-l="en">Pick a time and the TV turns off when it runs out.</span></dd></div>
+  <div><dt><span data-l="tr">Açık ve koyu tema</span><span data-l="en">Light and dark theme</span></dt><dd><span data-l="tr">Bu sayfanın renkleri uygulamadan geliyor. Yukarıdaki güneş/ay düğmesiyle ikisini de gör.</span><span data-l="en">This page uses the app's own colors. Try both with the sun/moon button above.</span></dd></div>
+ </dl>
+</div></section>
+
+<section><div class="wrap"><div class="priv up">
+ <h2><span data-l="tr">Bastığın tuşu yalnızca televizyonun bilir</span><span data-l="en">Only your TV knows what you press</span></h2>
+ <div><p><span data-l="tr">Komutlar kendi ağından doğrudan TV'ye gider. Uygulama kişisel veri toplamaz; hesap, reklam veya izleme aracı yok.</span><span data-l="en">Commands go straight to the TV over your own network. The app collects no personal data and has no accounts, ads or trackers.</span></p>
+ <a href="privacy.html"><span data-l="tr">Gizlilik politikasını oku</span><span data-l="en">Read the privacy policy</span></a></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+ <h2><span data-l="tr">Sık sorulanlar</span><span data-l="en">Common questions</span></h2>
+ <details><summary><span data-l="tr">TV'ye de uygulama kurmam gerekiyor mu?</span><span data-l="en">Do I need to install anything on the TV?</span></summary><p><span data-l="tr">Hayır. Kumanda, klavye ve kısayollar kurulum istemez. TV modu isteğe bağlıdır; tuş atama, gece modu ve uygulama kilidi gibi ek araçlar getirir.</span><span data-l="en">No. The remote, keyboard and shortcuts work without it. TV mode is optional and adds tools such as button mapping, night mode and app lock.</span></p></details>
+ <details><summary><span data-l="tr">Televizyonum listede çıkmıyor, ne yapmalıyım?</span><span data-l="en">My TV doesn't show up. What should I do?</span></summary><p><span data-l="tr">Telefon ve TV'nin aynı Wi-Fi ağında olduğundan emin ol. Yine çıkmazsa derin ağ taramasını kullan veya TV'nin IP adresini elle ekle.</span><span data-l="en">Make sure the phone and TV are on the same Wi-Fi network. If it still doesn't show, run the deep network scan or add the TV's IP address by hand.</span></p></details>
+ <details><summary><span data-l="tr">Bluetooth fare her telefonda çalışır mı?</span><span data-l="en">Does the Bluetooth mouse work on every phone?</span></summary><p><span data-l="tr">Android 9 ve üzeri gerekir. Bazı üreticiler bu özelliği kapatmıştır; uygulama bunu sana söyler. O durumda TV modunu kullanabilirsin.</span><span data-l="en">It needs Android 9 or later. Some phone makers have turned the feature off, and the app tells you if so. In that case, use TV mode.</span></p></details>
+ <details><summary><span data-l="tr">Kızılötesi kumanda için ne gerekli?</span><span data-l="en">What do I need for infrared?</span></summary><p><span data-l="tr">Telefonunda kızılötesi (IR) vericisi olmalı. Kodlar yaygın modelleri hedefler; bazı eski modellerde bir kısım tuşlar farklı çalışabilir.</span><span data-l="en">A phone with an IR blaster. The codes cover common models, so some keys may behave differently on older TVs.</span></p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <a class="brand" href="https://azasdestek.github.io/" style="font-size:16px">Azas Lab.</a>
+ <a href="privacy.html"><span data-l="tr">Gizlilik Politikası</span><span data-l="en">Privacy Policy</span></a>
+ <a href="terms.html"><span data-l="tr">Kullanım Şartları</span><span data-l="en">Terms of Use</span></a>
+ <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a>
+ <p><span data-l="tr">Aura Remote bağımsız bir uygulamadır; Google, Samsung, LG, Roku, Amazon veya adı geçen diğer markalarla bağlantılı değildir. Tüm ticari markalar sahiplerine aittir. Bu sayfadaki TV ekranı tanıtım amaçlı bir canlandırmadır.</span><span data-l="en">Aura Remote is an independent app and is not affiliated with Google, Samsung, LG, Roku, Amazon or any other brand mentioned. All trademarks belong to their owners. The TV screen on this page is a simulation for demonstration.</span></p>
+</div></footer>
+
+<script>
+/* Uygulama Google Play'de yayına girince false yerine true yazın: düğme mağaza bağlantısına dönüşür. */
+var PLAY_LIVE=false;
+var PLAY_URL='https://play.google.com/store/apps/details?id=com.auraremote.tvcontroller';
+
+(function(){
+var root=document.documentElement,$=function(id){return document.getElementById(id)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var P={power:'M12 3v9M6.4 6.4a8 8 0 1 0 11.2 0',cu:'m6 15 6-6 6 6',cd:'m6 9 6 6 6-6',cl:'m15 6-6 6 6 6',cr:'m9 6 6 6-6 6',plus:'M12 5v14M5 12h14',minus:'M5 12h14',back:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',home:'M3 11 12 3l9 8M5 9.5V21h14V9.5',mute:'M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6',vol:'M11 5 6 9H3v6h3l5 4zM15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',pp:'M5 5l8 7-8 7zM17 5v14M21 5v14',bt:'m7 7 10 10-5 4V3l5 4L7 17',ud:'m8 9 4-4 4 4M8 15l4 4 4-4',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5',moon:'M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10z',film:'M4 5h16v14H4zM8 5v14M16 5v14M4 12h16',music:'M9 18V5l11-2v13M6.5 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.500 13.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',tv:'M3 5h18v12H3zM8 21h8',ir:'M9 3h6v18H9zM12 7h.01M4 8a6 6 0 0 0 0 8M20 8a6 6 0 0 1 0 8'};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[n]+'"/></svg>'}
+all('[data-i]').forEach(function(e){e.innerHTML=ic(e.dataset.i)});
+function L(){return root.lang==='tr'?0:1}
+function t(a){return a[L()]}
+
+/* ---------- özgün sahneler ---------- */
+function art(b){return '<svg class="art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+b+'</svg>'}
+var win='';for(var w=0;w<9;w++)win+='<rect x="'+(20+w*11)+'" y="61" width="7" height="4.500" rx="1" fill="#ffd27a"/>';
+var sky='';[[4,34,14],[20,22,12],[34,40,16],[52,14,13],[67,30,17],[86,20,11],[99,36,15],[116,10,13],[131,28,14],[147,38,13]].forEach(function(b,i){sky+='<rect x="'+b[0]+'" y="'+(30+b[1]*.7)+'" width="'+b[2]+'" height="70" fill="'+(i%2?'#3a1f4a':'#52264f')+'"/>';for(var j=0;j<4;j++)sky+='<rect x="'+(b[0]+3+(j%2)*5)+'" y="'+(36+b[1]*.7+j*7)+'" width="2.500" height="3" fill="#ffc26b" opacity="'+(j%3?.8:.3)+'"/>'});
+var S=[
+ {n:['Gece Treni','Night Train'],c:'#2f55c8',a:art('<rect width="160" height="90" fill="#101c48"/><circle cx="122" cy="22" r="10" fill="#f4ecd0"/><path d="M0 52 30 30l26 20 24-26 34 30 24-16 22 16v36H0z" fill="#1b2c66"/><path d="M0 66 44 48l40 14 36-12 40 14v26H0z" fill="#0c1636"/><path d="M0 74h160v3H0z" fill="#45507e"/><path d="M14 57h104c9 0 14 8 16 16H14z" fill="#c23b4e"/>'+win+'<path d="M134 71l26-6v14z" fill="#ffe7a3" opacity=".45"/>')},
+ {n:['Mercan','Coral'],c:'#0f9aa8',a:art('<rect width="160" height="90" fill="#0a7f96"/><path d="M30 0h22L20 90H-20zM80 0h30L90 90H50z" fill="#5fd6d8" opacity=".22"/><path d="M0 74q40-14 80-4t80-6v26H0z" fill="#064a5e"/><g fill="none" stroke-linecap="round" stroke-width="5"><path d="M34 80V50M34 64 22 54M34 60l12-10" stroke="#ff7a6b"/><path d="M112 78V44M112 62l-13-11M112 56l13-10M112 68l16-6" stroke="#ffb35c"/><path d="M72 82V66M72 74l-8-7M72 72l8-6" stroke="#e85a9b"/></g><g fill="#ffe08a"><path d="M70 34q9-9 18 0-9 9-18 0zm18 0 7-5v10z"/><path d="M48 24q6-6 12 0-6 6-12 0zm12 0 5-4v8z"/></g>')},
+ {n:['Kutup Işığı','Polar Light'],c:'#1fae7c',a:art('<rect width="160" height="90" fill="#0b1530"/><path d="M0 38C30 6 60 50 92 20s50-8 68-16v26c-24 6-40 24-66 26S40 44 0 62z" fill="#36e0a0" opacity=".55"/><path d="M0 26C40 4 66 34 100 12s44-4 60-12v14c-30 6-40 20-64 20S36 26 0 44z" fill="#7a6bf0" opacity=".5"/><path d="M0 72 26 48l18 16 22-26 26 30 20-18 48 28v14H0z" fill="#16264a"/><path d="m66 38 9 10-6 2-4-3-5 2z" fill="#dbe9ff"/><path d="M0 80q80-12 160 0v10H0z" fill="#dbe9ff"/><path d="M34 80l8-10 8 10z" fill="#ffb347"/>')},
+ {n:['Şehir 06:00','City 6 AM'],c:'#d8653a',a:art('<rect width="160" height="90" fill="#f08a4b"/><rect y="0" width="160" height="34" fill="#c9527a"/><circle cx="80" cy="46" r="17" fill="#ffe3a0"/>'+sky)}
+];
+var APPS=[{n:['Filmler','Movies'],i:'film'},{n:['Müzik','Music'],i:'music'},{n:['Canlı TV','Live TV'],i:'tv'},{n:['Ara','Search'],i:'search'},{n:['Ayarlar','Settings'],i:'gear'}];
+var CH=[['Belgesel','Documentary',2],['Müzik','Music',1],['Şehir','City',3],['Sinema','Cinema',0]];
+var SETS=[['Gece modu','Night mode'],['Ortam ışığı','Ambient light'],['Uyku: 30 dk','Sleep: 30 min']];
+
+/* ---------- TV durumu ---------- */
+var s={on:true,v:'home',r:1,c:0,vol:18,mute:false,ch:0,item:0,play:true,p:12,q:'',set:0,opt:[false,true,false],tab:0,x:.3,y:.55},osdT,busy=false;
+function tile(k,i){return k===0?'<div class="tile app" data-r="0" data-c="'+i+'">'+ic(APPS[i].i)+t(APPS[i].n)+'</div>':'<div class="tile art" data-r="1" data-c="'+i+'">'+S[i].a+'<b>'+t(S[i].n)+'</b></div>'}
+function build(){
+ $('home').innerHTML='<div class="thead"><span>Aura TV</span><span id="clk"></span></div><div class="htitle" id="ht"></div><div class="row">'+APPS.map(function(_,i){return tile(0,i)}).join('')+'</div><div class="rl">'+t(['İzlemeye devam et','Continue watching'])+'</div><div class="row">'+S.map(function(_,i){return tile(1,i)}).join('')+'</div>';
+ var d=new Date();$('clk').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+}
+function setHtml(id,h){var e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}}
+function draw(){
+ $('tvbox').classList.toggle('off',!s.on);$('tvbox').classList.toggle('noaura',!s.opt[1]);
+ ['home','play','live','search','set'].forEach(function(v){$('v-'+v).classList.toggle('on',v===s.v)});
+ var sc=s.v==='live'?S[CH[s.ch][2]]:s.v==='play'?S[s.item]:s.v==='home'?S[s.r?s.c:0]:{c:'#1c6f9c'};
+ $('tvbox').style.setProperty('--aura',sc.c);
+ if(s.v==='home'){setHtml('bgart',sc.a);$('ht').textContent=t(s.r?S[s.c].n:APPS[s.c].n);all('#home .tile').forEach(function(e){e.classList.toggle('f',+e.dataset.r===s.r&&+e.dataset.c===s.c)})}
+ if(s.v==='play'){setHtml('playart',sc.a);$('playt').textContent=(s.play?'▶ ':'❚❚ ')+t(sc.n);$('prog').style.width=s.p+'%'}
+ if(s.v==='live'){setHtml('liveart',sc.a);$('chno').textContent=s.ch+1;$('cht').textContent=t(CH[s.ch])}
+ if(s.v==='search'){$('st').textContent=t(['Ara','Search']);$('stext').textContent=s.q;var m=hits();setHtml('res',m.map(function(i,k){return '<div class="tile art'+(k?'':' f')+'" data-s="'+i+'">'+S[i].a+'<b>'+t(S[i].n)+'</b></div>'}).join(''))}
+ if(s.v==='set'){$('sett').textContent=t(['TV modu','TV mode']);setHtml('sets',SETS.map(function(x,i){return '<div class="set'+(i===s.set?' f':'')+'" data-o="'+i+'"><span>'+t(x)+'</span><span>'+(s.opt[i]?t(['Açık','On']):t(['Kapalı','Off']))+'</span></div>'}).join(''))}
+ $('night').classList.toggle('on',s.opt[0]);
+ $('ov').style.height=(s.mute?0:s.vol*2)+'%';$('on').textContent=s.mute?0:s.vol;setHtml('oi',ic(s.mute?'mute':'vol'));
+ $('cur').classList.toggle('on',s.tab===1&&s.on);
+ var b=$('screen');$('cur').style.transform='translate('+s.x*b.clientWidth+'px,'+s.y*b.clientHeight+'px)';
+ $('pst').textContent=s.on?t(['Bağlı','Connected']):t(['TV kapalı','TV is off']);$('pst').classList.toggle('no',!s.on);
+}
+function low(x){return x.toLocaleLowerCase(root.lang)}
+function hits(){return S.map(function(_,i){return i}).filter(function(i){return !s.q||low(t(S[i].n)).indexOf(low(s.q.trim()))>=0})}
+function osd(){$('osd').classList.add('on');clearTimeout(osdT);osdT=setTimeout(function(){$('osd').classList.remove('on')},1300)}
+function tell(a){$('live').textContent=t(a)}
+function open(){
+ if(s.v==='home'){if(s.r===1){s.item=s.c;s.v='play';s.play=true;s.p=12;tell(S[s.c].n)}else{var c=s.c;tell(APPS[c].n);if(c<2){s.item=c?1:2;s.v='play';s.play=true;s.p=4}else s.v=['live','search','set'][c-2]}}
+ else if(s.v==='play')s.play=!s.play;
+ else if(s.v==='search'){var h=hits();if(h.length){s.item=h[0];s.v='play';s.play=true;s.p=4}}
+ else if(s.v==='set'){s.opt[s.set]=!s.opt[s.set]}
+}
+function key(k){
+ if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
+ $('okb').classList.remove('hint');
+ if(k==='power'){s.on=!s.on;tell(s.on?['TV açıldı','TV on']:['TV kapandı','TV off']);return draw()}
+ if(!s.on)return;
+ var n=s.r?S.length:APPS.length;
+ if(s.v==='home'){
+  if(k==='left')s.c=Math.max(0,s.c-1);if(k==='right')s.c=Math.min(n-1,s.c+1);
+  if(k==='up'&&s.r)s.r=0;if(k==='down'&&!s.r){s.r=1;s.c=Math.min(s.c,S.length-1)}
+  if(/left|right|up|down/.test(k))tell((s.r?S:APPS)[s.c].n);
+ }else if(s.v==='set'){if(k==='up')s.set=Math.max(0,s.set-1);if(k==='down')s.set=Math.min(2,s.set+1)}
+ else if(s.v==='play'){if(k==='left')s.p=Math.max(0,s.p-8);if(k==='right')s.p=Math.min(100,s.p+8)}
+ else if(s.v==='live'){if(k==='up')k='ch+';if(k==='down')k='ch-'}
+ if(k==='ok')open();
+ if(k==='home'||k==='back')s.v='home';
+ if(k==='play'){if(s.v==='play')s.play=!s.play;else{s.v='play';s.play=true}}
+ if(k==='search')s.v='search';if(k==='set')s.v='set';
+ if(k==='vol+'){s.mute=false;s.vol=Math.min(50,s.vol+1);osd()}
+ if(k==='vol-'){s.mute=false;s.vol=Math.max(0,s.vol-1);osd()}
+ if(k==='mute'){s.mute=!s.mute;osd()}
+ if(k==='ch+'||k==='ch-'){if(s.v==='live')s.ch=(s.ch+(k==='ch+'?1:CH.length-1))%CH.length;s.v='live'}
+ if(k==='voice')voice();
+ draw();
+}
+var vi=0,VO=[[["Kutup Işığı'nı aç",'Open Polar Light'],function(){s.item=2;s.v='play';s.play=true;s.p=4}],[['Sesi 5 artır','Volume up 5'],function(){s.mute=false;s.vol=Math.min(50,s.vol+5);osd()}],[['Sessize al','Mute'],function(){s.mute=true;osd()}],[['Ana ekrana dön','Go home'],function(){s.v='home'}]];
+function voice(){
+ if(busy)return;busy=true;var o=VO[vi++%VO.length];$('mic').classList.add('live');$('sayt').textContent=t(['Dinliyor…','Listening…']);$('say').classList.add('on');
+ setTimeout(function(){$('sayt').textContent=t(o[0])},700);
+ setTimeout(function(){if(s.on)o[1]();draw();$('mic').classList.remove('live')},1500);
+ setTimeout(function(){$('say').classList.remove('on');busy=false},2300);
+}
+setInterval(function(){if(s.on&&s.v==='play'&&s.play){s.p=s.p>=100?0:s.p+.4;$('prog').style.width=s.p+'%'}},400);
+
+/* ---------- tuşlar ---------- */
+all('[data-k]').forEach(function(b){
+ var k=b.dataset.k,to,iv,rep=false;
+ function stop(){clearTimeout(to);clearInterval(iv)}
+ if('rep' in b.dataset){b.addEventListener('pointerdown',function(){rep=false;to=setTimeout(function(){rep=true;iv=setInterval(function(){key(k)},90)},380)});['pointerup','pointerleave','pointercancel'].forEach(function(e){b.addEventListener(e,stop)});b.addEventListener('contextmenu',function(e){e.preventDefault()})}
+ b.addEventListener('click',function(){if(rep){rep=false;return}key(k)});
+});
+$('phone').addEventListener('keydown',function(e){
+ if(e.target===$('fld')||s.tab)return;var m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Backspace:'back'}[e.key];
+ if(m&&e.target.getAttribute('role')!=='tab'){e.preventDefault();key(m)}});
+all('.tabs button').forEach(function(b){b.onclick=function(){s.tab=+b.dataset.t;all('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});all('.panel').forEach(function(p,i){p.classList.toggle('on',i===s.tab)});if(s.on&&s.tab===2)s.v='search';if(s.on&&s.tab===1&&s.v==='search')s.v='home';draw()}});
+
+/* ---------- fare ---------- */
+function hover(){var r=$('cur').getBoundingClientRect(),hit=null;all('.view.on .tile,.view.on .set').forEach(function(e){var q=e.getBoundingClientRect();if(r.left>=q.left&&r.left<=q.right&&r.top>=q.top&&r.top<=q.bottom)hit=e});
+ if(hit){if(hit.dataset.r){s.r=+hit.dataset.r;s.c=+hit.dataset.c}if(hit.dataset.o)s.set=+hit.dataset.o}return hit}
+function click(){if(!s.on)return;var h=hover();if(h&&h.dataset.s){s.item=+h.dataset.s;s.v='play';s.play=true;s.p=4}else if(h||s.v==='play')open();draw()}
+var T=$('touch'),pt=null;
+T.addEventListener('pointerdown',function(e){T.setPointerCapture(e.pointerId);pt={x:e.clientX,y:e.clientY,d:0}});
+T.addEventListener('pointermove',function(e){if(!pt||!s.on)return;var b=$('screen'),dx=e.clientX-pt.x,dy=e.clientY-pt.y;pt.d+=Math.abs(dx)+Math.abs(dy);pt.x=e.clientX;pt.y=e.clientY;
+ var g=b.clientWidth/200;s.x=Math.min(.985,Math.max(0,s.x+dx*g/b.clientWidth));s.y=Math.min(.97,Math.max(0,s.y+dy*g/b.clientHeight));draw();hover();draw()});
+T.addEventListener('pointerup',function(){if(pt&&pt.d<6)click();pt=null});T.addEventListener('pointercancel',function(){pt=null});
+var St=$('strip'),sy=null;
+St.addEventListener('pointerdown',function(e){St.setPointerCapture(e.pointerId);sy=e.clientY});
+St.addEventListener('pointermove',function(e){if(sy===null)return;var d=e.clientY-sy;if(Math.abs(d)>26){key(d>0?'down':'up');sy=e.clientY}});
+['pointerup','pointercancel'].forEach(function(n){St.addEventListener(n,function(){sy=null})});
+all('[data-m]').forEach(function(b){b.onclick=function(){b.dataset.m==='l'?click():key('back')}});
+
+/* ---------- klavye ---------- */
+var F=$('fld');
+function typed(){s.q=F.value;if(s.on)s.v='search';draw()}
+F.addEventListener('input',typed);F.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();key('ok')}});
+function keys(){
+ var R=root.lang==='tr'?['qwertyuıopğü','asdfghjklşi','zxcvbnmöç']:['qwertyuiop','asdfghjkl','zxcvbnm'];
+ $('kb').innerHTML=R.map(function(r){return '<div>'+r.split('').map(function(c){return '<button class="key" data-c="'+c+'">'+c+'</button>'}).join('')+'</div>'}).join('')+'<div><button class="key w" data-c="del">'+t(['Sil','Delete'])+'</button><button class="key w" data-c=" " style="flex:2.200">'+t(['Boşluk','Space'])+'</button><button class="key w go" data-c="go">'+t(['Aç','Open'])+'</button></div>';
+}
+$('kb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.c;if(c==='go')return key('ok');F.value=c==='del'?F.value.slice(0,-1):(F.value+c).slice(0,24);typed()});
+
+/* ---------- TV listesi ---------- */
+var HOW=[['Nasıl bağlanır','How it connects'],['İlk kurulum','First setup'],['Fare imleci','Mouse pointer']];
+var D=[
+ ['Android TV / Google TV','tv',[['Aynı Wi-Fi ağından. TV kendiliğinden bulunur.','Over the same Wi-Fi. The TV is found automatically.'],["TV ekranında çıkan 6 haneli kodu telefona yaz.","Enter the 6-digit code shown on the TV."],['Bluetooth ile bir kez eşleştir veya uygulamayı TV\'ye de kur.','Pair once over Bluetooth, or install the app on the TV too.']]],
+ ['Samsung (Tizen)','tv',[['Aynı Wi-Fi ağından.','Over the same Wi-Fi.'],['TV ekranında çıkan izin isteğini onayla.','Accept the permission request on the TV.'],['Var, ek kurulum gerekmez.','Yes, with no extra setup.']]],
+ ['LG (webOS)','tv',[['Aynı Wi-Fi ağından.','Over the same Wi-Fi.'],['TV ekranında çıkan izin isteğini onayla.','Accept the permission request on the TV.'],['Var, ek kurulum gerekmez.','Yes, with no extra setup.']]],
+ ['Roku','tv',[['Aynı Wi-Fi ağından.','Over the same Wi-Fi.'],['Listeden seçmen yeterli.','Just pick it from the list.'],['Yok. Dokunmatik alanda kaydırarak menülerde gezersin.','No. Swipe on the touchpad to move through menus.']]],
+ ['Fire TV','tv',[['Aynı Wi-Fi ağından, ADB ağ modu ile. Android kutular da böyle bağlanabilir.','Over the same Wi-Fi in ADB network mode. Android boxes can connect this way too.'],['TV\'nin geliştirici seçeneklerinde ADB hata ayıklamayı aç, sonra telefonu onayla.','Turn on ADB debugging in the TV\'s developer options, then approve the phone.'],['Bluetooth ile bir kez eşleştirerek.','Pair once over Bluetooth.']]],
+ ['Bluetooth','bt',[['Wi-Fi olmadan. Telefon, TV\'ye klavye, fare ve medya kumandası olarak bağlanır.','No Wi-Fi needed. The phone joins the TV as a keyboard, mouse and media remote.'],['TV\'de aksesuar ekleme ekranını aç ve telefonla eşleştir. Android 9 ve üzeri gerekir.','Open the add-accessory screen on the TV and pair. Needs Android 9 or later.'],['Var, TV Bluetooth fareyi destekliyorsa.','Yes, if the TV supports Bluetooth mice.']]],
+ [['Kızılötesi (IR)','Infrared (IR)'],'ir',[['Klasik kumanda gibi, telefonun kızılötesi vericisiyle.','Like a classic remote, using the phone\'s IR blaster.'],['Markanı seç: Samsung, LG, Sony, Philips veya Vestel ailesi.','Pick your brand: Samsung, LG, Sony, Philips or the Vestel family.'],['Yok.','No.']]]
+],di=0;
+function nm(x){return Array.isArray(x)?t(x):x}
+function devs(){
+ $('dl').innerHTML=D.map(function(d,i){return '<button class="key'+(i===di?' on':'')+'" aria-pressed="'+(i===di)+'" data-d="'+i+'">'+ic(d[1])+'<span>'+nm(d[0])+'</span></button>'}).join('');dd();
+}
+function dd(){$('dd').innerHTML='<h3>'+nm(D[di][0])+'</h3><dl>'+HOW.map(function(h,i){return '<div><dt>'+t(h)+'</dt><dd>'+t(D[di][2][i])+'</dd></div>'}).join('')+'</dl>'}
+$('dl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;di=+b.dataset.d;all('#dl button').forEach(function(x,i){x.classList.toggle('on',i===di);x.setAttribute('aria-pressed',i===di)});dd()});
+
+/* ---------- beş görevli tuş ---------- */
+var G=[[['Tek bas','Single press'],['Son uygulamaları göster','Show recent apps']],[['Çift bas','Double press'],['Önceki uygulamaya dön','Go to the previous app']],[['Üç kez bas','Triple press'],['Ekran görüntüsü al','Take a screenshot']],[['Basılı tut','Press and hold'],['Gece modunu aç','Turn on night mode']],[['Bas, sonra basılı tut','Press, then hold'],['Uyku zamanlayıcıyı kur','Set the sleep timer']]];
+var gi=-1,cnt=0,gT,hT,held=false;
+function gest(){$('gl').innerHTML=G.map(function(g,i){return '<li class="'+(i===gi?'on':'')+'"><b>'+t(g[0])+'</b><span>'+t(g[1])+'</span></li>'}).join('');$('bigt').textContent=gi<0?t(['Bana bas','Press me']):t(G[gi][0])}
+function fire(i){gi=i;cnt=0;gest()}
+function gdown(){clearTimeout(gT);held=false;hT=setTimeout(function(){held=true;fire(cnt?4:3)},480)}
+function gup(){clearTimeout(hT);if(held){held=false;return}cnt++;if(cnt>=3)return fire(2);gT=setTimeout(function(){fire(cnt-1)},320)}
+var B=$('bigk'),bd=false;
+B.addEventListener('pointerdown',function(){bd=true;gdown()});B.addEventListener('pointerup',function(){if(bd){bd=false;gup()}});
+['pointerleave','pointercancel'].forEach(function(n){B.addEventListener(n,function(){if(bd){bd=false;clearTimeout(hT);cnt=0}})});
+B.addEventListener('contextmenu',function(e){e.preventDefault()});
+B.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)gdown()}});
+B.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();gup()}});
+
+/* ---------- dil ve tema ---------- */
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lang(){
+ all('[data-a]').forEach(function(e){e.setAttribute('aria-label',e.dataset.a.split('|')[L()])});
+ all('[data-p]').forEach(function(e){e.placeholder=e.dataset.p.split('|')[L()]});
+ $('lang').textContent=L()?'TR':'EN';
+ $('playn').textContent=PLAY_LIVE?t(['Ücretsiz indir','Free download']):t(['Çok yakında','Coming soon']);
+ build();keys();devs();gest();draw();
+}
+if(PLAY_LIVE){var a=$('play');a.href=PLAY_URL;a.target='_blank';a.rel='noopener'}
+$('lang').onclick=function(){root.lang=L()?'tr':'en';save('aura_lang',root.lang);lang()};
+function theme(){$('theme').innerHTML=ic(root.dataset.theme==='dark'?'sun':'moon');document.querySelector('meta[name=theme-color]').content=root.dataset.theme==='dark'?'#151A24':'#E6EBF2'}
+$('theme').onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';save('aura_theme',root.dataset.theme);theme()};
+addEventListener('resize',draw);
+theme();lang();
+})();
+</script>
+</body>
+</html>
