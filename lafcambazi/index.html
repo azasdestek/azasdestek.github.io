@@ -1,7 +1,478 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laf Cambazı: Kelime Avı</title><meta name="description" content="Türkiye'yi durak durak gezdiren Türkçe kelime bulmaca oyunu."><link rel="icon" href="icon.png"><style>:root{--b:#1F4FB8;--t:#14213D}body{margin:0;background:#FFFAEF;color:var(--t);font:16px/1.65 "Segoe UI",Roboto,system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:28px;line-height:1.2;margin:0 0 4px}h2{color:var(--b);margin:32px 0 8px}h3{font-size:16px;margin:22px 0 4px}a{color:var(--b)}.m{color:#5A6478;font-size:14px}.box{background:#fff;border:2px solid #EADFC4;border-radius:14px;padding:12px 16px}hr{border:0;border-top:1px solid #EADFC4;margin:40px 0}img{max-width:100%;border-radius:18px}</style></head><body><main>
-<img src="feature.png" alt="Laf Cambazı" width="1024" height="500" style="height:auto">
-<h1 style="margin-top:24px">Laf Cambazı: Kelime Avı</h1>
-<p>Harflerin arasına gizlenmiş kelimeleri bul, cambazı ipin sonuna ulaştır, Türkiye'yi 20 durakta gez. 435 bölüm, atasözleri, deyimler ve her gün yeni bir bulmaca.</p>
-<p><a href="privacy.html">Gizlilik Politikası</a> · <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a></p></main></body></html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelime Heybesi: Türkçe kelime bulmaca oyunu</title>
+<meta name="description" content="Gizli kelimeleri bul, heybeni doldur, Türkiye'yi 20 durakta gez. Ücretsiz Türkçe kelime avı oyununu tarayıcında hemen dene.">
+<meta name="theme-color" content="#15357E">
+<link rel="canonical" href="https://azasdestek.github.io/lafcambazi/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kelime Heybesi: Kelime Avı">
+<meta property="og:description" content="Gizli kelimeleri bul, heybeni doldur, Türkiye'yi 20 durakta gez.">
+<meta property="og:url" content="https://azasdestek.github.io/lafcambazi/">
+<meta property="og:image" content="https://azasdestek.github.io/lafcambazi/feature.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1C2A44;--soft:#566077;--cream:#FFFAEF;--deep:#FBF1DC;--line:#EBDDC0;--cobalt:#1F4FB5;--navy:#15357E;--tomato:#E24A33;--tomatoD:#A92C1A;--gold:#F2B134;--turq:#1496AA;--turqD:#0B6978;--green:#2F8248;--greenD:#1F5F33;
+--kilim:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30'%3E%3Cpath fill='%23E24A33' d='M0 0h160v30H0z'/%3E%3Cpath fill='%23F2B134' d='M0 0h160v3H0zM0 27h160v3H0z'/%3E%3Cg%3E%3Cpath fill='%2315357E' d='M0 5h40v20H0z'/%3E%3Cpath fill='%23FFFAEF' d='M20 6l17 9-17 9L3 15z'/%3E%3Cpath fill='%23E24A33' d='M20 10l9 5-9 5-9-5z'/%3E%3Cpath fill='%23FFFAEF' d='M60 6l17 9-17 9-17-9z'/%3E%3Cpath fill='%231496AA' d='M60 10l9 5-9 5-9-5z'/%3E%3Cpath fill='%2315357E' d='M80 5h40v20H80z'/%3E%3Cpath fill='%23F2B134' d='M100 6l17 9-17 9-17-9z'/%3E%3Cpath fill='%231F4FB5' d='M100 10l9 5-9 5-9-5z'/%3E%3Cpath fill='%23FFFAEF' d='M140 6l17 9-17 9-17-9z'/%3E%3Cpath fill='%23F2B134' d='M140 10l9 5-9 5-9-5z'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:var(--cobalt)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:22px}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}
+.sub{font-size:18px;color:var(--soft);max-width:56ch;margin:12px 0 0}
+.kilim{height:30px;background:var(--kilim) center/160px 30px repeat-x}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Düğmeler oyundaki gibi kalın tabanlı */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px 5px;border:0;border-radius:18px;font-weight:900;font-size:17px;text-decoration:none;color:#fff;background:var(--tomato);box-shadow:inset 0 -5px 0 var(--tomatoD);cursor:pointer;transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(3px) scale(.98)}
+.btn.green{background:var(--green);box-shadow:inset 0 -5px 0 var(--greenD)}
+.btn.small{min-height:46px;padding:0 18px 4px;font-size:15px;border-radius:14px;box-shadow:inset 0 -4px 0 var(--tomatoD)}
+.btn.green.small{box-shadow:inset 0 -4px 0 var(--greenD)}
+.soon{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;border-radius:18px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.gp{width:22px;height:22px;flex:none}
+
+/* Açılış */
+.hero{position:relative;color:#fff;background:linear-gradient(#15357E,#2D66A8 46%,#E3A47A 82%,#F3C38E);overflow:hidden;isolation:isolate}
+.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(330px,36%);z-index:-1}
+.balloon{position:absolute;z-index:-1;width:74px;animation:float 9s ease-in-out infinite alternate}
+.balloon.b1{left:44%;top:16%}.balloon.b2{left:40%;top:80%;width:52px;animation-duration:12s}.balloon.b3{right:2%;top:12%;width:46px;animation-duration:7s}
+@keyframes float{to{transform:translate(18px,-26px)}}
+.top{display:flex;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+.top .bag{width:46px;height:46px}
+.top b{font-size:18px;font-weight:900}
+.top a.home{margin-left:auto;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:10px 4px}
+.top a.home:hover{text-decoration:underline}
+.hero .grid2{display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center;padding-top:14px;padding-bottom:84px}
+.tiles{display:flex;gap:5px;margin-bottom:8px;margin-left:-3px}
+.tiles button{width:clamp(38px,5.4vw,62px);aspect-ratio:1;border:0;padding:0;border-radius:23%;color:#fff;font-weight:900;font-size:clamp(23px,3.4vw,39px);line-height:1;box-shadow:0 6px 14px rgba(10,25,60,.35),inset 0 -4px 0 rgba(0,0,0,.16);cursor:pointer;transform:rotate(var(--r));animation:drop .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d)}
+@keyframes drop{from{transform:translateY(-22px) rotate(0)}}
+.tiles button.hop{animation:hop .55s ease}
+@keyframes hop{40%{transform:translateY(-26px) rotate(calc(var(--r) * -3))}70%{transform:translateY(4px) rotate(var(--r))}}
+.hero .say{font-size:clamp(21px,2.5vw,28px);line-height:1.35;font-weight:700;margin:26px 0 28px;max-width:21em;text-wrap:balance;text-shadow:0 2px 10px rgba(14,35,86,.35)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.note{margin:18px 0 0;font-weight:600;font-size:16px;color:#fff;text-shadow:0 1px 8px rgba(14,35,86,.6)}
+
+/* Oynanabilir bulmaca */
+.demo{background:var(--cream);color:var(--ink);border-radius:28px;box-shadow:0 26px 60px rgba(14,30,72,.4);overflow:hidden;scroll-margin:16px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy);padding:7px;gap:5px}
+.modes button{border:0;background:none;color:#fff;font-weight:800;font-size:15px;min-height:44px;border-radius:21px;cursor:pointer;padding:0 6px}
+.modes button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;padding:14px 16px 8px;min-height:74px;align-content:center;font-weight:800;font-size:16px;letter-spacing:.02em}
+.words span{white-space:nowrap}
+.words .ok{color:var(--c);text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
+.board{position:relative;margin:0 14px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;border-radius:16px}
+.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;position:relative}
+.cells div{aspect-ratio:1;display:grid;place-items:center;border-radius:26%;font-weight:900;font-size:clamp(20px,5.4vw,25px);line-height:1}
+.cells div:where(:nth-child(odd)){background:var(--deep)}
+.cells div.lit{color:#fff;background:none}
+.cells div.cur{outline:3px solid var(--gold)}
+.cells div.hint{animation:hint .7s ease 3}
+@keyframes hint{50%{background:var(--gold);transform:scale(1.18)}}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.board line{stroke-linecap:round}
+.cells div span{position:relative;z-index:2}
+.foot{display:flex;align-items:center;gap:12px;padding:12px 14px 14px}
+.grow{position:relative;width:58px;height:58px;flex:none}
+.grow svg{position:absolute;inset:0;width:100%;height:100%}
+.shade{filter:brightness(0);opacity:.17}
+.grow .fill{clip-path:inset(calc(100% - var(--p,0) * 1%) 0 0 0);transition:clip-path .8s ease}
+.foot p{margin:0;flex:1;font-size:14.5px;line-height:1.35;color:var(--soft)}
+.foot p b{display:block;color:var(--ink);font-size:16px}
+.done{position:absolute;inset:-6px;z-index:5;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:rgba(255,250,239,.96);border-radius:18px;padding:14px;animation:pop .4s cubic-bezier(.2,1.4,.4,1);cursor:default}
+[hidden]{display:none!important}
+.done svg{width:120px;height:120px}
+.done strong{font-size:25px;font-weight:900;line-height:1.15}
+.done span{color:var(--soft);font-size:15.5px;max-width:30ch;line-height:1.4;margin-bottom:6px}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+
+section{padding-block:84px}
+/* Hazineler */
+.shelf{display:grid;grid-template-columns:330px 1fr;gap:44px;margin-top:38px;align-items:start}
+.card{position:sticky;top:20px;background:#fff;border:2px solid var(--line);border-radius:28px;padding:24px;text-align:center}
+.card svg{width:170px;height:170px;margin:0 auto}
+.card h3{font-size:25px;margin:10px 0 6px}
+.card p{margin:0;color:var(--soft);min-height:6.4em}
+.count{margin-top:14px;font-weight:900;color:var(--tomatoD)}
+.sets{display:grid;gap:22px}
+.sets h3{font-size:18px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.row button{border:0;background:var(--deep);border-radius:20px;padding:10%;cursor:pointer;aspect-ratio:1;transition:transform .2s,background .2s}
+.row button svg{width:100%;height:100%;transition:filter .5s,opacity .5s}
+.row button:hover{transform:translateY(-4px) rotate(-2deg)}
+.row button.got{background:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.row button.got svg{animation:hop2 .5s ease}
+@keyframes hop2{40%{transform:scale(1.22) rotate(-6deg)}}
+
+/* Yolculuk */
+.trip{background:linear-gradient(#15357E,#1B6C9E);color:#fff}
+.trip .sub{color:#D6E4F6}
+.reel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px max(22px,calc(50vw - 400px)) 22px}
+.reel::-webkit-scrollbar{display:none}
+.reel img{width:min(800px,86vw);height:auto;flex:none;scroll-snap-align:center;border-radius:6.6%/15.200%;transition:opacity .3s,transform .3s;opacity:.45;transform:scale(.94)}
+.reel img.on{opacity:1;transform:none}
+.stops{display:flex;align-items:center;justify-content:center;gap:14px}
+.stops .step{width:50px;height:50px;border:0;border-radius:50%;background:#fff;color:var(--navy);font-size:24px;font-weight:900;cursor:pointer;flex:none;line-height:1}
+.weave{display:flex;flex:0 1 700px;background:var(--cream);border-radius:6px;overflow:hidden;box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold)}
+.weave button{flex:1;min-width:0;height:44px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.weave i{width:min(22px,70%);aspect-ratio:1;background:#E3D8BF;transform:rotate(45deg) scale(.72);transition:background .3s,transform .3s}
+.weave button.past{background:var(--tomato)}
+.weave button.past i{background:var(--gold)}
+.weave button[aria-current=true]{background:var(--navy)}
+.weave button[aria-current=true] i{background:#fff;transform:rotate(45deg) scale(.9)}
+.where{text-align:center;font-weight:800;margin:16px 0 0}.where span{display:none}
+
+/* Ekranlar */
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:40px 0 28px}
+.phones figure{margin:0}
+.phones img{border-radius:30px;border:7px solid var(--ink);background:var(--ink);width:100%;height:auto}
+.phones figcaption{margin-top:14px;font-size:15.5px;line-height:1.45;color:var(--soft)}
+.phones figcaption b{display:block;color:var(--ink);font-size:18px}
+.phones figure:nth-child(even){transform:translateY(28px)}
+
+/* Açık sözler */
+.fair{background:var(--deep)}
+.fair .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:start}
+.fair ul{list-style:none;margin:0;padding:0}
+.fair li{position:relative;padding:15px 0 15px 40px;border-bottom:2px solid var(--line)}
+.fair li:last-child{border:0}
+.fair li:before{content:"";position:absolute;left:6px;top:24px;width:13px;height:13px;background:var(--tomato);transform:rotate(45deg);box-shadow:0 0 0 4px var(--deep),0 0 0 6px var(--gold)}
+.fair li b{font-weight:900}
+
+.end{background:var(--tomatoD);color:#fff;text-align:center}
+.end .bag{width:150px;height:150px;margin:0 auto 14px}
+.end p{font-size:19px;margin:12px auto 28px;max-width:34em}
+.end .cta{justify-content:center}
+.end .btn{background:var(--gold);color:var(--ink);box-shadow:inset 0 -5px 0 #B9780F}
+footer{background:#121F3D;color:#C9D3E8;padding:30px 0 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
+footer a{color:#fff;padding:8px 0}
+.tm{flex-basis:100%;font-size:13px;color:#A9B6D2}
+.bar{display:none}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+@media(max-width:980px){
+ .hero .grid2{grid-template-columns:1fr;gap:34px;padding-bottom:64px}
+ .demo{max-width:460px;width:100%;margin:0 auto}
+ .shelf{grid-template-columns:1fr;gap:22px}
+ .card{top:8px;z-index:3;display:grid;grid-template-columns:92px 1fr;gap:0 16px;text-align:left;padding:14px;align-items:center;box-shadow:0 10px 26px rgba(28,42,68,.14)}
+ .card svg{width:92px;height:92px;grid-row:1/4;margin:0}
+ .card h3{font-size:19px;margin:0}.card p{font-size:14.5px;line-height:1.4;min-height:4.2em}.count{margin-top:2px;font-size:14px}
+ .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-22px;margin-left:-22px;padding:0 22px 10px;gap:18px}
+ .phones figure{flex:0 0 min(250px,68vw);scroll-snap-align:center}
+ .phones figure:nth-child(even){transform:none}
+ .fair .cols{grid-template-columns:1fr;gap:22px}
+ section{padding-block:62px}
+}
+@media(max-width:560px){
+ .cta .btn,.cta .soon{width:100%;justify-content:center}
+ .stops{gap:10px;padding:0 12px}.stops .step{width:44px;height:44px}
+ .hero .say{margin:18px 0 22px}
+ .where{padding:0 22px;min-height:7em}.where span{display:block;font-weight:400;margin-top:4px}
+ .balloon.b1{left:74%;top:9%;width:54px}.balloon.b3{display:none}
+ .live .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--cream);box-shadow:0 -8px 26px rgba(28,42,68,.18);transform:translateY(110%);transition:transform .3s}
+ .live .bar.show{transform:none}
+ .bar img{width:44px;height:44px;border-radius:12px}.bar b{flex:1;line-height:1.2}
+ .live footer{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hz-cay" viewBox="0 0 108 108"><path fill="#E24A33" d="M18,92a36,8 0 1,0 72,0a36,8 0 1,0 -72,0z"/><path fill="#C9DEEA" d="M18,90a36,8 0 1,0 72,0a36,8 0 1,0 -72,0z"/><path fill="#F2B134" d="M32,89a22,4.5 0 1,0 44,0a22,4.5 0 1,0 -44,0z"/><path fill="#D9EEF2" d="M34,16H74C74,34 66,40 66,52C66,64 73,70 71,82Q70,88 62,88H46Q38,88 37,82C35,70 42,64 42,52C42,40 34,34 34,16z"/><path fill="#B8371F" d="M36.5,28H71.500C70,38 63,42 63,52C63,64 70,70 68,80Q67,85 61,85H47Q41,85 40,80C38,70 45,64 45,52C45,42 38,38 36.500,28z"/><path fill="none" stroke="#FFFAEF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M43,34Q46,42 49,46"/><path fill="none" stroke="#F2B134" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M34,18H74"/></symbol><symbol id="hz-simit" viewBox="0 0 108 108"><path fill="#8E4A1C" d="M12,54a42,42 0 1,0 84,0a42,42 0 1,0 -84,0z"/><path fill="#C97A2F" d="M13,52a41,41 0 1,0 82,0a41,41 0 1,0 -82,0z"/><path fill="none" stroke="#E29A4B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M26,40Q36,22 54,21M82,64Q72,82 54,83"/><path fill="#7A3D16" d="M38,53a16,16 0 1,0 32,0a16,16 0 1,0 -32,0z"/><path fill="#FFFAEF" d="M40,54a14,14 0 1,0 28,0a14,14 0 1,0 -28,0z"/><path fill="none" stroke="#FFE9BF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M30,34l2,2M44,25l3,-1M62,24l3,1M77,33l2,2M85,47l1,3M83,64l-1,3M72,78l-3,2M56,85h-3M40,81l-3,-2M27,68l-1,-3M22,51l0,-3M36,44l2,-2M68,38l2,2M71,58l-1,3M58,73l-3,1M39,66l-2,-2M52,31l3,0"/></symbol><symbol id="hz-cezve" viewBox="0 0 108 108"><path fill="none" stroke="#5E3617" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M66,44L100,26"/><path fill="none" stroke="#F2B134" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M68,43L76,39"/><path fill="#C8703A" d="M26,36H70L64,54Q80,66 74,84Q72,92 62,92H34Q24,92 22,84Q16,66 32,54z"/><path fill="#96491F" d="M22,84Q24,92 34,92H62Q72,92 74,84Q48,90 22,84z"/><path fill="#96491F" d="M25,36a23,6 0 1,0 46,0a23,6 0 1,0 -46,0z"/><path fill="#D9A066" d="M29,36a19,4 0 1,0 38,0a19,4 0 1,0 -38,0z"/><path fill="none" stroke="#F2B134" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M31,55Q48,61 65,55"/><path fill="#F2B134" d="M48,64L57,72L48,80L39,72z"/><path fill="#E24A33" d="M48,68L52.5,72L48,76L43.5,72z"/><path fill="none" stroke="#FFFAEF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M40,24q-4,-6 0,-12M54,24q-4,-6 0,-12"/></symbol><symbol id="hz-lokum" viewBox="0 0 108 108"><path fill="#143681" d="M10,82a44,12 0 1,0 88,0a44,12 0 1,0 -88,0z"/><path fill="#C9DEEA" d="M10,79a44,12 0 1,0 88,0a44,12 0 1,0 -88,0z"/><path fill="#E4EFF6" d="M20,78a34,7 0 1,0 68,0a34,7 0 1,0 -68,0z"/><path fill="#E77B9B" d="M27,48h20a5,5 0 0 1 5,5v18a5,5 0 0 1 -5,5h-20a5,5 0 0 1 -5,-5v-18a5,5 0 0 1 5,-5z"/><path fill="#F2B134" d="M61,48h20a5,5 0 0 1 5,5v18a5,5 0 0 1 -5,5h-20a5,5 0 0 1 -5,-5v-18a5,5 0 0 1 5,-5z"/><path fill="#8CC27A" d="M43,22h22a5,5 0 0 1 5,5v18a5,5 0 0 1 -5,5h-22a5,5 0 0 1 -5,-5v-18a5,5 0 0 1 5,-5z"/><path fill="#FFFFFF" d="M22,54Q22,48 27,48H47Q52,48 52,54Q46,60 40,55Q32,62 22,54zM56,54Q56,48 61,48H81Q86,48 86,54Q78,61 70,55Q62,60 56,54zM38,28Q38,22 43,22H65Q70,22 70,28Q62,35 54,29Q46,34 38,28z"/><path fill="#FFFAEF" d="M33.5,67a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0z"/><path fill="#FFFAEF" d="M69.5,67a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0z"/><path fill="#FFFAEF" d="M51.5,42a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0z"/></symbol><symbol id="hz-semaver" viewBox="0 0 108 108"><path fill="#C9821B" d="M33,90h42a3,3 0 0 1 3,3v2a3,3 0 0 1 -3,3h-42a3,3 0 0 1 -3,-3v-2a3,3 0 0 1 3,-3z"/><path fill="#C9821B" d="M44,82h20l6,10H38z"/><path fill="#F2B134" d="M32,38H76Q82,62 66,84H42Q26,62 32,38z"/><path fill="#C9821B" d="M32,33h44a4,4 0 0 1 4,4v0a4,4 0 0 1 -4,4h-44a4,4 0 0 1 -4,-4v-0a4,4 0 0 1 4,-4z"/><path fill="none" stroke="#C9821B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M30,46Q16,46 20,60L28,60M78,46Q92,46 88,60L80,60"/><path fill="none" stroke="#5E3617" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M54,72v10M47,73h14"/><path fill="#C9821B" d="M48,24h12a1,1 0 0 1 1,1v8a1,1 0 0 1 -1,1h-12a1,1 0 0 1 -1,-1v-8a1,1 0 0 1 1,-1z"/><path fill="#FFFAEF" d="M42,12H66Q70,24 62,27H46Q38,24 42,12z"/><path fill="none" stroke="#1F4FB5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M43,18H66"/><path fill="#E24A33" d="M51,10a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z"/><path fill="#E24A33" d="M54,47L65,56L54,65L43,56z"/><path fill="#FFFAEF" d="M54,52L59,56L54,60L49,56z"/></symbol><symbol id="hz-nazar" viewBox="0 0 108 108"><path fill="none" stroke="#F2B134" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M54,8V24"/><path fill="#143681" d="M16,60a38,38 0 1,0 76,0a38,38 0 1,0 -76,0z"/><path fill="#1F4FB5" d="M16,58a38,38 0 1,0 76,0a38,38 0 1,0 -76,0z"/><path fill="#FFFAEF" d="M29,58a25,25 0 1,0 50,0a25,25 0 1,0 -50,0z"/><path fill="#4FB3DD" d="M37,58a17,17 0 1,0 34,0a17,17 0 1,0 -34,0z"/><path fill="#1C2A44" d="M45,58a9,9 0 1,0 18,0a9,9 0 1,0 -18,0z"/><path fill="#7FA2E8" d="M38,38a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z"/></symbol><symbol id="hz-kilim" viewBox="0 0 108 108"><path fill="none" stroke="#F2B134" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M26,10v8M36,10v8M46,10v8M56,10v8M66,10v8M76,10v8M82,10v8M26,90v8M36,90v8M46,90v8M56,90v8M66,90v8M76,90v8M82,90v8"/><path fill="#E24A33" d="M22,16h64a2,2 0 0 1 2,2v72a2,2 0 0 1 -2,2h-64a2,2 0 0 1 -2,-2v-72a2,2 0 0 1 2,-2z"/><path fill="#143681" d="M26.5,22h55a0.5,0.5 0 0 1 0.5,0.5v63a0.5,0.5 0 0 1 -0.5,0.5h-55a0.5,0.5 0 0 1 -0.5,-0.5v-63a0.5,0.5 0 0 1 0.5,-0.5z"/><path fill="#FFFAEF" d="M54,26L80,54L54,82L28,54z"/><path fill="#E24A33" d="M54,33L74,54L54,75L34,54z"/><path fill="#F2B134" d="M54,40L67,54L54,68L41,54z"/><path fill="#1F4FB5" d="M54,47L60,54L54,61L48,54z"/><path fill="#1496AA" d="M26,22h16L26,40zM82,22v18L66,22zM82,86H66L82,68zM26,86V68L42,86z"/></symbol><symbol id="hz-cini" viewBox="0 0 108 108"><path fill="#143681" d="M20,14h68a6,6 0 0 1 6,6v68a6,6 0 0 1 -6,6h-68a6,6 0 0 1 -6,-6v-68a6,6 0 0 1 6,-6z"/><path fill="#FFFAEF" d="M22,18h64a4,4 0 0 1 4,4v64a4,4 0 0 1 -4,4h-64a4,4 0 0 1 -4,-4v-64a4,4 0 0 1 4,-4z"/><path fill="#1F4FB5" d="M18,18h20a20,20 0 0 1 -20,20zM90,18v20a20,20 0 0 1 -20,-20zM90,90h-20a20,20 0 0 1 20,-20zM18,90v-20a20,20 0 0 1 20,20z"/><path fill="#1496AA" d="M54,24Q64,40 54,54Q44,40 54,24zM54,84Q64,68 54,54Q44,68 54,84zM24,54Q40,44 54,54Q40,64 24,54zM84,54Q68,44 54,54Q68,64 84,54z"/><path fill="#E24A33" d="M54,54L70,38L66,54zM54,54L38,38L42,54zM54,54L70,70L54,66zM54,54L38,70L54,66z"/><path fill="#E24A33" d="M45,54a9,9 0 1,0 18,0a9,9 0 1,0 -18,0z"/><path fill="#F2B134" d="M50,54a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z"/></symbol><symbol id="hz-ebru" viewBox="0 0 108 108"><path fill="#8A5528" d="M18,12h72a4,4 0 0 1 4,4v76a4,4 0 0 1 -4,4h-72a4,4 0 0 1 -4,-4v-76a4,4 0 0 1 4,-4z"/><path fill="#CDE8EA" d="M20,16h68a2,2 0 0 1 2,2v72a2,2 0 0 1 -2,2h-68a2,2 0 0 1 -2,-2v-72a2,2 0 0 1 2,-2z"/><path fill="none" stroke="#1F4FB5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M18,30Q34,18 50,32T90,28"/><path fill="none" stroke="#1496AA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M18,42Q34,30 50,44T90,40"/><path fill="none" stroke="#3E9B57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M54,88V66"/><path fill="#E24A33" d="M54,46C64,54 66,64 54,72C42,64 44,54 54,46z"/><path fill="#A92C1A" d="M40,50C50,52 54,62 54,72C42,72 38,62 40,50zM68,50C58,52 54,62 54,72C66,72 70,62 68,50z"/><path fill="#3E9B57" d="M54,86Q40,86 36,74Q50,74 54,86zM54,86Q68,86 72,74Q58,74 54,86z"/><path fill="#F2B134" d="M22,58a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z"/><path fill="#F2B134" d="M78,58a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z"/><path fill="#E24A33" d="M23,78a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z"/><path fill="#E24A33" d="M79,78a3,3 0 1,0 6,0a3,3 0 1,0 -6,0z"/></symbol><symbol id="hz-testi" viewBox="0 0 108 108"><path fill="none" stroke="#96491F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M68,28Q92,30 84,52Q80,60 72,62"/><path fill="#C8703A" d="M40,14H68L64,34Q88,50 80,74Q74,96 54,96Q34,96 28,74Q20,50 44,34z"/><path fill="#96491F" d="M40,10h28a4,4 0 0 1 4,4v0a4,4 0 0 1 -4,4h-28a4,4 0 0 1 -4,-4v-0a4,4 0 0 1 4,-4z"/><path fill="none" stroke="#FFFAEF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M29,56Q54,66 79,56"/><path fill="none" stroke="#1F4FB5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M28,66l8,8l9,-8l9,8l9,-8l9,8l8,-8"/><path fill="none" stroke="#FFFAEF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M31,80Q54,90 77,80"/></symbol><symbol id="hz-topac" viewBox="0 0 108 108"><path fill="none" stroke="#5E3617" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M54,8V26"/><path fill="#E24A33" d="M18,40Q18,24 54,24Q90,24 90,40Q88,64 54,94Q20,64 18,40z"/><path fill="#F2B134" d="M19,46Q54,60 89,46Q87,54 81,62Q54,74 27,62Q21,54 19,46z"/><path fill="#1F4FB5" d="M32,69Q54,78 76,69L66,82Q54,87 42,82z"/><path fill="#1C2A44" d="M48,88h12l-6,14z"/><path fill="#F07A62" d="M24,35a30,7 0 1,0 60,0a30,7 0 1,0 -60,0z"/><path fill="none" stroke="#FFFAEF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M30,34Q40,29 52,29"/></symbol><symbol id="hz-ucurtma" viewBox="0 0 108 108"><path fill="none" stroke="#1C2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M54,70Q40,78 50,86T46,102"/><path fill="#E24A33" d="M54,8L54,42L26,42z"/><path fill="#F2B134" d="M54,8L82,42L54,42z"/><path fill="#1F4FB5" d="M26,42H54V76z"/><path fill="#1496AA" d="M54,42H82L54,76z"/><path fill="none" stroke="#FFFAEF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M54,8V76M26,42H82"/><path fill="#E24A33" d="M46,84l-10,-5v10zM46,84l10,-5v10z"/><path fill="#F2B134" d="M48,97l-9,-4v9zM48,97l9,-5v9z"/></symbol><symbol id="hz-saz" viewBox="0 0 108 108"><path fill="none" stroke="#5E3617" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M50,58L88,16"/><path fill="none" stroke="#F2B134" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M80,16l8,8M76,21l8,8M86,10l7,7"/><path fill="#8A5528" d="M58,48C72,60 62,96 36,96C10,96 12,70 26,58C36,50 48,40 58,48z"/><path fill="#C9821B" d="M54,53C64,64 56,89 36,89C18,89 19,72 30,62C38,55 47,47 54,53z"/><path fill="#5E3617" d="M34,72a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z"/><path fill="none" stroke="#FFFAEF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M30,84L86,18M33,86L88,20"/><path fill="none" stroke="#5E3617" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M25,79L36,90"/></symbol><symbol id="hz-davul" viewBox="0 0 108 108"><path fill="none" stroke="#5E3617" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M14,20L40,40M94,18L70,38"/><path fill="#F2B134" d="M7,18a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z"/><path fill="#F2B134" d="M91,16a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z"/><path fill="#E24A33" d="M18,46V80Q54,102 90,80V46z"/><path fill="none" stroke="#FFFAEF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20,52L32,86L44,56L56,90L68,56L78,85L88,52"/><path fill="#F2B134" d="M18,76V84Q54,106 90,84V76Q54,98 18,76z"/><path fill="#F2B134" d="M17,46a37,15 0 1,0 74,0a37,15 0 1,0 -74,0z"/><path fill="#FFFAEF" d="M22,44a32,11 0 1,0 64,0a32,11 0 1,0 -64,0z"/></symbol><symbol id="hz-sandik" viewBox="0 0 108 108"><path fill="#5E3617" d="M20,86h10a2,2 0 0 1 2,2v6a2,2 0 0 1 -2,2h-10a2,2 0 0 1 -2,-2v-6a2,2 0 0 1 2,-2z"/><path fill="#5E3617" d="M78,86h10a2,2 0 0 1 2,2v6a2,2 0 0 1 -2,2h-10a2,2 0 0 1 -2,-2v-6a2,2 0 0 1 2,-2z"/><path fill="#8A5528" d="M16,48h76a4,4 0 0 1 4,4v32a4,4 0 0 1 -4,4h-76a4,4 0 0 1 -4,-4v-32a4,4 0 0 1 4,-4z"/><path fill="#C8703A" d="M12,48V38Q12,20 30,20H78Q96,20 96,38V48z"/><path fill="none" stroke="#F2B134" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M12,48H96M28,21V87M80,21V87"/><path fill="#F2B134" d="M54,59L68,70L54,81L40,70z"/><path fill="#E24A33" d="M54,64.5L61,70L54,75.5L47,70z"/><path fill="#F2B134" d="M50,42h8a3,3 0 0 1 3,3v10a3,3 0 0 1 -3,3h-8a3,3 0 0 1 -3,-3v-10a3,3 0 0 1 3,-3z"/><path fill="#5E3617" d="M51.2,48a2.8,2.8 0 1,0 5.6,0a2.8,2.8 0 1,0 -5.6,0z"/><path fill="none" stroke="#5E3617" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M54,49v5"/></symbol><symbol id="hz-lale" viewBox="0 0 108 108"><path fill="none" stroke="#3E9B57" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M54,56V98"/><path fill="#3E9B57" d="M54,92C30,88 24,66 26,52C42,58 52,72 54,92z"/><path fill="#276A3A" d="M54,94C76,92 86,76 84,60C68,64 56,76 54,94z"/><path fill="#A92C1A" d="M32,14C40,20 48,28 54,34C60,28 68,20 76,14C82,38 76,62 54,62C32,62 26,38 32,14z"/><path fill="#E24A33" d="M54,8C68,24 70,46 54,62C38,46 40,24 54,8z"/><path fill="none" stroke="#F2B134" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M54,24V46"/></symbol><symbol id="hz-nar" viewBox="0 0 108 108"><path fill="#A92C1A" d="M44,10L50,18L54,8L58,18L64,10L62,28H46z"/><path fill="#A92C1A" d="M17,60a37,37 0 1,0 74,0a37,37 0 1,0 -74,0z"/><path fill="#E24A33" d="M17,58a35,35 0 1,0 70,0a35,35 0 1,0 -70,0z"/><path fill="#FBE3C0" d="M54,36C74,38 80,58 72,74C62,86 42,84 36,70C32,54 40,38 54,36z"/><path fill="#A92C1A" d="M44.5,48a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z"/><path fill="#E24A33" d="M56.5,50a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z"/><path fill="#E24A33" d="M38.5,59a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z"/><path fill="#A92C1A" d="M50.5,60a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z"/><path fill="#A92C1A" d="M62.5,62a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z"/><path fill="#A92C1A" d="M42.5,71a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z"/><path fill="#E24A33" d="M54.5,72a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z"/><path fill="none" stroke="#F28A78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M24,50Q26,40 33,33"/></symbol><symbol id="hz-zeytin" viewBox="0 0 108 108"><path fill="none" stroke="#8A5528" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M22,96Q44,64 86,14"/><path fill="#3E9B57" d="M30,82Q8,76 10,56Q30,60 30,82zM46,60Q24,50 28,30Q48,38 46,60zM64,40Q48,26 56,8Q72,20 64,40z"/><path fill="#276A3A" d="M36,76Q50,90 70,82Q58,64 36,76zM54,52Q68,68 88,58Q76,40 54,52zM74,28Q86,40 102,30Q92,14 74,28z"/><path fill="#1C2A44" d="M34,91a8,10 0 1,0 16,0a8,10 0 1,0 -16,0z"/><path fill="#4B3A66" d="M66,74a8,10 0 1,0 16,0a8,10 0 1,0 -16,0z"/><path fill="#7E8F2E" d="M19,46a7,9 0 1,0 14,0a7,9 0 1,0 -14,0z"/><path fill="#FFFAEF" d="M36.8,87a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0z"/><path fill="#FFFAEF" d="M68.8,70a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0z"/></symbol><symbol id="hz-lamba" viewBox="0 0 108 108"><path fill="#DDEFF3" d="M42,12H66V26Q80,36 70,56H38Q28,36 42,26z"/><path fill="#F2B134" d="M54,26Q66,42 54,54Q42,42 54,26z"/><path fill="#E24A33" d="M54,38Q59,46 54,53Q49,46 54,38z"/><path fill="#C9821B" d="M41,55h26a3,3 0 0 1 3,3v2a3,3 0 0 1 -3,3h-26a3,3 0 0 1 -3,-3v-2a3,3 0 0 1 3,-3z"/><path fill="#1496AA" d="M32,63H76Q82,80 62,84H46Q26,80 32,63z"/><path fill="#C9821B" d="M36,84h36a4,4 0 0 1 4,4v2a4,4 0 0 1 -4,4h-36a4,4 0 0 1 -4,-4v-2a4,4 0 0 1 4,-4z"/><path fill="none" stroke="#C9821B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M76,70q12,0 10,-10"/><path fill="none" stroke="#FFFAEF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M40,70H60"/></symbol><symbol id="hz-saat" viewBox="0 0 108 108"><path fill="none" stroke="#C9821B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M54,24Q70,4 88,14Q104,26 90,40"/><path fill="#C9821B" d="M52,18h4a3,3 0 0 1 3,3v6a3,3 0 0 1 -3,3h-4a3,3 0 0 1 -3,-3v-6a3,3 0 0 1 3,-3z"/><path fill="#C9821B" d="M18,62a36,36 0 1,0 72,0a36,36 0 1,0 -72,0z"/><path fill="#F2B134" d="M19,60a35,35 0 1,0 70,0a35,35 0 1,0 -70,0z"/><path fill="#FFFAEF" d="M27,60a27,27 0 1,0 54,0a27,27 0 1,0 -54,0z"/><path fill="none" stroke="#1C2A44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M54,37v5M54,78v5M31,60h5M72,60h5"/><path fill="none" stroke="#1C2A44" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M54,60V45M54,60L66,66"/><path fill="#E24A33" d="M50.5,60a3.5,3.5 0 1,0 7,0a3.5,3.5 0 1,0 -7,0z"/></symbol><symbol id="heybe" viewBox="20 18 68 68"><path d="M33,53C31,14 77,14 75,53" fill="none" stroke="#A92C1A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M33,53C31,14 77,14 75,53" fill="none" stroke="#F2B134" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.4,32.4h10a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-10a4,4 0 0 1 -4,-4v-10a4,4 0 0 1 4,-4z" fill="#A92C1A" transform="rotate(-17 36 42)"/><path d="M30.4,30.8h10a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-10a4,4 0 0 1 -4,-4v-10a4,4 0 0 1 4,-4z" fill="#E24A33" transform="rotate(-17 36 42)"/><path d="M30.6,34.2h8.6v2.9h-5.2v1.9h4.5v2.7h-4.5v2h5.2v2.9h-8.6z" fill="#FFFAEF" transform="rotate(-17 36 42)"/><path d="M67.6,32.4h10a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-10a4,4 0 0 1 -4,-4v-10a4,4 0 0 1 4,-4z" fill="#B9780F" transform="rotate(17 72 42)"/><path d="M67.6,30.8h10a4,4 0 0 1 4,4v10a4,4 0 0 1 -4,4h-10a4,4 0 0 1 -4,-4v-10a4,4 0 0 1 4,-4z" fill="#F2B134" transform="rotate(17 72 42)"/><path d="M69.2,34.2h3.5v9.4h5.1v3h-8.6z" fill="#FFFAEF" transform="rotate(17 72 42)"/><path d="M48.1,28h11.8a4.6,4.6 0 0 1 4.6,4.6v11.8a4.6,4.6 0 0 1 -4.6,4.6h-11.8a4.6,4.6 0 0 1 -4.6,-4.6v-11.8a4.6,4.6 0 0 1 4.6,-4.6z" fill="#D8C7A3"/><path d="M48.1,26h11.8a4.6,4.6 0 0 1 4.6,4.6v11.8a4.6,4.6 0 0 1 -4.6,4.6h-11.8a4.6,4.6 0 0 1 -4.6,-4.6v-11.8a4.6,4.6 0 0 1 4.6,-4.6z" fill="#FFFAEF"/><path d="M48.4,30h4v5.2l4.3,-5.2h4.8l-5.2,6.2l5.5,7.4h-4.9l-3.4,-4.8l-1.1,1.3v3.5h-4z" fill="#17408F"/><path d="M34.2,78v6.4" fill="none" stroke="#F2B134" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.86,78v6.4" fill="none" stroke="#FFFAEF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45.52,78v6.4" fill="none" stroke="#E24A33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51.18,78v6.4" fill="none" stroke="#FFFAEF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M56.84,78v6.4" fill="none" stroke="#FFFAEF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M62.5,78v6.4" fill="none" stroke="#E24A33" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M68.16,78v6.4" fill="none" stroke="#FFFAEF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M73.82,78v6.4" fill="none" stroke="#F2B134" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29,49h50v25a6.5,6.5 0 0 1 -6.5,6.5h-37a6.5,6.5 0 0 1 -6.5,-6.5z" fill="#A92C1A"/><path d="M29,49h50v22.6a6.5,6.5 0 0 1 -6.5,6.5h-37a6.5,6.5 0 0 1 -6.5,-6.5z" fill="#E24A33"/><path d="M31,75.6l2.3,-3.6l2.3,3.6zM35.6,75.6l2.3,-3.6l2.3,3.6zM40.2,75.6l2.3,-3.6l2.3,3.6zM44.8,75.6l2.3,-3.6l2.3,3.6zM49.4,75.6l2.3,-3.6l2.3,3.6zM54,75.6l2.3,-3.6l2.3,3.6zM58.6,75.6l2.3,-3.6l2.3,3.6zM63.2,75.6l2.3,-3.6l2.3,3.6zM67.8,75.6l2.3,-3.6l2.3,3.6zM72.4,75.6l2.3,-3.6l2.3,3.6z" fill="#F2B134"/><path d="M54,54.6L66.6,63.2L54,71.8L41.4,63.2z" fill="#FFFAEF"/><path d="M54,56.7L63.6,63.2L54,69.7L44.4,63.2z" fill="#17408F"/><path d="M54,59L60.2,63.2L54,67.4L47.8,63.2z" fill="#F2B134"/><path d="M54,61.3L56.8,63.2L54,65.1L51.2,63.2z" fill="#E24A33"/><path d="M35.6,57.2L40.5,63.2L35.6,69.2L30.7,63.2z" fill="#F2B134"/><path d="M35.6,59.9L38.3,63.2L35.6,66.5L32.9,63.2z" fill="#1496AA"/><path d="M72.4,57.2L77.3,63.2L72.4,69.2L67.5,63.2z" fill="#F2B134"/><path d="M72.4,59.9L75.1,63.2L72.4,66.5L69.7,63.2z" fill="#1496AA"/><path d="M28.5,46.5h51a2,2 0 0 1 2,2v3.6a2,2 0 0 1 -2,2h-51a2,2 0 0 1 -2,-2v-3.6a2,2 0 0 1 2,-2z" fill="#FFFAEF"/><path d="M29.6,52L32.65,48.6L35.7,52L38.75,48.6L41.8,52L44.85,48.6L47.9,52L50.95,48.6L54,52L57.05,48.6L60.1,52L63.15,48.6L66.2,52L69.25,48.6L72.3,52L75.35,48.6L78.4,52" fill="none" stroke="#17408F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="balon" viewBox="0 0 80 110"><path fill="#E24A33" d="M40 2C62 2 78 18 78 38C78 60 54 74 50 86H30C26 74 2 60 2 38C2 18 18 2 40 2z"/><path fill="#F2B134" d="M40 2C52 10 56 22 56 38C56 60 46 74 45 86H35C34 74 24 60 24 38C24 22 28 10 40 2z"/><path fill="#6B4326" d="M31 92h18v14H31z"/></symbol></svg>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <svg class="land" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#8E86B5" d="M0 190Q200 90 430 170T880 150T1440 130V420H0z"/>
+    <path fill="#C99A78" d="M60 420L120 150L180 420zM1130 420L1205 120L1280 420zM560 420L620 190L690 420z"/>
+    <path fill="#8B6A54" d="M92 200L120 118L148 200zM1166 182L1205 84L1244 182zM592 240L620 160L650 240z"/>
+    <path fill="#E2B48E" d="M190 420L270 100L350 420zM400 420L460 210L520 420zM960 420L1040 170L1120 420zM1270 420L1350 200L1430 420z"/>
+    <path fill="#94705A" d="M232 176L270 64L308 176zM432 262L460 178L488 262zM1004 236L1040 138L1076 236zM1314 262L1350 168L1386 262z"/>
+    <path fill="#D9A47D" d="M0 420V350Q240 290 520 345T1010 335T1440 330V420z"/>
+  </svg>
+  <svg class="balloon b1" viewBox="0 0 80 110" aria-hidden="true"><use href="#balon"/></svg>
+  <svg class="balloon b2" viewBox="0 0 80 110" aria-hidden="true"><use href="#balon"/></svg>
+  <svg class="balloon b3" viewBox="0 0 80 110" aria-hidden="true"><use href="#balon"/></svg>
+
+  <div class="wrap top">
+    <svg class="bag" viewBox="0 0 68 68" aria-hidden="true"><use href="#heybe"/></svg><b>Kelime Heybesi</b>
+    <a class="home" href="../">Azas Lab.</a>
+  </div>
+  <div class="wrap grid2">
+    <div>
+      <h1><span class="vh">Kelime Heybesi</span><span id="logo"></span></h1>
+      <p class="say">Harflerin arasında saklanan kelimeleri bul, heybeni doldur, Türkiye'yi durak durak gez.</p>
+      <div class="cta" data-play></div>
+      <p class="note">Ücretsiz. İnternetsiz oynanır, üyelik istemez.</p>
+    </div>
+
+    <div class="demo" id="dene">
+      <div class="modes" id="modes" role="group" aria-label="Bulmaca türü"></div>
+      <div class="words" id="words"></div>
+      <div class="board" id="board" tabindex="0" role="application" aria-label="Harf tablosu. Ok tuşlarıyla gez, Enter ile kelimenin ilk ve son harfini seç.">
+        <svg id="lines" viewBox="0 0 700 700" aria-hidden="true"></svg>
+        <div class="cells" id="cells"></div>
+        <div class="done" id="done" hidden></div>
+      </div>
+      <div class="foot">
+        <div class="grow" id="grow"></div>
+        <p aria-live="polite" id="msg"></p>
+        <button class="btn small" id="hint" type="button">İpucu</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="kilim"></div>
+
+<main>
+<section class="wrap" id="hazineler">
+  <h2>Her kelime bir hazineyi işler</h2>
+  <p class="sub">Çayından nazar boncuğuna, bağlamasından lalesine 20 hazine. Oyunda kelime buldukça renklenir ve hikâyesini anlatırlar. Şimdilik dokunman yeter.</p>
+  <div class="shelf">
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="sets" id="sets"></div>
+  </div>
+</section>
+
+<section class="trip">
+  <div class="wrap">
+    <h2>İstanbul'dan Edirne'ye 20 durak</h2>
+    <p class="sub">Her durak on bölüm. Son bölümde bir atasözü ya da deyim çözer, pasaportuna pulu basarsın.</p>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Duraklar"><img src="img/durak-01.jpg" width="800" height="346" loading="lazy" alt="İstanbul. İstanbul, iki kıtaya yayılan bir şehirdir. Boğaz, Karadeniz ile Marmara'yı birbirine bağlar."><img src="img/durak-02.jpg" width="800" height="346" loading="lazy" alt="Safranbolu. Osmanlı dönemi evleriyle ünlü Safranbolu, 1994'ten beri UNESCO Dünya Mirası Listesi'nde."><img src="img/durak-03.jpg" width="800" height="346" loading="lazy" alt="Abant. Çam ormanlarıyla çevrili Abant Gölü, bir heyelanın vadiyi kapatmasıyla oluşmuştur."><img src="img/durak-04.jpg" width="800" height="346" loading="lazy" alt="Amasya. Amasya'nın yamaçlarında, Pontus krallarına ait kayaya oyulmuş mezarlar bulunur."><img src="img/durak-05.jpg" width="800" height="346" loading="lazy" alt="Sümela. Sümela Manastırı, Altındere Vadisi'nde sarp bir kayalığın yamacına kurulmuştur."><img src="img/durak-06.jpg" width="800" height="346" loading="lazy" alt="Rize. Türkiye'de üretilen çayın büyük bölümü Rize'nin yamaçlarında yetişir."><img src="img/durak-07.jpg" width="800" height="346" loading="lazy" alt="Ani. İpek Yolu üzerindeki Ani, 2016'da UNESCO Dünya Mirası Listesi'ne alındı."><img src="img/durak-08.jpg" width="800" height="346" loading="lazy" alt="Ağrı Dağı. 5.137 metrelik yüksekliğiyle Türkiye'nin en yüksek dağıdır."><img src="img/durak-09.jpg" width="800" height="346" loading="lazy" alt="Van Gölü. Türkiye'nin en büyük gölüdür. Suyu sodalıdır ve inci kefaline ev sahipliği yapar."><img src="img/durak-10.jpg" width="800" height="346" loading="lazy" alt="Nemrut. Zirvedeki dev heykelleri Kommagene Kralı I. Antiokhos yaptırmıştır."><img src="img/durak-11.jpg" width="800" height="346" loading="lazy" alt="Göbeklitepe. T biçimli dikilitaşlarıyla, bilinen en eski anıtsal yapı topluluklarından biridir."><img src="img/durak-12.jpg" width="800" height="346" loading="lazy" alt="Mardin. Taş evleri yamaca basamak basamak dizilir ve Mezopotamya Ovası'na bakar."><img src="img/durak-13.jpg" width="800" height="346" loading="lazy" alt="Kapadokya. Peribacalarını, volkanik tüfü aşındıran yağmur ve rüzgâr biçimlendirmiştir."><img src="img/durak-14.jpg" width="800" height="346" loading="lazy" alt="Konya. Mevlana Müzesi, turkuaz çinili Kubbe-i Hadra'sıyla tanınır."><img src="img/durak-15.jpg" width="800" height="346" loading="lazy" alt="Antalya. Düden Çayı'nın bir kolu, falezlerden doğrudan Akdeniz'e dökülür."><img src="img/durak-16.jpg" width="800" height="346" loading="lazy" alt="Ölüdeniz. Ölüdeniz'in ardındaki Babadağ, dünyanın ünlü yamaç paraşütü noktalarından biridir."><img src="img/durak-17.jpg" width="800" height="346" loading="lazy" alt="Pamukkale. Beyaz travertenleri, kireçli termal suların bıraktığı tortu oluşturur."><img src="img/durak-18.jpg" width="800" height="346" loading="lazy" alt="Efes. Efes'teki Celsus Kütüphanesi, antik dünyanın en bilinen kütüphanelerindendir."><img src="img/durak-19.jpg" width="800" height="346" loading="lazy" alt="Bozcaada. Rüzgârı, bağları ve kalesiyle ünlü Bozcaada, Türkiye'nin üçüncü büyük adasıdır."><img src="img/durak-20.jpg" width="800" height="346" loading="lazy" alt="Edirne. Mimar Sinan, Selimiye Camii'ni &quot;ustalık eserim&quot; diye anmıştır."></div>
+  <div class="stops">
+    <button class="step" id="prev" type="button" aria-label="Önceki durak">‹</button>
+    <div class="weave" id="weave"></div>
+    <button class="step" id="next" type="button" aria-label="Sonraki durak">›</button>
+  </div>
+  <p class="where" id="where"></p>
+</section>
+
+<section class="wrap">
+  <h2>Her gün biraz, sakin sakin</h2>
+  <p class="sub">Süre baskısı yok. Yıldızlar yalnızca yardım almadan çözmene bakar; istersen süreli modu sen açarsın.</p>
+  <div class="phones">
+    <figure><img src="img/ekran-1.jpg" width="540" height="1200" loading="lazy" alt="Kapadokya durağında ana ekran"><figcaption><b>Günün Bulmacası</b>Her gün yeni bir tema. Bayramlarda o güne özel kelimeler.</figcaption></figure>
+    <figure><img src="img/ekran-2.jpg" width="540" height="1200" loading="lazy" alt="Eş anlamlılar bölümü"><figcaption><b>Zıt ve eş anlamlılar</b>Listede HÜR yazar, tabloda ÖZGÜR'ü ararsın.</figcaption></figure>
+    <figure><img src="img/ekran-3.jpg" width="540" height="1200" loading="lazy" alt="Heybe Hazineleri koleksiyonu"><figcaption><b>Heybe Hazineleri</b>Dört takımı tamamla, altın çerçeveli tura geç.</figcaption></figure>
+    <figure><img src="img/ekran-4.jpg" width="540" height="1200" loading="lazy" alt="Bölüm sonu ekranı"><figcaption><b>Her bölümden bir şey kalır</b>Bir bilgi, bir söz ya da yeni bir hazine.</figcaption></figure>
+  </div>
+</section>
+
+<section class="fair">
+  <div class="wrap cols">
+    <div><h2>Baştan söyleyelim</h2><p class="sub">Oyun ücretsiz ve reklamlarla ayakta duruyor. Reklamın keyfini kaçırmaması için kuralları biz koyduk.</p></div>
+    <ul>
+      <li><b>İlk 5 bulmacada tam ekran reklam yok.</b> Önce oyunu tanı.</li>
+      <li><b>Bulmacanın ortasında tam ekran reklam çıkmaz.</b> Düşünürken bölünmezsin.</li>
+      <li><b>Ödüllü reklamı sen seçersin.</b> Altın istersen izlersin, istemezsen oynamaya devam edersin.</li>
+      <li><b>Harfler büyüyebilir.</b> Ayarlardan tabloyu küçültüp harfleri büyütebilirsin.</li>
+      <li><b>İlerlemen telefonunda kalır.</b> Bizde hesap açman gerekmez.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<div class="kilim"></div>
+<section class="end">
+  <div class="wrap">
+    <svg class="bag" viewBox="0 0 68 68" aria-hidden="true"><use href="#heybe"/></svg>
+    <h2>Heyben seni bekliyor</h2>
+    <p>435 kategori bölümü, bitmeyen bir yolculuk ve her sabah yeni bir bulmaca.</p>
+    <div class="cta" data-play></div>
+  </div>
+</section>
+<footer><div class="wrap">
+  <span>© Azas Lab.</span><a href="privacy.html">Gizlilik Politikası</a><a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a><a href="../">Diğer uygulamalarımız</a>
+  <span class="tm">Google Play ve Google Play logosu Google LLC'nin ticari markalarıdır.</span>
+</div></footer>
+<div class="bar" id="bar"><img src="icon.png" alt="" width="44" height="44"><b>Kelime Heybesi</b><span data-play-small></span></div>
+
+<script>
+(function(){
+// Oyun Google Play'de yayına girince false yerine true yaz: bütün düğmeler indirme bağlantısına döner.
+const YAYINDA = false;
+
+const PLAY='https://play.google.com/store/apps/details?id=com.lafcambazi.game';
+const T=[{"k":"cay","n":"İnce Belli Çay","f":"Türkiye, kişi başına en çok çay içilen ülkelerin başında gelir."},{"k":"simit","n":"Susamlı Simit","f":"Simit fırına girmeden önce pekmezli suya, sonra susama batırılır. Parlak rengi pekmezden gelir."},{"k":"cezve","n":"Bakır Cezve","f":"Türk kahvesi kültürü ve geleneği, 2013'te UNESCO'nun Somut Olmayan Kültürel Miras listesine girdi."},{"k":"lokum","n":"Lokum","f":"Lokumun adı, \"boğazı rahatlatan\" anlamındaki rahatü'l-hulkum sözünden kısalmıştır."},{"k":"semaver","n":"Semaver","f":"Semaver Rusçadan gelen bir sözdür; \"kendi kendine kaynayan\" demektir."},{"k":"nazar","n":"Nazar Boncuğu","f":"Cam nazar boncukları, İzmir'in Görece ve Nazarköy ocaklarında hâlâ elle yapılır."},{"k":"kilim","n":"Kilim","f":"Kilimde eli belinde, koçboynuzu, hayat ağacı gibi her motif bir dileği anlatır."},{"k":"cini","n":"İznik Çinisi","f":"İznik çinilerinin ünlü kabarık kırmızısı 16. yüzyılda ortaya çıktı."},{"k":"ebru","n":"Ebru","f":"Ebruda boyalar kıvamlı suyun üstünde yüzer, desen kâğıda bir kez geçer. Aynı ebru iki kez yapılamaz."},{"k":"testi","n":"Toprak Testi","f":"Testinin gözeneklerinden sızan su buharlaşır ve içindeki suyu serin tutar."},{"k":"topac","n":"Topaç","f":"Topaç, hızla döndüğü sürece dengesini korur; yavaşlayınca yalpalayıp devrilir."},{"k":"ucurtma","n":"Uçurtma","f":"Uçurtmanın iki bin yıldan uzun süre önce Çin'de ortaya çıktığı düşünülür."},{"k":"saz","n":"Bağlama","f":"Bağlamayla söylenen âşıklık geleneği, 2009'da UNESCO'nun Somut Olmayan Kültürel Miras listesine girdi."},{"k":"davul","n":"Davul","f":"Davulun bir yüzüne tokmakla, öbür yüzüne ince çubukla vurulur; kalın ve ince ses böyle ayrılır."},{"k":"sandik","n":"Çeyiz Sandığı","f":"Çeyiz sandıkları çoğu zaman ceviz ağacından yapılır, oyma ve kakmayla süslenirdi."},{"k":"lale","n":"Lale","f":"Lale soğanları Hollanda'ya 16. yüzyılda Osmanlı topraklarından ulaştı."},{"k":"nar","n":"Nar","f":"Nar, Anadolu'da bolluğun ve bereketin simgesi sayılır."},{"k":"zeytin","n":"Zeytin Dalı","f":"Zeytin ağacı yüzyıllarca yaşar; zeytin dalı barışın simgesidir."},{"k":"lamba","n":"Gaz Lambası","f":"Lambanın camı alevi rüzgârdan korur, hava akımını düzenleyip ışığı parlatır."},{"k":"saat","n":"Köstekli Saat","f":"Köstek, cep saatini yeleğe bağlayan zincirdir; saat adını ondan alır."}];
+const STOPS=["İstanbul","Safranbolu","Abant","Amasya","Sümela","Rize","Ani","Ağrı Dağı","Van Gölü","Nemrut","Göbeklitepe","Mardin","Kapadokya","Konya","Antalya","Ölüdeniz","Pamukkale","Efes","Bozcaada","Edirne"];
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const art=(k,c)=>'<svg viewBox="0 0 108 108" aria-hidden="true"'+(c?' class="'+c+'"':'')+'><use href="#hz-'+k+'"/></svg>';
+const gp='<svg class="gp" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.5v19c0 .8.9 1.300 1.600.900l16-9.500c.700-.400.700-1.400 0-1.800l-16-9.500C4.900 1.200 4 1.700 4 2.500z"/></svg>';
+
+// ---- Mağaza düğmeleri ----
+const store=(cls)=>'<a class="btn green '+cls+'" href="'+PLAY+'" rel="noopener">'+gp+'Google Play\'den indir</a>';
+document.querySelectorAll('[data-play]').forEach((el,i)=>{
+  const tryIt='<a class="btn" href="#dene">'+(i?'Bir bulmaca daha çöz':'Hemen burada dene')+'</a>';
+  el.innerHTML=YAYINDA?store('')+(i?'':tryIt):tryIt+'<span class="soon">'+gp+'Google Play\'de yakında</span>';
+});
+if(YAYINDA){
+  document.body.classList.add('live');
+  document.querySelector('[data-play-small]').innerHTML='<a class="btn green small" href="'+PLAY+'">İndir</a>';
+  new IntersectionObserver(e=>$('bar').classList.toggle('show',!e[0].isIntersecting)).observe(document.querySelector('.hero'));
+}
+
+// ---- Logo taşları ----
+const TILE=['#E24A33','#E79A1C','#1496AA','#1F4FB5'], ROT=[-5,3,-2,5,-4,2,-3];
+$('logo').innerHTML=['KELİME','HEYBESİ'].map((w,r)=>'<span class="tiles" aria-hidden="true">'+[...w].map((c,i)=>{const n=i+r*6;return '<button type="button" tabindex="-1" style="background:'+TILE[n%4]+';--r:'+ROT[n%7]+'deg;--d:'+(n*.05)+'s">'+c+'</button>'}).join('')+'</span>').join('');
+$('logo').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')});
+
+// ---- Konfeti: kilim renklerinde baklavalar ----
+const cv=$('conf'),cx=cv.getContext('2d');let bits=[],raf=0;
+function burst(el){
+  if(still)return;
+  cv.width=innerWidth;cv.height=innerHeight;const r=el.getBoundingClientRect();
+  for(let i=0;i<70;i++)bits.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:(Math.random()-.5)*15,vy:-Math.random()*13-3,s:5+Math.random()*7,a:Math.random()*6,c:['#E24A33','#F2B134','#1496AA','#1F4FB5','#FFFAEF'][i%5]});
+  if(!raf)raf=requestAnimationFrame(fall);
+}
+function fall(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(b=>b.y<cv.height+20);
+  for(const b of bits){b.vy+=.42;b.x+=b.vx;b.y+=b.vy;b.a+=.12;cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;cx.beginPath();cx.moveTo(0,-b.s);cx.lineTo(b.s*.7,0);cx.lineTo(0,b.s);cx.lineTo(-b.s*.7,0);cx.fill();cx.restore()}
+  raf=bits.length?requestAnimationFrame(fall):0;
+}
+
+// ---- Bulmaca ----
+const N=7, INK=['#D8432E','#13899B','#1F4FB5','#2F8248','#B5651A','#7A56B8'];
+const MODES=[
+  {ad:'Kelime avı',tip:'Parmağını kelimenin üzerinde kaydır.',hz:0,w:['PEYNİR','ZEYTİN','SİMİT','BAL','ÇAY'],c:{}},
+  {ad:'Zıt anlam',tip:'Listedeki kelimenin zıddını bul.',hz:5,w:['SOĞUK','GÜNDÜZ','YENİ','KISA'],c:{'SOĞUK':'SICAK','GÜNDÜZ':'GECE','YENİ':'ESKİ','KISA':'UZUN'}},
+  {ad:'Eş anlam',tip:'Aynı anlama gelen kelimeyi bul.',hz:12,w:['MEKTEP','YÜREK','KONUK','DÜŞ'],c:{'MEKTEP':'OKUL','YÜREK':'KALP','KONUK':'MİSAFİR','DÜŞ':'RÜYA'}}
+];
+const DIRS=[[0,1],[1,0],[1,1]], ters=['KMA','KİS','TÖG','ÇİP','KOB'];
+let mode=0,grid,place,found,busy,start=null,end=null,cur=null,anchor=null,color=0;
+const rnd=n=>Math.floor(Math.random()*n);
+function make(words){
+  for(;;){
+    const g=Array.from({length:N},()=>Array(N).fill('')),p={};let ok=true;
+    for(const w of [...words].sort((a,b)=>b.length-a.length)){
+      let put=false;
+      for(let t=0;t<200&&!put;t++){
+        const [dr,dc]=DIRS[rnd(3)],r=rnd(N),c=rnd(N),er=r+dr*(w.length-1),ec=c+dc*(w.length-1);
+        if(er>=N||ec>=N)continue;
+        if([...w].every((ch,i)=>!g[r+dr*i][c+dc*i]||g[r+dr*i][c+dc*i]===ch)){[...w].forEach((ch,i)=>g[r+dr*i][c+dc*i]=ch);p[w]=[r,c,er,ec];put=true}
+      }
+      if(!put){ok=false;break}
+    }
+    if(!ok)continue;
+    for(const row of g)for(let i=0;i<N;i++)if(!row[i])row[i]='AENRLDUYSIOÜTHV'[rnd(15)];
+    const bad=ters.some(t=>{const w=[...t].reverse();for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if((a||b)&&w.every((ch,i)=>g[r+a*i]&&g[r+a*i][c+b*i]===ch))return true;return false});
+    if(!bad)return [g,p];
+  }
+}
+function load(m){
+  mode=m;const M=MODES[m];[grid,place]=make(M.w);found=[];color=0;start=end=anchor=cur=null;busy=false;
+  $('modes').innerHTML=MODES.map((x,i)=>'<button type="button" aria-pressed="'+(i===m)+'">'+x.ad+'</button>').join('');
+  [...$('modes').children].forEach((b,i)=>b.onclick=()=>{load(i);$('modes').children[i].focus({preventScroll:true})});
+  $('cells').innerHTML=grid.flat().map(c=>'<div><span>'+c+'</span></div>').join('');
+  $('lines').innerHTML='<g></g><line id="sel" stroke-width="78" opacity="0"/>';
+  $('done').hidden=true;$('hint').hidden=false;
+  $('grow').innerHTML=art(T[M.hz].k,'shade')+art(T[M.hz].k,'fill');
+  words();say('<b>'+T[M.hz].n+'</b>'+M.tip);progress();
+}
+const say=h=>$('msg').innerHTML=h;
+function words(){
+  const M=MODES[mode];
+  $('words').innerHTML=M.w.map(w=>{const k=found.find(f=>f.w===w),clue=M.c[w];return '<span class="'+(k?'ok':'')+'"'+(k?' style="--c:'+k.c+'"':'')+'>'+(clue?clue+' › '+(k?w:'?'):w)+'</span>'}).join('');
+}
+const progress=()=>$('grow').style.setProperty('--p',found.length?6+found.length/MODES[mode].w.length*90:0);
+const P=i=>i*100+50, cell=(r,c)=>$('cells').children[r*N+c];
+function snap(a,b){ // en yakın yöne oturt
+  let dr=b[0]-a[0],dc=b[1]-a[1];const n=Math.max(Math.abs(dr),Math.abs(dc));if(!n)return a;
+  const k=Math.round(Math.atan2(dr,dc)/(Math.PI/4))*Math.PI/4,sr=Math.round(Math.sin(k)),sc=Math.round(Math.cos(k));
+  let i=n;while(i&&(a[0]+sr*i<0||a[0]+sr*i>=N||a[1]+sc*i<0||a[1]+sc*i>=N))i--;
+  return [a[0]+sr*i,a[1]+sc*i];
+}
+function span(a,b){const n=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])),o=[];for(let i=0;i<=n;i++)o.push([a[0]+Math.sign(b[0]-a[0])*i,a[1]+Math.sign(b[1]-a[1])*i]);return o}
+function draw(){
+  const s=$('sel');if(!s)return;
+  if(!start){s.setAttribute('opacity',0);return}
+  const e=end||start;s.setAttribute('x1',P(start[1]));s.setAttribute('y1',P(start[0]));s.setAttribute('x2',P(e[1])+.01);s.setAttribute('y2',P(e[0]));s.setAttribute('stroke',INK[color%6]);s.setAttribute('opacity',.35);
+}
+function check(){
+  const cs=span(start,end||start),t=cs.map(([r,c])=>grid[r][c]).join(''),rev=[...t].reverse().join('');
+  const w=MODES[mode].w.find(x=>(x===t||x===rev)&&!found.some(f=>f.w===x));
+  if(!w)return false;
+  const c=INK[color++%6];found.push({w,c});
+  const l=$('sel').cloneNode();l.removeAttribute('id');l.setAttribute('opacity',1);l.setAttribute('stroke',c);$('lines').firstElementChild.appendChild(l);
+  cs.forEach(([r,c])=>cell(r,c).classList.add('lit'));
+  words();progress();
+  const left=MODES[mode].w.length-found.length;
+  if(left)say('<b>'+['Güzel!','Harika!','Şahane!','Muhteşem!'][(found.length-1)%4]+'</b>'+left+' kelime kaldı.');else win();
+  return true;
+}
+function win(){
+  busy=true;const h=T[MODES[mode].hz];$('hint').hidden=true;say('<b>Hazine tamam!</b>'+h.n+' heybende.');
+  const round=grid;setTimeout(()=>{
+    if(grid!==round)return;const d=$('done');
+    d.innerHTML=art(h.k)+'<strong>'+h.n+'</strong><span>'+h.f+'</span>'+(YAYINDA?store('small'):'')+'<button class="btn small" type="button">'+(mode<2?'Sıradaki: '+MODES[mode+1].ad:'Baştan oyna')+'</button>';
+    d.hidden=false;d.querySelector('button').onclick=e=>{e.stopPropagation();load((mode+1)%3)};
+    burst($('board'));collect(MODES[mode].hz,true);
+  },750);
+}
+const bd=$('board');
+function at(e){const r=$('cells').getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/r.width*N),q=Math.floor((e.clientY-r.top)/r.height*N);return [Math.min(N-1,Math.max(0,q)),Math.min(N-1,Math.max(0,c))]}
+bd.addEventListener('pointerdown',e=>{
+  if(busy||e.target.closest('.done'))return;
+  const p=at(e);bd.setPointerCapture(e.pointerId);
+  if(cur){cell(...cur).classList.remove('cur');cur=null}
+  // Kaydırmak yerine ilk ve son harfe dokunmak da olur
+  if(anchor){start=anchor;end=snap(anchor,p);anchor=null;draw();if(check()){start=end=null;draw();return}}
+  start=p;end=null;draw();
+});
+bd.addEventListener('pointermove',e=>{if(!start||busy||!bd.hasPointerCapture(e.pointerId))return;end=snap(start,at(e));draw()});
+bd.addEventListener('pointerup',()=>{
+  if(!start||busy)return;
+  if(!end||(end[0]===start[0]&&end[1]===start[1])){anchor=start;return}
+  check();start=end=null;draw();
+});
+bd.addEventListener('pointercancel',()=>{start=end=anchor=null;draw()});
+bd.addEventListener('keydown',e=>{
+  if(busy||e.target!==bd)return;
+  const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+  if(m){e.preventDefault();if(cur)cell(...cur).classList.remove('cur');cur=cur?[Math.min(N-1,Math.max(0,cur[0]+m[0])),Math.min(N-1,Math.max(0,cur[1]+m[1]))]:[0,0];cell(...cur).classList.add('cur');if(start){end=snap(start,cur);draw()}say('<b>'+grid[cur[0]][cur[1]]+'</b>'+(cur[0]+1)+'. satır, '+(cur[1]+1)+'. sütun')}
+  else if((e.key==='Enter'||e.key===' ')&&cur){e.preventDefault();if(start){end=snap(start,cur);draw();check();start=end=null}else start=cur;draw()}
+});
+$('hint').onclick=()=>{const w=MODES[mode].w.find(x=>!found.some(f=>f.w===x));if(!w||busy)return;const [r,c]=place[w],d=cell(r,c);d.classList.remove('hint');void d.offsetWidth;d.classList.add('hint');say('<b>İlk harf burada</b>Kelime '+w[0]+' ile başlıyor.')};
+document.querySelectorAll('a[href="#dene"]').forEach(a=>a.addEventListener('click',()=>{if(busy)load((mode+1)%3)}));
+
+// ---- Hazineler ----
+const got=new Set();
+$('sets').innerHTML=['Sofra','El Emeği','Şenlik','Yadigâr'].map((n,s)=>'<div><h3>'+n+'</h3><div class="row">'+T.slice(s*5,s*5+5).map((t,i)=>'<button type="button" data-i="'+(s*5+i)+'" aria-label="'+t.n+'">'+art(t.k,'shade')+'</button>').join('')+'</div></div>').join('');
+function collect(i,quiet){
+  const b=document.querySelector('.row button[data-i="'+i+'"]');
+  if(!got.has(i)){got.add(i);b.classList.add('got');b.firstElementChild.classList.remove('shade')}
+  const t=T[i],all=got.size===T.length;
+  $('card').innerHTML=art(t.k)+'<h3>'+t.n+'</h3><p>'+t.f+'</p><div class="count">'+(all?'20 hazinenin hepsi heybende!':'Heybende '+got.size+' / 20 hazine')+'</div>';
+  if(all&&!quiet&&!collect.done){collect.done=true;burst($('card'))}
+}
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)collect(+b.dataset.i)});
+$('card').innerHTML=art('sandik','shade')+'<h3>Heyben daha boş</h3><p>Bir gölgeye dokun, hangi hazine olduğunu gör.</p><div class="count">Heybende 0 / 20 hazine</div>';
+
+// ---- Yolculuk ----
+const reel=$('reel'),imgs=[...reel.children];let now=-1;
+$('weave').innerHTML=STOPS.map(s=>'<button type="button" aria-label="'+s+'" title="'+s+'"><i></i></button>').join('');
+const knots=[...$('weave').children];
+function mark(i){if(i===now)return;now=i;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));knots.forEach((b,k)=>{b.classList.toggle('past',k<i);b.setAttribute('aria-current',k===i)});$('where').innerHTML=(i+1)+'. durak: '+STOPS[i]+'<span>'+imgs[i].alt.slice(STOPS[i].length+2)+'</span>'}
+function go(i){i=(i+STOPS.length)%STOPS.length;const m=imgs[i];reel.scrollTo({left:m.offsetLeft-(reel.clientWidth-m.offsetWidth)/2,behavior:still?'auto':'smooth'})}
+reel.addEventListener('scroll',()=>{const mid=reel.scrollLeft+reel.clientWidth/2;let b=0,d=1e9;imgs.forEach((m,i)=>{const x=Math.abs(m.offsetLeft+m.offsetWidth/2-mid);if(x<d){d=x;b=i}});mark(b)},{passive:true});
+knots.forEach((b,i)=>b.onclick=()=>go(i));$('prev').onclick=()=>go(now-1);$('next').onclick=()=>go(now+1);
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(now+(e.key==='ArrowRight'?1:-1))}});
+mark(0);load(0);
+})();
+</script>
+<noscript><style>.demo,.shelf,.stops{display:none}</style><p style="text-align:center;padding:20px"><a href="https://play.google.com/store/apps/details?id=com.lafcambazi.game">Google Play sayfası</a></p></noscript>
+</body>
+</html>
