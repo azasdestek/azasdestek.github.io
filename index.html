@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azas Lab. — Android uygulamaları ve oyunları</title>
-<meta name="description" content="Azas Lab.: Kelime Heybesi, Hop On Pals, RadioLog, Playwave, Numatrix Sudoku, Emojiland, 2048 Realms, Kararmatik, ZapRadio TV ve MultiGrid TV. Android uygulamaları ve oyunları / Android apps and games.">
+<meta name="description" content="Azas Lab.: Aura Remote, Kelime Heybesi, Hop On Pals, RadioLog, Playwave, Numatrix Sudoku, Emojiland, 2048 Realms, Kararmatik, ZapRadio TV ve MultiGrid TV. Android uygulamaları ve oyunları / Android apps and games.">
 <meta name="theme-color" content="#0B0B1A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Azas Lab. — Android uygulamaları ve oyunları">
@@ -192,7 +192,7 @@
     <div class="apps" id="apps"></div>
     <noscript>
       <ul>
-        <li><a href="lafcambazi/">Kelime Heybesi</a></li><li><a href="hoponpals/">Hop On Pals</a></li><li><a href="zapradio-tv/">ZapRadio TV</a></li><li><a href="multiscreen-phone/">MultiGrid TV</a></li>
+        <li><a href="aura-remote/">Aura Remote</a></li><li><a href="lafcambazi/">Kelime Heybesi</a></li><li><a href="hoponpals/">Hop On Pals</a></li><li><a href="zapradio-tv/">ZapRadio TV</a></li><li><a href="multiscreen-phone/">MultiGrid TV</a></li>
         <li><a href="radiolog/">RadioLog</a></li><li><a href="playwave/">Playwave</a></li><li><a href="numatrix/">Numatrix</a></li>
         <li><a href="emojiland/">Emojiland</a></li><li><a href="2048realms/">2048 Realms</a></li><li><a href="kararmatik/">Kararmatik</a></li>
       </ul>
@@ -218,6 +218,9 @@
 (function(){
   // live:false = Play'de henüz herkese açık değil ("Yakında" yazar). Yayına çıkınca true yapın.
   const APPS=[
+    {id:'aura-remote',name:'Aura Remote',cat:'tv',acc:'#45CFEA',icon:'aura-remote/img/icon.png',media:{img:'aura-remote/img/og.png'},pkg:'com.auraremote.tvcontroller',live:false,privacy:'aura-remote/privacy.html',isNew:true,
+     tr:['TV Kumandası','Telefonunuz TV kumandası, fare ve klavye olsun: Android TV, Samsung, LG, Roku ve Fire TV.',['Wi-Fi · Bluetooth · IR','Sesli komut','9 dil']],
+     en:['TV Remote','Turn your phone into a TV remote, mouse and keyboard: Android TV, Samsung, LG, Roku and Fire TV.',['Wi-Fi · Bluetooth · IR','Voice control','9 languages']]},
     {id:'lafcambazi',name:'Kelime Heybesi',cat:'game',acc:'#FF7A5C',icon:'lafcambazi/icon.png',media:{img:'lafcambazi/feature.png'},pkg:'com.lafcambazi.game',live:false,privacy:'lafcambazi/privacy.html',isNew:true,
      tr:['Kelime oyunu','Gizli kelimeleri bul, heybeni doldur, Türkiye\'yi 20 durakta gez. Her gün yeni bulmaca!',['İnternetsiz','Günlük bulmaca','20 hazine']],
      en:['Word game','A Turkish word search: find hidden words and tour Türkiye in 20 stops. New puzzle daily!',['Offline','Daily puzzle','In Turkish']]},
