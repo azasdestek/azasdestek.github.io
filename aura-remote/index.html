@@ -219,6 +219,8 @@ footer p{flex-basis:100%;margin:10px 0 0;font-size:14px;max-width:84ch}
 }
 @media(max-width:480px){.wrap{padding:0 18px}.gl li{grid-template-columns:1fr;gap:0;padding:12px 16px}.brand{font-size:16px}.tools{gap:9px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.cmp{border-radius:26px;padding:10px 26px;overflow-x:auto}.cmp table{width:100%;border-collapse:collapse;text-align:left}.cmp th,.cmp td{padding:15px 12px;border-top:1px solid var(--line);vertical-align:top}.cmp thead th,.cmp thead td{border-top:0;font-size:18px}.cmp tbody th{font-weight:600;width:36%}.cmp td{color:var(--muted)}.cmp tr>:last-child{color:var(--accent);font-weight:600}
+@media(max-width:620px){.cmp{padding:6px 12px}.cmp th,.cmp td{padding:12px 7px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -304,7 +306,7 @@ footer p{flex-basis:100%;margin:10px 0 0;font-size:14px;max-width:84ch}
   <div class="panel">
    <input class="fld in" id="fld" autocomplete="off" spellcheck="false" maxlength="24" data-p="TV'de ara|Search on TV" data-a="TV'ye yaz|Type on the TV">
    <div class="kb" id="kb"></div>
-   <p class="kn"><span data-l="tr">Uygulamada 9 dilin klavye düzeni, kopyala-yapıştır ve sesle yazma var. İstersen telefonunun kendi klavyesini de kullanabilirsin.</span><span data-l="en">The app has layouts for 9 languages, copy and paste, and dictation. You can also use your phone's own keyboard.</span></p>
+   <p class="kn"><span data-l="tr">Uygulamada 20 dilin klavye düzeni, kopyala-yapıştır ve sesle yazma var. İstersen telefonunun kendi klavyesini de kullanabilirsin.</span><span data-l="en">The app has layouts for 20 languages, copy and paste, and dictation. You can also use your phone's own keyboard.</span></p>
   </div>
  </div>
 
@@ -348,7 +350,7 @@ footer p{flex-basis:100%;margin:10px 0 0;font-size:14px;max-width:84ch}
  <h2 style="margin-bottom:34px"><span data-l="tr">Günlük kullanımda işe yarayanlar</span><span data-l="en">Handy every day</span></h2>
  <dl class="more">
   <div><dt><span data-l="tr">Ekran kapansa da bağlı kalır</span><span data-l="en">Stays connected with the screen off</span></dt><dd><span data-l="tr">Bağlantı, sen "Bağlantıyı kes" diyene kadar sürer. Koparsa kendiliğinden yeniden bağlanır.</span><span data-l="en">The connection lasts until you tap Disconnect. If it drops, the app reconnects by itself.</span></dd></div>
-  <div><dt><span data-l="tr">9 dilde sesli komut</span><span data-l="en">Voice commands in 9 languages</span></dt><dd><span data-l="tr">"Sesi 5 artır" ya da "Sessize al" demen yeter. Android TV'de mikrofona basılı tutup TV asistanıyla da konuşabilirsin.</span><span data-l="en">Say "Volume up" or "Mute". On Android TV, hold the mic to talk to the TV's own assistant.</span></dd></div>
+  <div><dt><span data-l="tr">20 dilde sesli komut</span><span data-l="en">Voice commands in 20 languages</span></dt><dd><span data-l="tr">"Sesi 5 artır" ya da "Sessize al" demen yeter. Android TV'de mikrofona basılı tutup TV asistanıyla da konuşabilirsin.</span><span data-l="en">Say "Volume up" or "Mute". On Android TV, hold the mic to talk to the TV's own assistant.</span></dd></div>
   <div><dt><span data-l="tr">Uygulama kısayolları</span><span data-l="en">App shortcuts</span></dt><dd><span data-l="tr">Sık kullandığın yayın uygulamalarını tek dokunuşla aç, kendi kısayollarını ekle.</span><span data-l="en">Open your streaming apps with one tap and add your own shortcuts.</span></dd></div>
   <div><dt><span data-l="tr">Uygulamayı açmadan kontrol</span><span data-l="en">Control without opening the app</span></dt><dd><span data-l="tr">Bildirimden, ana ekran widget'ından veya telefonun ses tuşlarıyla.</span><span data-l="en">From the notification, the home screen widget or your phone's volume buttons.</span></dd></div>
   <div><dt><span data-l="tr">Uyku zamanlayıcı</span><span data-l="en">Sleep timer</span></dt><dd><span data-l="tr">Süreyi seç, dolunca TV kapansın.</span><span data-l="en">Pick a time and the TV turns off when it runs out.</span></dd></div>
@@ -356,9 +358,24 @@ footer p{flex-basis:100%;margin:10px 0 0;font-size:14px;max-width:84ch}
  </dl>
 </div></section>
 
+<section id="pro"><div class="wrap">
+ <h2><span data-l="tr">Ücretsiz sürüm yeter. Pro, işi tek dokunuşa indirir</span><span data-l="en">Free does the job. Pro turns it into one tap</span></h2>
+ <p class="sub"><span data-l="tr">Kumanda, fare, klavye, sesli komut ve kısayollar herkese ücretsiz. Pro tek seferlik bir ödemedir, abonelik yoktur.</span><span data-l="en">The remote, mouse, keyboard, voice commands and shortcuts are free for everyone. Pro is a one-time payment, not a subscription.</span></p>
+ <div class="cmp up"><table><thead><tr><td></td><th scope="col"><span data-l="tr">Ücretsiz</span><span data-l="en">Free</span></th><th scope="col">Pro</th></tr></thead><tbody>
+  <tr><th scope="row"><span data-l="tr">Kendi tuşların</span><span data-l="en">Your own buttons</span></th><td><span data-l="tr">2 tuş, her birinde 2 adım</span><span data-l="en">2 buttons, 2 steps each</span></td><td><span data-l="tr">Sınırsız tuş, sayfa ve adım</span><span data-l="en">Unlimited buttons, pages and steps</span></td></tr>
+  <tr><th scope="row"><span data-l="tr">Ana ekrandan tek dokunuş</span><span data-l="en">One tap from the home screen</span></th><td>–</td><td><span data-l="tr">Tuşunu telefonun ana ekranına koy</span><span data-l="en">Put your button on the phone's home screen</span></td></tr>
+  <tr><th scope="row"><span data-l="tr">Telefon çalınca</span><span data-l="en">When the phone rings</span></th><td>–</td><td><span data-l="tr">TV susar veya duraklar, sonra devam eder</span><span data-l="en">The TV mutes or pauses, then carries on</span></td></tr>
+  <tr><th scope="row"><span data-l="tr">Uyku zamanlayıcı</span><span data-l="en">Sleep timer</span></th><td><span data-l="tr">Hazır süreler</span><span data-l="en">Preset times</span></td><td><span data-l="tr">İstediğin süre, ses yavaşça kısılır</span><span data-l="en">Any time, with the volume fading out</span></td></tr>
+  <tr><th scope="row"><span data-l="tr">TV'de tuş atama</span><span data-l="en">Button mapping on the TV</span></th><td><span data-l="tr">3 tuş, tek ve uzun basış</span><span data-l="en">3 buttons, single and long press</span></td><td><span data-l="tr">Bütün tuşlar, 5 basış türü</span><span data-l="en">Every button, 5 kinds of press</span></td></tr>
+  <tr><th scope="row"><span data-l="tr">TV'de otomatik eylem, PIN'li uygulama kilidi, ekran kaydı</span><span data-l="en">Automatic actions, PIN app lock and screen recording on the TV</span></th><td>–</td><td><span data-l="tr">Var</span><span data-l="en">Included</span></td></tr>
+  <tr><th scope="row"><span data-l="tr">Yedekleme ve renk temaları</span><span data-l="en">Backup and color themes</span></th><td>–</td><td><span data-l="tr">Var</span><span data-l="en">Included</span></td></tr>
+  <tr><th scope="row"><span data-l="tr">Reklam</span><span data-l="en">Ads</span></th><td><span data-l="tr">Var; kumanda, fare ve klavye ekranında yok</span><span data-l="en">Yes, but not on the remote, mouse or keyboard screens</span></td><td><span data-l="tr">Yok</span><span data-l="en">None</span></td></tr>
+ </tbody></table></div>
+</div></section>
+
 <section><div class="wrap"><div class="priv up">
  <h2><span data-l="tr">Bastığın tuşu yalnızca televizyonun bilir</span><span data-l="en">Only your TV knows what you press</span></h2>
- <div><p><span data-l="tr">Komutlar kendi ağından doğrudan TV'ye gider. Uygulama kişisel veri toplamaz; hesap, reklam veya izleme aracı yok.</span><span data-l="en">Commands go straight to the TV over your own network. The app collects no personal data and has no accounts, ads or trackers.</span></p>
+ <div><p><span data-l="tr">Komutlar kendi ağından doğrudan TV'ye gider. Yazdıkların ve TV bilgilerin bize gelmez, hesap açman gerekmez. Hataları düzeltmek için telefonda kullanım istatistikleri ve çökme raporları toplanır (Google Firebase). Ücretsiz sürümdeki reklamları Google gösterir; Pro'da ve TV'de reklam yoktur.</span><span data-l="en">Commands go straight to the TV over your own network. What you type and your TV details never reach us, and you don't need an account. To fix errors, the phone app collects usage statistics and crash reports (Google Firebase). Google serves the ads in the free version; there are none in Pro or on the TV.</span></p>
  <a href="privacy.html"><span data-l="tr">Gizlilik politikasını oku</span><span data-l="en">Read the privacy policy</span></a></div>
 </div></div></section>
 

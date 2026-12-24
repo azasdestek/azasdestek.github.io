@@ -34,17 +34,38 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}h2{font-s
     <p>Bu politika, Aura Remote: TV Controller ("Uygulama") Android uygulamasının bilgilerinizi nasıl işlediğini açıklar. Uygulama, telefonunuzu televizyonunuz için bir kumandaya dönüştürmek üzere tasarlanmıştır.</p>
 
     <h2>1. Topladığımız veriler</h2>
-    <p>Uygulama <strong>hiçbir kişisel veriyi toplamaz, saklamaz veya sunucularımıza göndermez</strong>. Hesap oluşturmanız gerekmez. Uygulamada şu an reklam veya analiz aracı bulunmamaktadır.</p>
+    <p>Uygulama <strong>hiçbir kişisel veriyi bizim sunucularımıza göndermez</strong>; kendi sunucumuz yoktur ve hesap oluşturmanız gerekmez. Telefondaki ücretsiz sürümde Google AdMob reklamları vardır; Google'ın bu reklamlar için işlediği veriler 1a bölümünde açıklanır. Telefonda ayrıca Google Firebase ile kullanım istatistikleri ve çökme raporları toplanır (1c bölümü).</p>
+
+    <h2>1a. Reklamlar (Google AdMob)</h2>
+    <ul>
+      <li>Reklamlar yalnızca <strong>telefondaki ücretsiz sürümde</strong> gösterilir. TV modunda ve Pro satın alındığında reklam gösterilmez.</li>
+      <li>Reklam göstermek, sıklığını sınırlamak, ölçmek ve sahteciliği önlemek için Google; reklam kimliğinizi, IP adresinizi (yaklaşık konum tahmini için kullanılabilir), cihaz bilgilerini, reklamlarla etkileşimleri ve tanılama verilerini toplayabilir ve iş ortaklarıyla paylaşabilir.</li>
+      <li>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de reklam istenmeden önce onayınız sorulur. Seçiminizi, gerekli olan bölgelerde <em>Ayarlar → Reklam gizlilik seçenekleri</em> bölümünden değiştirebilirsiniz.</li>
+      <li>Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz.</li>
+      <li>Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites">Google, iş ortağı uygulamalardaki verileri nasıl kullanır</a> · <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a></li>
+    </ul>
+
+    <h2>1b. Pro satın alma</h2>
+    <p>Aura Remote Pro tek seferlik bir satın almadır ve ödemeyi Google Play alır. Kart veya ödeme bilgilerinizi görmeyiz ve saklamayız. Uygulama, Google Play'den yalnızca Pro'nun bu hesapla alınıp alınmadığını öğrenir ve bu bilgiyi cihazınızda tutar. Pro telefonunuzu TV'nize bağladığınızda, telefon TV'ye yerel ağ üzerinden Pro olduğunu bildirir.</p>
+
+    <h2>1c. Kullanım istatistikleri ve çökme raporları (Google Firebase)</h2>
+    <ul>
+      <li>Uygulamayı geliştirmek ve hataları gidermek için telefonda Google Analytics for Firebase (hangi ekranların açıldığı, oturum süresi, cihaz modeli, Android sürümü, dil, IP adresinden tahmin edilen yaklaşık konum, Pro denemesi veya satın alması olup olmadığı) ve Firebase Crashlytics (uygulama çöktüğünde hata kaydı ve cihaz durumu) kullanılır. Google bu bilgileri uygulama kurulumuna özgü rastgele bir kimlikle işler; biz raporları Firebase üzerinden görürüz.</li>
+      <li>TV adlarını, yazdığınız metinleri, sesli komutları veya kısayollarınızı bu istatistiklere eklemeyiz. Reklam kimliğiniz istatistikler için kullanılmaz.</li>
+      <li>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de istatistikler ve çökme raporları yalnızca onay verirseniz açılır; seçiminizi <em>Ayarlar → Reklam gizlilik seçenekleri</em> bölümünden değiştirebilirsiniz. TV modunda hiç kullanılmazlar.</li>
+      <li>Ayrıntılar: <a href="https://firebase.google.com/support/privacy">Firebase'de gizlilik ve güvenlik</a></li>
+    </ul>
 
     <h2>2. Cihazınızda saklanan bilgiler</h2>
     <ul>
       <li>Kaydettiğiniz TV'lerin adı, IP adresi, MAC adresi (TV'yi açmak için) ve TV'nin verdiği eşleştirme anahtarları/sertifikaları</li>
       <li>Uygulama ayarlarınız (tema, dil, klavye düzeni vb.) ve eklediğiniz kısayollar</li>
+      <li>"Benim" sekmesinde oluşturduğunuz tuşlar ve sayfalar</li>
     </ul>
-    <p>Bu bilgiler yalnızca telefonunuzda saklanır, yedeklemeye dahil edilmez ve uygulamayı kaldırdığınızda silinir.</p>
+    <p>Bu bilgiler telefonunuzda saklanır ve uygulamayı kaldırdığınızda silinir. Kayıtlı TV'ler, eşleştirme anahtarları ve ayarlar Android'in otomatik yedeklemesine dahil edilmez; oluşturduğunuz tuşlar, telefonunuzda açıksa Google yedeklemenize girebilir. Pro'daki <em>Yedek kaydet</em> özelliği, dosyayı yalnızca sizin seçtiğiniz yere yazar; dosyada eşleştirme anahtarı yoktur.</p>
 
     <h2>3. Ağ iletişimi</h2>
-    <p>Uygulama yalnızca <strong>yerel ağınızdaki</strong> (aynı Wi-Fi) televizyon ve medya cihazlarıyla doğrudan iletişim kurar; kumanda komutları, yazdığınız metinler ve uygulama açma istekleri yalnızca seçtiğiniz TV'ye gönderilir. Bluetooth ve kızılötesi modlarında iletişim doğrudan cihazlar arasında gerçekleşir.</p>
+    <p>Uygulama, TV'yi kontrol etmek için yalnızca <strong>yerel ağınızdaki</strong> (aynı Wi-Fi) televizyon ve medya cihazlarıyla doğrudan iletişim kurar; kumanda komutları, yazdığınız metinler ve uygulama açma istekleri yalnızca seçtiğiniz TV'ye gönderilir. Bluetooth ve kızılötesi modlarında iletişim doğrudan cihazlar arasında gerçekleşir. İnternet yalnızca 1a, 1b ve 1c bölümlerindeki reklam, satın alma, istatistik ve çökme raporu işlemleri için kullanılır.</p>
 
     <h2>4. Mikrofon ve sesli komutlar</h2>
     <ul>
@@ -62,7 +83,10 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}h2{font-s
       <li><strong>Kızılötesi verici:</strong> IR kumanda modu için</li>
       <li><strong>Mikrofon:</strong> Sesli komutlar için</li>
       <li><strong>Titreşim:</strong> Tuş geri bildirimi için</li>
+      <li><strong>Reklam kimliği:</strong> Ücretsiz sürümdeki reklamlar için (Google AdMob)</li>
+      <li><strong>Google Play faturalandırma:</strong> Pro satın alma için</li>
     </ul>
+    <p>"Telefon çalınca" özelliği (Pro) telefon izni istemez: yalnızca telefonun çalıp çalmadığına veya görüşmede olup olmadığına bakar. Arayan numarayı, rehberinizi veya arama kaydınızı göremez.</p>
 
     <h2>6. Ekran yansıtma</h2>
     <p>Ekran yansıtma, telefonunuzun yerleşik Yayınla / Smart View özelliği üzerinden yapılır; uygulama ekran görüntüsü kaydetmez veya iletmez.</p>
@@ -74,7 +98,7 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}h2{font-s
     <p>Uygulama 13 yaş altındaki çocuklara yönelik değildir ve bilerek çocuklardan veri toplamaz.</p>
 
     <h2>8. Değişiklikler</h2>
-    <p>Gelecekte reklam veya analiz gibi özellikler eklenirse bu politika güncellenecek ve değişiklikler bu sayfada yayınlanacaktır.</p>
+    <p>Uygulamanın veri kullanımı değişirse bu politika güncellenir ve değişiklikler bu sayfada yayınlanır.</p>
 
     <h2>9. İletişim</h2>
     <p>Sorularınız için: <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a></p>
@@ -87,17 +111,38 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}h2{font-s
     <p>This policy explains how the Android app Aura Remote: TV Controller (the "App") handles information. The App turns your phone into a remote control for your TV.</p>
 
     <h2>1. Data we collect</h2>
-    <p>The App <strong>does not collect, store or send any personal data to our servers</strong>. No account is required. The App currently contains no advertising or analytics SDKs.</p>
+    <p>The App <strong>does not send any personal data to us</strong>; we run no servers for it and no account is required. The free version on phones shows Google AdMob ads; section 1a explains the data Google processes for them. On phones, Google Firebase also collects usage statistics and crash reports (section 1c).</p>
+
+    <h2>1a. Ads (Google AdMob)</h2>
+    <ul>
+      <li>Ads appear only in the <strong>free version on phones</strong>. There are no ads in TV mode or after buying Pro.</li>
+      <li>To show ads, limit how often they appear, measure them and prevent fraud, Google may collect your advertising ID, IP address (which may be used to estimate a general location), device information, interactions with ads and diagnostics, and may share them with its partners.</li>
+      <li>In the European Economic Area, the United Kingdom and Switzerland you are asked for consent before any ad is requested. Where required, you can change your choice in <em>Settings → Ad privacy choices</em>.</li>
+      <li>You can reset or delete your advertising ID in Android settings.</li>
+      <li>Details: <a href="https://policies.google.com/technologies/partner-sites">How Google uses data from partner apps</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+    </ul>
+
+    <h2>1b. Pro purchase</h2>
+    <p>Aura Remote Pro is a one-time purchase processed by Google Play. We never see or store your card or payment details. The App only learns from Google Play whether Pro was bought with this account and keeps that on your device. When you connect a Pro phone to your TV, the phone tells the TV over your local network that it has Pro.</p>
+
+    <h2>1c. Usage statistics and crash reports (Google Firebase)</h2>
+    <ul>
+      <li>To improve the App and fix errors, the phone app uses Google Analytics for Firebase (which screens are opened, session length, device model, Android version, language, approximate location estimated from the IP address, whether the Pro trial or purchase was used) and Firebase Crashlytics (the error record and device state when the App crashes). Google processes this with a random identifier for the app installation; we see the reports in Firebase.</li>
+      <li>We do not add TV names, typed text, voice commands or your shortcuts to these statistics. Your advertising ID is not used for them.</li>
+      <li>In the European Economic Area, the United Kingdom and Switzerland, statistics and crash reports are turned on only if you give consent; you can change your choice in <em>Settings → Ad privacy choices</em>. They are never used in TV mode.</li>
+      <li>Details: <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a></li>
+    </ul>
 
     <h2>2. Information stored on your device</h2>
     <ul>
       <li>Names, IP addresses, MAC addresses (used to power the TV on) and pairing keys/certificates of the TVs you save</li>
       <li>Your app settings (theme, language, keyboard layout, etc.) and custom shortcuts</li>
+      <li>Buttons and pages you create in the "Mine" tab</li>
     </ul>
-    <p>This information stays on your phone, is excluded from backups and is deleted when you uninstall the App.</p>
+    <p>This information is stored on your phone and deleted when you uninstall the App. Saved TVs, pairing keys and settings are excluded from Android's automatic backup; the buttons you create may be part of your Google backup if it is turned on. The Pro feature <em>Save a backup</em> writes a file only to the place you choose; the file contains no pairing keys.</p>
 
     <h2>3. Network communication</h2>
-    <p>The App only communicates directly with TVs and media devices on <strong>your local network</strong> (same Wi-Fi). Remote commands, typed text and app-launch requests are sent only to the TV you select. In Bluetooth and infrared modes, communication happens directly between the devices.</p>
+    <p>To control the TV, the App only communicates directly with TVs and media devices on <strong>your local network</strong> (same Wi-Fi). Remote commands, typed text and app-launch requests are sent only to the TV you select. In Bluetooth and infrared modes, communication happens directly between the devices. The internet is used only for the ads, purchase, statistics and crash reports described in sections 1a, 1b and 1c.</p>
 
     <h2>4. Microphone and voice commands</h2>
     <ul>
@@ -115,7 +160,10 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}h2{font-s
       <li><strong>Infrared transmitter:</strong> for IR remote mode</li>
       <li><strong>Microphone:</strong> for voice commands</li>
       <li><strong>Vibration:</strong> for key-press feedback</li>
+      <li><strong>Advertising ID:</strong> for ads in the free version (Google AdMob)</li>
+      <li><strong>Google Play billing:</strong> for the Pro purchase</li>
     </ul>
+    <p>The "When the phone rings" feature (Pro) needs no phone permission: it only checks whether the phone is ringing or in a call. It cannot see the caller's number, your contacts or your call history.</p>
 
     <h2>6. Screen mirroring</h2>
     <p>Screen mirroring uses your phone's built-in Cast / Smart View feature; the App does not capture or transmit your screen itself.</p>
@@ -127,7 +175,7 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}h2{font-s
     <p>The App is not directed at children under 13 and does not knowingly collect data from children.</p>
 
     <h2>8. Changes</h2>
-    <p>If features such as advertising or analytics are added in the future, this policy will be updated and the changes published on this page.</p>
+    <p>If the way the App uses data changes, this policy will be updated and the changes published on this page.</p>
 
     <h2>9. Contact</h2>
     <p>Questions: <a href="mailto:azas.destek@gmail.com">azas.destek@gmail.com</a></p>
